@@ -1,0 +1,5 @@
+{{ $css := resources.Get "css/recent-contact.css" }}
+
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}

@@ -1,0 +1,23 @@
+{{ if strings.HasPrefix .RelPermalink "/about" }}
+
+{{ $about := resources.Get "css/about.css" }}
+
+{{ if $about }}
+<link rel="stylesheet" href="{{ $about.RelPermalink }}">
+{{ end }}
+
+
+{{ $cards := resources.Get "css/about-cards.css" }}
+
+{{ if $cards }}
+<link rel="stylesheet" href="{{ $cards.RelPermalink }}">
+{{ end }}
+
+
+{{ $sidebar := resources.Get "css/new-sidebar.css" }}
+
+{{ if $sidebar }}
+<link rel="stylesheet" href="{{ $sidebar.RelPermalink }}">
+{{ end }}
+
+{{ end }}

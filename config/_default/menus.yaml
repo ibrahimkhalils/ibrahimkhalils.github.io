@@ -1,16 +1,24 @@
 # Navigation Links
-#   To link a homepage widget, specify the URL as a hash `#` followed by the filename of the
-#   desired widget in your `content/home/` folder.
+#   All navigation items are configured as separate Hugo pages.
 #   The weight parameter defines the order that the links will appear in.
 
 main:
 
-  - name: ABOUT
-    url: '#about'
+
+  # Homepage / Logo
+  # Logo automatically links to "/"
+
+
+
+  # About Page
+
+  - name: ABOUT ME
+    url: '/about/'
     weight: 10
 
 
-  # Research & Projects dropdown
+
+  # Research & Projects
 
   - name: RESEARCH & PROJECTS
     url: '/research-projects/'
@@ -33,49 +41,49 @@ main:
 
 
 
-  # Stream dropdown
+  # Stream
 
   - name: STREAM
-    url: '#stream'
+    url: '/stream/'
     weight: 30
 
   - name: Blog Articles
-    url: '#blog'
+    url: '/stream/blog/'
     parent: STREAM
     weight: 31
 
   - name: Talks
-    url: '#talks'
+    url: '/stream/talks/'
     parent: STREAM
     weight: 32
 
   - name: Social Media
-    url: '#social-media'
+    url: '/stream/social-media/'
     parent: STREAM
     weight: 33
 
 
 
-  # Connect
+  # Connect Page
 
   - name: CONNECT
-    url: '#connect'
+    url: '/connect/'
     weight: 40
 
 
 
-  # More dropdown
+  # More
 
   - name: MORE
-    url: '#more'
+    url: '/more/'
     weight: 50
 
   - name: Contact
-    url: '#contact'
+    url: '/contact/'
     parent: MORE
     weight: 51
 
   - name: References
-    url: '#references'
+    url: '/references/'
     parent: MORE
     weight: 52

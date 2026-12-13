@@ -1,1 +1,5 @@
-<script src="/js/hero-typing.js"></script>
+{{ $js := resources.Get "js/hero-typing.js" }}
+
+{{ if $js }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

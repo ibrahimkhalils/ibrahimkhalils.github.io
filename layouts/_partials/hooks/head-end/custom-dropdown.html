@@ -1,1 +1,5 @@
-<script src="/js/custom-dropdown.js"></script>
+{{ $js := resources.Get "js/custom-dropdown.js" }}
+
+{{ if $js }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

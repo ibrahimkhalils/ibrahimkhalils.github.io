@@ -1,0 +1,632 @@
+/* =====================================================
+   RECENT CONTACT SECTION - MAIN CONTAINER
+===================================================== */
+
+.recent-contact-section {
+
+  width: 100%;
+  padding: 20px 35px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 30px;
+
+  background: linear-gradient(135deg, #d0d0d0, #b8c4fc);
+
+}
+
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
+.recent-heading {
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+
+}
+
+
+.recent-heading-icon {
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 8px;
+
+  background: rgba(255,255,255,0.8);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:15px;
+
+  color:#2563eb;
+
+}
+
+
+.recent-heading h2 {
+
+  margin:0;
+
+  font-size:25px;       /* increased */
+
+  line-height:1.2;
+
+  color:#1a2eaf;
+
+}
+
+
+.recent-heading p {
+
+  margin:2px 0 0;
+
+  font-size:12px;       /* increased */
+
+  line-height:1.3;
+
+  color:#18181a;
+
+}
+
+
+
+/* =====================================================
+   RECENT ACTIVITY CARDS
+===================================================== */
+
+.recent-item {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+
+  padding:9px 12px;
+
+  margin-bottom:9px;
+
+  min-height:55px;
+
+
+  border-radius:13px;
+
+  background:rgba(247,247,247,0.9);
+
+  text-decoration:none;
+
+
+  box-shadow:0 3px 12px rgba(0,0,0,0.04);
+
+}
+
+
+
+.recent-item-left {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+}
+
+
+
+.recent-number {
+
+  width:34px;
+  height:34px;
+
+  border-radius:9px;
+
+  background:#c0d3ff;
+
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+
+  font-size:13px;
+
+  font-weight:700;
+
+  color:#2563eb;
+
+}
+
+
+
+.recent-small-icon {
+
+  width:30px;
+  height:30px;
+
+  border-radius:50%;
+
+  background:#c7c7c7;
+
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+
+  font-size:13px;
+
+}
+
+
+
+.recent-text h3 {
+
+  margin:0;
+
+  font-size:16px;       /* increased */
+
+  line-height:1.2;
+
+  color:#182c5a;
+
+}
+
+
+
+.recent-text p {
+
+  margin:2px 0 0;
+
+  font-size:12px;       /* increased */
+
+  line-height:1.3;
+
+  color:#697187;
+
+}
+
+
+
+.recent-arrow {
+
+  width:28px;
+  height:28px;
+
+  border-radius:50%;
+
+  background:#aec9ff;
+
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+
+  font-size:15px;
+
+  color:#0755fe;
+
+}
+
+
+
+/* =====================================================
+   CONTACT CARD
+===================================================== */
+
+.contact-card {
+
+  background:rgba(247,247,247,0.9);
+
+  border-radius:16px;
+
+  padding:18px;
+
+}
+
+
+
+.contact-card h3 {
+
+  margin:0;
+
+  font-size:21px;
+
+  line-height:1.2;
+
+  color:#142750;
+
+}
+
+
+
+.contact-role {
+
+  margin:3px 0;
+
+  font-size:13px;
+
+  color:#6478aa;
+
+}
+
+
+
+.contact-accent-line {
+
+  width:100%;
+  max-width:350px;
+  height:4px;
+
+  margin:8px 0 12px;
+
+  background:#7aa2ff;
+
+  border-radius:10px;
+
+}
+
+
+
+.contact-row {
+
+  display:flex;
+
+  gap:12px;
+
+  margin-bottom:8px;
+
+
+  font-size:12px;
+
+  line-height:1.35;
+
+  color:#53699e;
+
+}
+
+
+
+.contact-label {
+
+  min-width:55px;
+
+  font-weight:600;
+
+}
+
+
+
+.contact-divider {
+
+  height:1px;
+
+  margin:12px 0;
+
+  background:#d0dbef;
+
+}
+
+
+
+/* =====================================================
+   SOCIAL MEDIA ICONS
+===================================================== */
+
+.follow-title {
+
+  margin:0 0 8px;
+
+  font-size:13px;
+
+  color:#53699e;
+
+}
+
+
+
+.social-links {
+
+  display:flex;
+
+  gap:8px;
+
+}
+
+
+
+.social-links a {
+
+  width:38px;
+
+  height:38px;
+
+  border-radius:50%;
+
+
+  background:white;
+
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+
+  font-size:16px;
+
+  font-weight:700;
+
+
+  color:#2563eb;
+
+
+  text-decoration:none;
+
+
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+
+
+  transition:0.3s ease;
+
+}
+
+
+
+.social-links a:hover {
+
+  transform:translateY(-3px);
+
+  background:#2563eb;
+
+  color:white;
+
+}
+
+
+
+.social-links i {
+
+  font-size:20px;
+
+  line-height:1;
+
+}
+
+
+
+/* =====================================================
+   LEFT MINI FOOTER
+===================================================== */
+
+
+.left-mini-footer {
+
+  margin-top:35px;
+
+  padding-top:15px;
+
+
+  border-top:1px solid rgba(255,255,255,0.4);
+
+
+  font-size:13px;
+
+  color:#4d6595;
+
+
+}
+
+
+
+.footer-copy {
+
+  margin-bottom:8px;
+
+}
+
+
+
+.footer-links {
+
+  display:flex;
+
+  justify-content:center;
+
+  gap:8px;
+
+}
+
+
+
+.footer-links a {
+
+  color:#4d6595;
+
+  text-decoration:none;
+
+}
+
+
+
+.footer-links a:hover {
+
+  color:#2563eb;
+
+}
+
+
+
+/* =====================================================
+   REMOVE HUGO DEFAULT FOOTER EMPTY SPACE
+===================================================== */
+
+
+.page-footer {
+
+  margin-top:0 !important;
+
+  padding-top:0 !important;
+
+}
+
+
+
+.page-footer > div {
+
+  padding-top:10px !important;
+
+  padding-bottom:10px !important;
+
+}
+
+
+
+footer {
+
+  margin-top:0 !important;
+
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+
+@media(max-width:900px){
+
+  .recent-contact-section {
+
+    grid-template-columns:1fr;
+
+    padding:15px;
+
+  }
+
+}
+
+
+
+
+
+
+/* Center Texts */
+/* Center mini footer content */
+.left-mini-footer {
+    text-align: center;
+    width: 100%;
+}
+
+
+.footer-copy {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+
+.footer-links {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Remove heading icon boxes */
+.recent-heading-icon {
+    display: none;
+}
+
+
+/* Adjust heading spacing after removing icons */
+.recent-heading {
+    gap: 0;
+}
+
+
+
+
+/* =====================================================
+mobile view
+===================================================== */
+@media(max-width:900px){
+
+  .recent-contact-section {
+
+    width:100% !important;
+    max-width:100% !important;
+
+    grid-template-columns:1fr !important;
+
+    padding:15px !important;
+
+    overflow:hidden !important;
+
+    box-sizing:border-box !important;
+  }
+
+}
+
+@media(max-width:900px){
+
+.contact-card{
+
+    width:100% !important;
+
+    max-width:100% !important;
+
+    padding:15px !important;
+
+    box-sizing:border-box !important;
+
+    overflow:hidden !important;
+
+}
+
+}
+
+@media(max-width:900px){
+
+.contact-row{
+
+    display:flex !important;
+
+    flex-wrap:wrap !important;
+
+    width:100% !important;
+
+}
+
+
+.contact-row span{
+
+    overflow-wrap:anywhere !important;
+
+}
+
+}

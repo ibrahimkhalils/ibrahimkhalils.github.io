@@ -1,0 +1,96 @@
+{{ if strings.HasPrefix .RelPermalink "/about" }}
+
+{{ $css := resources.Get "css/about.css" }}
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
+{{ end }}
+
+
+
+{{ if strings.HasPrefix .RelPermalink "/stream" }}
+
+{{ $css := resources.Get "css/stream.css" }}
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
+{{ end }}
+
+
+
+{{ if strings.HasPrefix .RelPermalink "/blog" }}
+
+{{ $css := resources.Get "css/blog.css" }}
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
+{{ end }}
+
+
+
+{{ if strings.HasPrefix .RelPermalink "/talks" }}
+
+{{ $css := resources.Get "css/talks.css" }}
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
+{{ end }}
+
+
+
+{{ if strings.HasPrefix .RelPermalink "/social-media" }}
+
+{{ $css := resources.Get "css/social-media.css" }}
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
+{{ end }}
+
+
+
+{{ if strings.HasPrefix .RelPermalink "/connect" }}
+
+{{ $css := resources.Get "css/connect.css" }}
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
+{{ end }}
+
+
+
+{{ if strings.HasPrefix .RelPermalink "/more" }}
+
+{{ $css := resources.Get "css/more.css" }}
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
+{{ end }}
+
+
+
+{{ if strings.HasPrefix .RelPermalink "/contact" }}
+
+{{ $css := resources.Get "css/contact.css" }}
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
+{{ end }}
+
+
+
+{{ if strings.HasPrefix .RelPermalink "/references" }}
+
+{{ $css := resources.Get "css/references.css" }}
+{{ if $css }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
+{{ end }}

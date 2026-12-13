@@ -1,0 +1,83 @@
+<!-- MY CUSTOM SINGLE FILE -->
+{{ define "main" }} {{ $pub_type_csl := "" }} {{ $pub_type_display := "" }} {{ if .Params.publication_types }} {{ if reflect.IsSlice .Params.publication_types }} {{ $pub_type_csl = index .Params.publication_types 0 }} {{ $pub_type_display = i18n (printf "pub_%s" (strings.Replace $pub_type_csl "-" "_")) | default (strings.Title $pub_type_csl) }} {{ end }} {{ end }} {{/* Page Cover */}} {{ partial "components/cover.html" . }}
+
+
+<div class="page-sidebar-layout">
+
+<aside class="page-sidebar-container">
+
+{{ partial "new-sidebar.html" . }}
+
+</aside>
+
+<div class="page-content-container">
+{{ partial "components/toc.html" . }}
+{{ if .Params.show_breadcrumb }}
+{{ partial "components/breadcrumb.html" . }}
+{{ end }} {{/* Add spacing if cover has overlapping icon */}} {{ $cover := partial "functions/get_cover_image.html" . }} {{ $has_overlap_icon := false }} {{ if $cover }} {{ $icon_config := .Params.cover.icon | default (dict) }} {{ if or $icon_config.name $icon_config.emoji }} {{ $icon_position := $icon_config.position | default "overlap" }} {{ if eq $icon_position "overlap" }} {{ $has_overlap_icon = true }} {{ end }} {{ end }} {{ end }}
+{{/* Inline icon before title if specified */}} {{ if $cover }} {{ $icon_config := .Params.cover.icon | default (dict) }} {{ if or $icon_config.name $icon_config.emoji }} {{ $icon_position := $icon_config.position | default "overlap" }} {{ if eq $icon_position "inline" }} {{ if $icon_config.emoji }} {{ $icon_config.emoji }} {{ else if $icon_config.name }} {{ partial "components/icon.html" (dict "name" $icon_config.name "attributes" "class=\"w-full h-full\"") }} {{ end }} {{- .Title -}} {{ else }} {{- .Title -}} {{ end }} {{ else }} {{- .Title -}} {{ end }} {{ else }} {{- .Title -}} {{ end }}
+{{ $display_date := .Params.event_start | default .Date }}
+{{- if $display_date | and (.Params.show_date | default true) -}} {{- (time $display_date) | time.Format (site.Params.hugoblox.locale.date_format | default ":date_long") -}} {{- if .Params.authors }}·{{ end -}} {{- end -}} {{/* Set Alpine.js flag if author notes exist */}} {{ if isset .Params "author_notes" }} {{ .Store.Set "has_alpine" true }} {{ end }} {{ range $i, $slug := .Params.authors }} {{ $profile := partial "functions/get_author_profile" $slug }} {{ $avatar := $profile.avatar }} {{ if and $i (not $avatar) }},{{ end }}
+{{ with $avatar }} {{ $avatar_32 := .Process "Fill 32x32 Center webp" }} {{ $profile.title }} {{ end }}
+{{ $profile.title }}
+{{/* Add author note tooltip if available */}} {{- if isset $.Params "author_notes" -}} {{- with (index $.Params.author_notes $i) -}} 
+{{.}}
+{{- end -}} {{- end -}} {{ end }} {{ if ne .Params.reading_time false }} · {{ .ReadingTime }} {{ i18n "minute_read" }} {{ end }}
+{{ partial "page_links_div.html" . }}
+{{/* Awards skim row — visible badges above any featured image */}} {{ with .Params.awards }}
+{{ range . }} {{ partial "components/award_badge.html" (dict "award" . "page" $ "variant" "pill") }} {{ end }}
+{{ end }}
+{{ $featured := partial "functions/get_featured_image.html" . }} {{ $image_params := partial "functions/get_page_image_params.html" . }} {{/* Featured image layout */}} {{ if and $featured (not $image_params.preview_only) }} {{/* Fit image within max size. */}} {{ $image := $featured }} {{/* Determine image placement. */}} {{ $placement := $image_params.placement | default 1 }}{{/* Default to full column width. */}} {{/* Configure responsive processing based on placement */}} {{ $image_container := "" }} {{ $responsive_sizes := slice }} {{ $sizes_attr := "" }} {{ if eq $placement 2}} {{ $image_container = "container" }} {{ $responsive_sizes = slice 480 768 1024 1200 1600 }} {{ $sizes_attr = "(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1200px) 80vw, 1200px" }} {{else if eq $placement 3}} {{ $image_container = "container-fluid" }} {{ $responsive_sizes = slice 768 1024 1366 1920 2560 }} {{ $sizes_attr = "(max-width: 768px) 100vw, (max-width: 1366px) 90vw, (max-width: 1920px) 80vw, 2560px" }} {{else}} {{ $image_container = "article-container" }} {{ $responsive_sizes = slice 320 480 640 720 960 }} {{ $sizes_attr = "(max-width: 480px) 100vw, (max-width: 640px) 90vw, (max-width: 720px) 80vw, 720px" }} {{end}} {{/* Image processing gate: - reflect.IsImageResourceProcessable → false for SVG (not processable by Hugo). - GIF: processable by Hugo but we skip to preserve animation frames. */}} {{ $canProcess := and (reflect.IsImageResourceProcessable $featured) (ne $featured.MediaType.SubType "gif") }} {{ if not $canProcess }} {{/* SVG or GIF: render directly without responsive processing */}}
+{{ with $image_params.alt_text }}{{.}}{{ end }} {{ with $image_params.caption }}{{ . | markdownify | emojify }}{{ end }}
+{{ else }} {{/* Pre-fit image to placement constraints, then apply responsive processing */}} {{ $fitted_image := $featured }} {{ if eq $placement 2}} {{ $fitted_image = $featured.Fit "1200x2500" }} {{else if eq $placement 3}} {{ $fitted_image = $featured.Fit "2560x2560" }} {{else}} {{ $fitted_image = $featured.Fit "720x2500" }} {{end}} {{ $responsive := partial "functions/process_responsive_image.html" (dict "image" $fitted_image "mode" "responsive" "sizes" $responsive_sizes ) }} {{/* Featured image - use fitted image dimensions for container, responsive for srcset */}}
+{{ with $image_params.alt_text }}{{.}}{{ end }} {{ with $image_params.caption }}{{ . | markdownify | emojify }}{{ end }}
+{{ end }} {{end}} {{/* EVENT / PUBLICATION METADATA */}} {{ $pub := partial "functions/resolve_publication.html" . }} {{ if .Params.abstract | or (eq .Type "publications") | or (eq .Type "events") }}
+{{ if .Params.abstract }}
+{{ i18n "abstract" }}
+{{ .Params.abstract | markdownify }}
+{{ end }} {{/* If the type is Uncategorized, hide the type. */}} {{ if $pub_type_display }}
+{{ i18n "publication_type" }}
+{{ if and .Params.publication_types (gt (len .Params.publication_types) 0) }} {{ $pub_type_display }} {{ end }}
+{{ end }} {{ if not $pub.is_empty }}
+{{ i18n "publication" }}
+{{ $pub.display | markdownify }}{{ with $pub.publisher }}. {{ . | markdownify }}{{ end }}
+{{ end }} {{/* Work-level flags — independent of whether a venue is set, so preprints can still surface OA/peer-review status. */}} {{ $flags := slice }} {{ if eq .Params.peer_reviewed true }}{{ $flags = $flags | append (i18n "peer_reviewed") }}{{ end }} {{ if eq .Params.open_access true }}{{ $flags = $flags | append (i18n "open_access") }}{{ end }} {{ with $flags }}
+{{ i18n "status" | default "Status" }}
+{{ range . }} {{ . }} {{ end }}
+{{ end }} {{ with .Params.awards }}
+{{ i18n "awards" }}
+{{ range . }} {{ partial "components/award_badge.html" (dict "award" . "page" $ "variant" "row") }} {{ end }}
+{{ end }} {{ with .Params.funding }}
+{{ i18n "funding" }}
+{{ range . }}
+{{ if .url }}{{ .funder }}{{ else }}{{ .funder }}{{ end }}{{ with .grant }} ({{ . }}){{ end }}
+{{ end }}
+{{ end }} {{ with .Params.license }}
+{{ i18n "license" }}
+{{ . }}
+{{ end }} {{ if eq .Type "events" }}
+{{ i18n "date" }}
+{{ partial "functions/get_event_dates" . }}
+{{ end }} {{ if .Params.event_name }}
+{{ i18n "event" }}
+{{ with .Params.event_url }}{{ end }} {{ .Params.event_name | markdownify }} {{ if .Params.event_url }}{{ end }}
+{{ end }} {{ if .Params.location }}
+{{ i18n "location" }}
+{{ .Params.location | markdownify }}
+
+{{ if .Params.address }}
+{{partial "functions/get_address" (dict "root" . "address" .Params.address) }}
+
+{{end}}
+{{ end }}
+{{ end }}
+{{ with .Section }} {{ end }} {{ with .Params.categories }} {{ end }} {{ .Content }}
+{{ partial "recent-contact.html" . }}
+</div>
+
+</div>
+{{ partial "components/last-edited.html" . }}
+{{ .Scratch.Set "invert_pager" true }} 
+{{ partial "page_footer" . }}
+
+{{ end }}

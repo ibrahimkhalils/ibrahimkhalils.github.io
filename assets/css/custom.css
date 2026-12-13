@@ -33,7 +33,7 @@ h1, h2, h3, h4, h5 {
 
     width: 100%;
 
-    z-index: 2000;
+    z-index: 10000;
 
     background: rgba(255,255,255,0.92);
 
@@ -45,110 +45,8 @@ h1, h2, h3, h4, h5 {
 
 
 
-/* =====================================================
-   CUSTOM LEFT SIDEBAR
-===================================================== */
 
 
-.custom-sidebar {
-
-    position: fixed;
-
-    top: var(--navbar-height);
-
-    left: 0;
-
-    width: var(--sidebar-width);
-
-    height: calc(100vh - var(--navbar-height));
-
-    background: var(--sidebar-bg);
-
-    padding: 35px 25px;
-
-    text-align: center;
-
-    overflow-y: auto;
-
-    border-right: 1px solid rgba(148,163,184,0.25);
-
-    box-shadow: 18px 0 40px rgba(15,23,42,0.12);
-
-    z-index: 1000;
-
-}
-
-
-
-.sidebar-avatar {
-
-    width: 200px;
-
-    height: 200px;
-
-    border-radius: 50%;
-
-    object-fit: cover;
-
-    margin: auto;
-
-}
-
-
-
-.custom-sidebar h1 {
-
-    font-size: 2.3rem;
-
-    margin-top: 25px;
-
-    margin-bottom: 15px;
-
-}
-
-
-
-.sidebar-role {
-
-    font-size: 1.1rem;
-
-    font-weight: 600;
-
-    line-height: 1.4;
-
-}
-
-
-
-.sidebar-info {
-
-    margin-top: 35px;
-
-    font-size: 1rem;
-
-    line-height: 1.7;
-
-    text-align: left;
-
-}
-
-
-
-.sidebar-icons {
-
-    margin-top: 35px;
-
-}
-
-
-
-.sidebar-icons a {
-
-    margin: 0 8px;
-
-    font-size: 1.2rem;
-
-}
 
 
 
@@ -325,299 +223,7 @@ h1, h2, h3, h4, h5 {
 
 }
 
-/* =====================================================
-   FINAL HOMEPAGE FIXES
-   Keep this at the very bottom
-===================================================== */
 
-/* Hide sidebar only on homepage */
-body:has(.blox-hero) .custom-sidebar {
-    display: none !important;
-}
-
-body:has(.blox-hero) .page-body {
-    padding-left: 0 !important;
-}
-
-body:has(.blox-hero) .main-content {
-    margin-left: 0 !important;
-    width: 100% !important;
-}
-
-
-.page-body {
-    padding-left: 360px !important;
-}
-
-
-.sidebar-avatar {
-    width: 200px !important;
-    height: 200px !important;
-
-    border-radius: 50% !important;
-
-    object-fit: cover !important;
-}
-
-
-
-
-/* =========================================
-   MODERN SOCIAL ICONS
-========================================= */
-
-.sidebar-icons {
-    margin-top: 35px;
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-}
-
-
-.sidebar-icons a {
-
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: rgba(255,255,255,0.75);
-
-    color: #1f2937;
-
-    font-size: 1.1rem;
-
-    font-weight: 600;
-
-    text-decoration: none;
-
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-
-    transition: all 0.25s ease;
-}
-
-
-.sidebar-icons a:hover {
-
-    transform: translateY(-4px);
-
-    background: #7258ea;
-
-    color: white;
-
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-
-}
-
-
-
-/* Font Awesome icons fix */
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
-
-
-
-/* =========================================
-   AVATAR MODERN STYLE
-========================================= */
-
-.sidebar-avatar {
-
-    border: 5px solid white;
-
-    box-shadow:
-        0 10px 25px rgba(26, 26, 26, 0.50);
-
-}
-
-
-/* =========================================
-   SOCIAL ICON MODERN STYLE
-========================================= */
-
-.sidebar-icons {
-
-    display: flex;
-
-    justify-content: center;
-
-    gap: 14px;
-
-    margin-top: 35px;
-
-}
-
-
-.sidebar-icons a {
-
-    width: 52px;
-
-    height: 52px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: white;
-
-    color: #7258ea;
-
-    box-shadow:
-        0 6px 18px rgba(0,0,0,0.12);
-
-    transition: all 0.25s ease;
-
-}
-
-
-.sidebar-icons a svg {
-
-    width: 22px;
-
-    height: 22px;
-
-}
-
-
-.sidebar-icons a:hover {
-
-    transform: translateY(-5px);
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.4);
-
-}
-
-
-
-.sidebar-icons a {
-
-    width: 44px;
-    height: 44px;
-
-    min-width: 44px;
-    min-height: 44px;
-
-    padding: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    line-height: 1;
-
-}
-
-
-
-.sidebar-icons {
-    gap: 1px;
-}
-
-
-
-
-
-
-/* =========================================
-   MODERN SIDEBAR TYPOGRAPHY
-========================================= */
-
-
-.custom-sidebar h1 {
-
-    font-size: 1.8rem;
-
-    margin-top: 12px;
-
-    margin-bottom: 8px;
-
-    letter-spacing: -0.5px;
-
-}
-
-
-
-.sidebar-role {
-
-    font-size: 1rem;
-
-    line-height: 1;
-
-    margin-bottom: 25px;
-
-}
-
-
-
-.sidebar-info {
-
-    margin-top: 20px;
-
-    font-size: 0.92rem;
-
-    line-height: 1.45;
-    
-    text-align: center;
-
-}
-
-
-
-.sidebar-item {
-
-    margin-bottom: 14px;
-
-}
-
-
-
-.sidebar-item strong {
-
-    font-size: 0.95rem;
-
-    font-weight: 700;
-
-}
-
-
-
-.sidebar-item br + * {
-
-    color: #4b5563;
-
-}
-
-
-
-.location-icon {
-    width: 18px;
-    height: 18px;
-    color: #424243;
-    margin-right: 4px;
-    vertical-align: middle;
-}
-
-.sidebar-item.location-item {
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    gap: 0px;
-
-}
 
 
 /* Homepage biography text alignment */
@@ -645,7 +251,7 @@ body:has(.blox-hero) .main-content {
 
 /* Navbar brand logo size */
 .navbar-brand img {
-    height: 45px;
+    height: 30px;
     width: auto;
     max-height: none;
 }
@@ -686,19 +292,22 @@ body:has(#section-hero) .main-content {
    HOMEPAGE WITHOUT SIDEBAR
 ===================================================== */
 
-body:has(#section-markdown) .custom-sidebar {
+/* =====================================
+   HOMEPAGE WITHOUT SIDEBAR
+===================================== */
+
+body:has(.homepage-slider) .custom-sidebar {
     display: none !important;
 }
 
-body:has(#section-markdown) .page-body {
+body:has(.homepage-slider) .page-body {
     padding-left: 0 !important;
 }
 
-body:has(#section-markdown) .main-content {
+body:has(.homepage-slider) .main-content {
     margin-left: 0 !important;
     width: 100% !important;
 }
-
 
 
 
@@ -1100,3 +709,111 @@ body:has(.homepage-slider) .page-body {
     font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
     font-weight: 300;
 }
+
+
+
+
+
+
+/* =====================================
+   MOBILE HERO FIX
+===================================== */
+
+@media(max-width:768px){
+
+    .hero-text {
+        width:90%;
+    }
+
+
+    .hero-text h1 {
+
+        font-size:2rem !important;
+
+        line-height:1.15 !important;
+
+        word-break:normal;
+
+    }
+
+}
+
+
+
+
+
+@media(max-width:768px){
+
+    .hbb-section .prose {
+
+        text-align:left !important;
+
+    }
+
+}
+
+
+
+/* =====================================
+   MOBILE NAVBAR FIX FINAL
+/* =====================================
+   RESTORE HUGO MOBILE MENU TOGGLE
+===================================== */
+
+@media(max-width:768px){
+
+    #nav-menu{
+        position:absolute !important;
+
+        top:100% !important;
+
+        right:0 !important;
+
+        width:180px !important;
+
+        background:rgba(255,255,255,0.85) !important;
+
+        padding:20px !important;
+
+        flex-direction:column !important;
+
+        gap:4px !important;
+
+        z-index:9999 !important;
+
+    }
+
+
+    #nav-toggle:checked ~ #nav-menu{
+
+        display:flex !important;
+
+    }
+
+
+    #nav-toggle:not(:checked) ~ #nav-menu{
+
+        display:none !important;
+
+    }
+
+
+    #nav-menu .nav-item{
+
+        width:100% !important;
+
+    }
+
+
+    #nav-menu .nav-link{
+
+        text-align:right !important;
+
+    }
+
+}
+
+
+
+
+

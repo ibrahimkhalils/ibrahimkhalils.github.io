@@ -6,22 +6,26 @@ type: landing
 
 sections:
 
+# ==========================
+# Research Projects
+# ==========================
+
   - block: collection
 
     id: research-projects
 
     content:
 
-      title: Research Projects
+      title: "Research Projects"
+
+      text: "Scientific research, publications, and academic projects."
 
       filters:
 
         folders:
-
           - projects
 
         tags:
-
           - Research
 
 
@@ -33,22 +37,26 @@ sections:
 
 
 
+# ==========================
+# Technical Projects
+# ==========================
+
   - block: collection
 
     id: technical-projects
 
     content:
 
-      title: Technical Projects
+      title: "Technical Projects"
+
+      text: "Programming, modelling, simulation, and engineering projects."
 
       filters:
 
         folders:
-
           - projects
 
         tags:
-
           - Technical
 
 
@@ -60,22 +68,26 @@ sections:
 
 
 
+# ==========================
+# Ongoing Projects
+# ==========================
+
   - block: collection
 
     id: ongoing-projects
 
     content:
 
-      title: Ongoing Projects
+      title: "Ongoing Projects"
+
+      text: "Current research and development activities."
 
       filters:
 
         folders:
-
           - projects
 
         tags:
-
           - Ongoing
 
 

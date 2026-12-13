@@ -1,0 +1,42 @@
+<!-- ABOUT SINGLE -->
+
+
+<div class="about-layout-wrapper">
+
+
+    <aside class="about-sidebar-container">
+
+        {{ partial "new-sidebar.html" . }}
+
+    </aside>
+
+
+
+    <main class="about-content-container">
+
+
+        {{- $sections := partial "hbx/sections.html" . -}}
+
+
+        {{ range $index, $block := $sections }}
+
+
+          {{ if or (not $block.demo) ($block.demo | and (eq (os.Getenv "HUGO_BLOX_DEMO" ) "true")) }}
+
+
+            {{ partial "functions/parse_block_v3" (dict "page" $ "block" $block) }}
+
+
+          {{ end }}
+
+
+        {{ end }}
+
+
+    </main>
+
+
+</div>
+
+
+{{ partial "page_footer" . }}

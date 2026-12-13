@@ -1,0 +1,214 @@
+/* =====================================================
+   ABOUT PAGE LAYOUT
+===================================================== */
+
+
+/* Remove Hugo container restriction */
+
+.page-body:has(.about-layout-wrapper){
+
+    padding-left:0 !important;
+
+    padding-right:0 !important;
+
+}
+
+
+
+/* =====================================================
+   MAIN TWO COLUMN LAYOUT
+===================================================== */
+
+
+.about-layout-wrapper {
+
+    display:grid;
+
+    grid-template-columns:360px minmax(0,1fr);
+
+    gap:20px;
+
+
+    width:100%;
+
+    max-width:none;
+
+
+    margin:0;
+
+    padding:0;
+
+
+    align-items:start;
+
+}
+
+
+
+/* =====================================================
+   LEFT SIDEBAR POSITION
+===================================================== */
+
+
+.about-sidebar-container {
+
+    width:360px;
+
+
+    position:sticky;
+
+
+    top:var(--navbar-height);
+
+
+    height:calc(100vh - var(--navbar-height));
+
+
+    overflow:visible;
+
+}
+
+
+
+/* =====================================================
+   RIGHT CONTENT
+===================================================== */
+
+
+.about-content-container {
+
+    min-width:0;
+
+    padding-top:calc(var(--navbar-height) + 20px);
+
+}
+
+
+
+/* =====================================================
+   ABOUT SECTIONS
+===================================================== */
+
+
+.about-content-container .home-section {
+
+
+    margin-top:0 !important;
+
+
+    padding-top:20px !important;
+
+}
+
+
+/* =====================================================
+   Mobile About Layout
+===================================================== */
+
+@media(max-width:900px){
+
+    .about-layout-wrapper {
+
+        grid-template-columns:1fr;
+
+        gap:20px;
+
+    }
+
+
+    .about-sidebar-container {
+
+        width:100%;
+
+        position:relative;
+
+        top:auto;
+
+        height:auto;
+
+    }
+
+
+    .about-content-container {
+
+        width:100%;
+
+        padding-top:20px;
+
+    }
+
+}
+
+/* =====================================================
+   Tablet Layout
+   Sidebar becomes full width
+===================================================== */
+
+@media (max-width:1200px){
+
+    .about-layout-wrapper {
+
+        grid-template-columns:1fr;
+
+        gap:25px;
+
+    }
+
+
+    .about-sidebar-container {
+
+        width:100%;
+
+        position:relative;
+
+        top:auto;
+
+        height:auto;
+
+    }
+
+
+    .new-sidebar {
+
+        width:100%;
+
+    }
+
+
+    .about-content-container {
+
+        width:100%;
+
+        padding-top:20px;
+
+    }
+
+}
+
+
+
+
+/* =====================================================
+   Tablet and Mobile Navbar Offset
+===================================================== */
+
+@media(max-width:1200px){
+
+    .about-layout-wrapper {
+
+        padding-top:var(--navbar-height);
+
+    }
+
+
+    .about-sidebar-container {
+
+        position:relative;
+
+        top:auto;
+
+        height:auto;
+
+    }
+
+}

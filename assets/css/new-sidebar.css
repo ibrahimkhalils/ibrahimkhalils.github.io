@@ -1,0 +1,613 @@
+/* =====================================================
+   NEW SIDEBAR
+   Design Only
+===================================================== */
+
+
+/* =====================================================
+   Global Box Sizing
+===================================================== */
+
+.new-sidebar,
+.new-sidebar * {
+
+    box-sizing:border-box;
+
+}
+
+
+
+/* =====================================================
+   Sidebar Layout
+===================================================== */
+
+
+.new-sidebar {
+
+    width:360px;
+
+    max-width:100%;
+
+
+    background:
+
+        radial-gradient(
+            circle at 50% 12%,
+            rgba(59,130,246,.08),
+            transparent 32%
+        ),
+
+        linear-gradient(
+            180deg,
+            #f8fbff 0%,
+            #f5f7fa 100%
+        );
+
+
+    padding:25px 18px 15px;
+
+
+    text-align:center;
+
+
+    border-right:1px solid rgba(148,163,184,.25);
+
+
+    box-shadow:
+
+        18px 0 40px rgba(15,23,42,.12);
+
+}
+
+
+
+/* =====================================================
+   Profile
+===================================================== */
+
+
+.new-sidebar-profile {
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+
+
+.new-sidebar-avatar {
+
+    width:145px;
+
+    height:145px;
+
+
+    border-radius:50%;
+
+
+    object-fit:cover;
+
+
+    border:4px solid white;
+
+
+    box-shadow:
+
+        0 10px 25px rgba(15,23,42,.15);
+
+
+    transition:
+
+        transform .3s ease,
+
+        box-shadow .3s ease;
+
+}
+
+
+
+.new-sidebar-avatar:hover {
+
+    transform:scale(1.04);
+
+}
+
+
+
+.new-sidebar-name {
+
+    font-size:1.45rem;
+
+
+    margin-top:8px;
+
+    margin-bottom:3px;
+
+
+    color:#000;
+
+
+    line-height:1.1;
+
+}
+
+
+
+.new-sidebar-role {
+
+    font-size:.88rem;
+
+
+    font-weight:500;
+
+
+    line-height:1.25;
+
+
+    max-width:270px;
+
+
+    color:#667085;
+
+}
+
+
+
+/* =====================================================
+   Accent Line
+===================================================== */
+
+
+.new-sidebar-accent {
+
+    width:100px;
+
+    height:3px;
+
+
+    margin:10px auto 14px;
+
+
+    background:#e3eaf3;
+
+
+    border-radius:999px;
+
+
+    position:relative;
+
+}
+
+
+
+.new-sidebar-accent::after {
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    width:38px;
+
+
+    height:3px;
+
+
+    left:50%;
+
+
+    top:0;
+
+
+    transform:translateX(-50%);
+
+
+    background:#268df0;
+
+
+    border-radius:999px;
+
+}
+
+
+
+/* =====================================================
+   Information Cards
+===================================================== */
+
+
+.new-sidebar-info {
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:8px;
+
+
+    text-align:left;
+
+}
+
+
+
+.new-sidebar-card {
+
+    width:100%;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:10px;
+
+
+    padding:8px 10px;
+
+
+    min-height:52px;
+
+
+    background:white;
+
+
+    border:1px solid rgba(226,232,240,.8);
+
+
+    border-radius:15px;
+
+
+    box-shadow:
+
+        0 6px 16px rgba(15,23,42,.06);
+
+
+    transition:
+
+        transform .25s ease,
+
+        box-shadow .25s ease;
+
+}
+
+
+
+.new-sidebar-card:hover {
+
+    transform:translateY(-3px);
+
+
+    box-shadow:
+
+        0 12px 25px rgba(15,23,42,.12);
+
+}
+
+
+
+/* =====================================================
+   Card Icon Circle
+===================================================== */
+
+
+.new-sidebar-card-icon {
+
+
+    width:38px;
+
+
+    height:38px;
+
+
+    min-width:38px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    border-radius:50%;
+
+
+    background:#edf4ff;
+
+
+    font-size:20px;
+
+}
+
+
+
+.new-sidebar-location-icon {
+
+
+    width:20px;
+
+
+    height:20px;
+
+
+    color:#268df0;
+
+}
+
+
+
+/* =====================================================
+   Card Text
+===================================================== */
+
+
+.new-sidebar-card-content {
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+
+
+.new-sidebar-card-content strong {
+
+
+    display:block;
+
+
+    font-size:13.5px;
+
+
+    font-weight:800;
+
+
+    line-height:1.15;
+
+
+    color:#172554;
+
+}
+
+
+
+.new-sidebar-card-content a {
+
+
+    display:block;
+
+
+    margin-top:2px;
+
+
+    font-size:11.5px;
+
+
+    line-height:1.2;
+
+
+    color:#667085;
+
+
+    text-decoration:none;
+
+}
+
+
+
+/* =====================================================
+   CV Button
+===================================================== */
+
+
+.new-sidebar-cv {
+
+
+    margin-top:14px;
+
+
+    margin-bottom:12px;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+}
+
+
+
+.new-sidebar-cv a {
+
+
+    width:150px;
+
+
+    height:42px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    border-radius:999px;
+
+
+    background:#268df0;
+
+
+    color:white;
+
+
+    text-decoration:none;
+
+
+    font-size:15px;
+
+
+    font-weight:700;
+
+
+    transition:
+
+        transform .25s ease,
+
+        box-shadow .25s ease;
+
+}
+
+
+
+.new-sidebar-cv a:hover {
+
+
+    transform:translateY(-3px);
+
+
+    box-shadow:
+
+        0 12px 25px rgba(38,141,240,.35);
+
+}
+
+
+
+/* =====================================================
+   Bottom Accent Line
+===================================================== */
+
+
+.new-sidebar-bottom-accent {
+
+
+    width:100%;
+
+
+    height:3px;
+
+
+    margin:8px auto 14px;
+
+
+    background:#8bc7ff;
+
+
+    border-radius:999px;
+
+}
+
+
+
+/* =====================================================
+   Social Icons
+===================================================== */
+
+
+.new-sidebar-icons {
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    gap:10px;
+
+}
+
+
+
+.new-sidebar-icons a {
+
+
+    width:42px;
+
+
+    height:42px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    border-radius:50%;
+
+
+    background:white;
+
+
+    box-shadow:
+
+        0 5px 15px rgba(15,23,42,.08);
+
+
+    transition:
+
+        transform .25s ease,
+
+        box-shadow .25s ease;
+
+}
+
+
+
+.new-sidebar-icons a:hover {
+
+
+    transform:translateY(-4px);
+
+
+    box-shadow:
+
+        0 10px 22px rgba(15,23,42,.15);
+
+}
+
+
+
+/* =====================================================
+   Mobile Only
+===================================================== */
+
+
+@media(max-width:700px){
+
+
+    .new-sidebar {
+
+        width:100%;
+
+        padding:25px 15px 15px;
+
+    }
+
+
+}

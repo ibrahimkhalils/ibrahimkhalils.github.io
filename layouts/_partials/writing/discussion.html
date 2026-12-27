@@ -1,0 +1,43 @@
+{{ $config := hugo.Data.discussion }}
+{{ $id := .Params.discussion_id | default .File.UniqueID }}
+{{ $prefix := cond (eq .Type "talks") "talk-" "" }}
+{{ $key := printf "%s%s" $prefix $id }}
+{{ if or (not (findRE "^[a-z0-9][a-z0-9_-]{0,95}$" $key)) (and (not $prefix) (hasPrefix $id "talk-")) }}
+  {{ errorf "Invalid discussion ID on %s. The talk- prefix is reserved for Talks." .RelPermalink }}
+{{ end }}
+{{ if gt (len (where .Parent.RegularPages "Params.discussion_id" $id)) 1 }}
+  {{ errorf "Duplicate discussion ID %s in %s" $id .Parent.RelPermalink }}
+{{ end }}
+<section id="discussion" lang="en" aria-labelledby="discussion-heading"
+  data-endpoint="{{ $config.endpoint }}" data-article="{{ $key }}">
+  <h2 id="discussion-heading">Join the Discussion</h2>
+  <p>Share your thoughts, perspectives or constructive criticism. Meaningful and respectful discussions are always welcome.</p>
+  <details>
+    <summary>Privacy and moderation</summary>
+    <p>Ibrahim Khalil reviews submissions. Your name, comment, reply context and publication date become public only after approval. Keep private details out of your name and message. Email{{ if $config.mobile }} and optional mobile number{{ end }} stay private for moderation, abuse prevention and follow-up.</p>
+    <p>Opening comments sends technical request data including your IP to Supabase, which hosts the discussion and stores submissions and a dated acknowledgment. GitHub Pages serves the {{ if $prefix }}talk page{{ else }}article{{ end }}. Optional email alerts to the moderator contain no reader details.</p>
+    <p>Approved discussions are kept for up to 365 days from submission. Other entries expire after 30 days. Replies may disappear with their parent. Daily cleanup may be delayed during outages. Private backups rotate within 30 days.</p>
+    {{ range where hugo.Data.authors.me.links "icon" "at-symbol" }}<p>To withdraw consent, request access or deletion, <a href="{{ .url }}">email Ibrahim Khalil</a> from the address you used and include the {{ if $prefix }}talk{{ else }}article{{ end }} link.</p>{{ end }}
+  </details>
+  <form method="post">
+    <fieldset disabled>
+      <div hidden><label>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label></div>
+      <div class="discussion-fields">
+        <label>Full name<input name="name" autocomplete="name" dir="auto" maxlength="80" required></label>
+        <label>Email address<input name="email" type="email" pattern=".+@.+\..+" autocomplete="email" maxlength="254" required></label>
+      </div>
+      {{ if $config.mobile }}<label>Mobile number (optional)<input name="mobile" type="tel" autocomplete="tel" maxlength="24"></label>{{ end }}
+      <div hidden data-reply><span></span> <button type="button">Cancel reply</button></div>
+      <label>Comment<textarea name="comment" rows="5" dir="auto" required maxlength="3000"></textarea></label>
+      <label class="discussion-consent"><input type="checkbox" name="consent" required><span>I’ve read the privacy notice and agree to processing and publication as described above.</span></label>
+      <button type="submit">Submit Comment</button>
+    </fieldset>
+  </form>
+  <p role="status">{{ if $config.endpoint }}Open comments to read or participate.{{ else }}Discussion is currently unavailable. Submissions are disabled.{{ end }}</p>
+  {{ if $config.endpoint }}
+    <button type="button" data-load>Open comments</button>
+    <noscript>Enable JavaScript to load comments.</noscript>
+    <div data-thread hidden><h3></h3><div data-posts></div><button type="button" hidden data-more>Show more comments</button></div>
+    {{ with resources.Get "js/discussion.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+  {{ end }}
+</section>

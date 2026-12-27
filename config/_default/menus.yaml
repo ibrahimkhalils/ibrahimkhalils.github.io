@@ -24,23 +24,6 @@ main:
     url: '/research-projects/'
     weight: 20
 
-  - name: Research Projects
-    url: '/research-projects/research/'
-    parent: RESEARCH & PROJECTS
-    weight: 21
-
-  - name: Technical Projects
-    url: '/research-projects/technical/'
-    parent: RESEARCH & PROJECTS
-    weight: 22
-
-  - name: Ongoing Projects
-    url: '/research-projects/ongoing/'
-    parent: RESEARCH & PROJECTS
-    weight: 23
-
-
-
   # Stream
 
   - name: STREAM
@@ -48,21 +31,18 @@ main:
     weight: 30
 
   - name: Blog Articles
+    params:
+      icon: book
     url: '/stream/blog/'
     parent: STREAM
     weight: 31
 
   - name: Talks
+    params:
+      icon: microphone
     url: '/stream/talks/'
     parent: STREAM
     weight: 32
-
-  - name: Social Media
-    url: '/stream/social-media/'
-    parent: STREAM
-    weight: 33
-
-
 
   # Connect Page
 
@@ -79,11 +59,15 @@ main:
     weight: 50
 
   - name: Contact
+    params:
+      icon: mail
     url: '/contact/'
     parent: MORE
     weight: 51
 
-  - name: References
+  - name: References & Testimonials
+    params:
+      icon: award
     url: '/references/'
     parent: MORE
     weight: 52

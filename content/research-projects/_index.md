@@ -4,97 +4,11 @@ summary: "A collection of my research, technical, and ongoing projects."
 date: 2026-09-18
 type: landing
 
-sections:
+cover: dhaka-2022.jpg
+banner_credit: Banner image by Lauren Dauphin, NASA Earth Observatory, using USGS Landsat data
+banner_source: https://science.nasa.gov/earth/earth-observatory/rising-flood-risks-in-bangladesh-150274/
 
-# ==========================
-# Research Projects
-# ==========================
-
-  - block: collection
-
-    id: research-projects
-
-    content:
-
-      title: "Research Projects"
-
-      text: "Scientific research, publications, and academic projects."
-
-      filters:
-
-        folders:
-          - projects
-
-        tags:
-          - Research
-
-
-    design:
-
-      view: article-grid
-
-      columns: 2
-
-
-
-# ==========================
-# Technical Projects
-# ==========================
-
-  - block: collection
-
-    id: technical-projects
-
-    content:
-
-      title: "Technical Projects"
-
-      text: "Programming, modelling, simulation, and engineering projects."
-
-      filters:
-
-        folders:
-          - projects
-
-        tags:
-          - Technical
-
-
-    design:
-
-      view: article-grid
-
-      columns: 2
-
-
-
-# ==========================
-# Ongoing Projects
-# ==========================
-
-  - block: collection
-
-    id: ongoing-projects
-
-    content:
-
-      title: "Ongoing Projects"
-
-      text: "Current research and development activities."
-
-      filters:
-
-        folders:
-          - projects
-
-        tags:
-          - Ongoing
-
-
-    design:
-
-      view: article-grid
-
-      columns: 2
-
+layout: project-index
+cascade:
+  layout: project-index
 ---

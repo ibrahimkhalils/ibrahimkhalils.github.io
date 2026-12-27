@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{/* Keep the existing first-page redirect without splitting the collection. */}}
+{{ $legacy := .Paginate (first 0 .RegularPages) }}
+{{ $review := and hugo.IsServer (eq hugo.Environment "review") }}
+{{ $entries := slice }}
+{{ $ids := slice }}
+{{ range hugo.Data.references.entries }}
+  {{ if and (or (eq .approved true) $review) (eq .visible true) (strings.TrimSpace (.name | default "")) (strings.TrimSpace (.statement | default "")) }}
+    {{ if or (not (findRE "^[a-z0-9][a-z0-9-]*$" (.id | default ""))) (in $ids .id) }}
+      {{ errorf "Each visible academic reference needs a unique lowercase slug in data/references.yaml" }}
+    {{ end }}
+    {{ if and .adapted (not .source) }}{{ errorf "Adapted reference %s requires a source" .id }}{{ end }}
+    {{ $ids = $ids | append .id }}
+    {{ $entries = $entries | append . }}
+  {{ end }}
+{{ end }}
+{{ $entries = sort $entries "order" }}
+<main class="ink ink-index references-page" data-pagefind-body>
+  <header class="reference-mast">
+    {{ with .Params.cover }}{{ with resources.Get . }}
+      <img class="reference-campus" src="{{ (.Resize "1440x webp q82").RelPermalink }}"
+           srcset="{{ (.Resize "800x webp q80").RelPermalink }} 800w, {{ (.Resize "1440x webp q82").RelPermalink }} 1440w"
+           sizes="(max-width:760px) 100vw, 72vw" alt="">
+    {{ end }}{{ end }}
+    <div>
+      {{ partial "section-links.html" (dict "page" . "group" "MORE") }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </header>
+  {{ if $entries }}
+    {{ with .Params.label }}<p class="reference-heading">{{ . }}</p>{{ end }}
+  {{ end }}
+  {{ range $entries }}
+    <article tabindex="-1" id="reference-{{ .id }}" aria-labelledby="mentor-{{ .id }}"{{ if ne .approved true }} data-pagefind-ignore{{ end }}>
+      {{ partial "references/profile.html" (merge . (dict "review" $review)) }}
+      {{ partial "references/testimonial.html" . }}
+    </article>
+  {{ end }}
+  {{ with .Params.acknowledgment }}
+    <div class="reference-thanks{{ if not $entries }} reference-intro{{ end }}">
+      {{ partial "writing/book.html" . }}
+      <p>{{ . }}</p>
+      {{ if not $entries }}
+        <nav aria-label="Related pages">
+          {{ range slice "/about/academic-background" "/contact" }}
+            {{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a>{{ end }}
+          {{ end }}
+        </nav>
+      {{ end }}
+    </div>
+  {{ end }}
+</main>
+{{ end }}

@@ -1,0 +1,6 @@
+{{- $url := .url | default "" -}}
+{{- with .author_icon -}}
+  {{- range first 1 (where hugo.Data.authors.me.links "icon" .) }}{{ $url = .url }}{{ end -}}
+{{- end -}}
+{{- if or (eq .visible false) (not .name) (not (findRE "^https://[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}/[^/?#[:space:]][^[:space:]]*$" $url)) }}{{ $url = "" }}{{ end -}}
+{{- return $url -}}

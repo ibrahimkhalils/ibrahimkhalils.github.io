@@ -1,0 +1,89 @@
+{{ define "main" }}
+{{ $sections := slice }}
+{{ $data := hugo.Data.professional }}
+{{ $icons := dict "overview" "book" "experience" "briefcase" "expertise" "layers" "competencies" "code" "workflows" "nodes" "contributions" "document" }}
+{{ range slice
+  (slice "overview" "Professional Overview")
+  (slice "experience" "Professional Experience")
+  (slice "expertise" "Professional Expertise")
+  (slice "competencies" "Technical Competencies")
+  (slice "workflows" "Professional Methods & Workflows")
+  (slice "contributions" "Professional Contributions")
+}}
+  {{ $key := index . 0 }}
+  {{ $title := index . 1 }}
+  {{ with index $data $key }}
+    {{ $sections = $sections | append (dict "key" $key "title" $title "items" . "symbol" (index $icons $key)) }}
+  {{ end }}
+{{ end }}
+{{ $cv := .Params.cv }}
+{{ $hasCV := and $cv (fileExists (printf "static%s" $cv)) }}
+<main class="academic ac-profile professional" data-pagefind-body>
+  <header class="ac-banner">
+    {{ with $data.cover }}
+      {{ with resources.Get (printf "images/professional/%s" .) }}
+        {{ $cover := .Fill "1440x540 Center webp q82" }}
+        {{ $small := .Fill "800x540 Center webp q80" }}
+        <img src="{{ $cover.RelPermalink }}" srcset="{{ $small.RelPermalink }} 800w, {{ $cover.RelPermalink }} 1440w"
+             sizes="(max-width: 780px) 100vw, 67vw" width="1440" height="540" alt="" fetchpriority="high">
+      {{ end }}
+    {{ end }}
+    <div class="ac-banner-copy">
+      {{ partial "academic/banner-nav.html" . }}
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Summary }}</p>
+      <ul class="ac-facts">
+        {{ with $data.experience }}<li><strong>{{ len . }}</strong> {{ if eq (len .) 1 }}role{{ else }}roles{{ end }}</li>{{ end }}
+        {{ with $data.expertise }}<li><strong>{{ len . }}</strong> {{ if eq (len .) 1 }}area{{ else }}areas{{ end }} of expertise</li>{{ end }}
+        {{ with $data.workflows }}<li><strong>{{ len . }}</strong> {{ if eq (len .) 1 }}workflow{{ else }}workflows{{ end }}</li>{{ end }}
+      </ul>
+    </div>
+  </header>
+  {{ partial "academic/related.html" . }}
+  <div class="ac-layout">
+    {{ partial "academic/navigation.html" $sections }}
+    <div class="ac-content">
+      {{ range $sections }}
+        <section id="{{ .key }}" aria-labelledby="{{ .key }}-title">
+          <div class="pro-heading">
+            <h2 id="{{ .key }}-title" tabindex="-1">{{ partial "academic/icon.html" .symbol }}{{ .title }}</h2>
+            {{ if and $hasCV (eq .key "overview") }}<a class="pro-download" href="{{ $cv }}" download>{{ partial "academic/icon.html" "download" }} Download CV</a>{{ end }}
+          </div>
+          {{ if eq .key "overview" }}
+            <div class="ac-intro"><div>
+              {{ with $.Params.intro }}<p class="pro-intro">{{ . }}</p>{{ end }}
+              {{ .items | markdownify }}
+            </div></div>
+          {{ else if eq .key "expertise" }}
+            {{ partial "academic/subjects.html" .items }}
+          {{ else if eq .key "competencies" }}
+            <dl class="pro-skills">
+            {{ range .items }}{{ if .skills }}<div><dt>{{ .title }}</dt><dd>{{ delimit .skills " · " }}</dd></div>{{ end }}{{ end }}
+            </dl>
+          {{ else if eq .key "workflows" }}
+            <p class="ac-muted">These sequences summarize methods I used across assignments. Each step represents a typical task.</p>
+            <div class="pro-grid">
+            {{ range .items }}
+              <article class="pro-flow">
+                <h3>{{ with .icon }}{{ partial "academic/icon.html" . }}{{ end }}{{ .title }}</h3>
+                <ol>{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol>
+              </article>
+            {{ end }}
+            </div>
+          {{ else }}
+            {{ partial (printf "professional/%s.html" .key) .items }}
+          {{ end }}
+        </section>
+      {{ end }}
+      {{ if $hasCV }}
+        <section class="pro-cv">
+          <div><h2>{{ partial "academic/icon.html" "document" }}Curriculum Vitae</h2><p>Explore my complete professional experience, technical competencies and academic qualifications.</p></div>
+          <a class="pro-download" href="{{ $cv }}" download>{{ partial "academic/icon.html" "download" }} Download CV (PDF)</a>
+        </section>
+      {{ end }}
+      {{ with $data.banner_credit }}<p class="ac-muted pro-credit"><a href="{{ $data.banner_source }}">{{ . }} ↗</a></p>{{ end }}
+    </div>
+  </div>
+  {{ partial "academic/related.html" . }}
+</main>
+{{ end }}

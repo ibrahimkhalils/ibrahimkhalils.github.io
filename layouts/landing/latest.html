@@ -1,0 +1,80 @@
+{{ define "main" }}
+{{ $copy := .Params.latest }}
+{{ $projects := slice }}
+{{ with site.GetPage "/research-projects/research" }}
+  {{ range .Params.items }}
+    {{ $item := . }}
+    {{ with .page }}
+      {{ with site.GetPage . }}
+        {{ $date := .PublishDate }}
+        {{ with $item.project_date }}{{ $date = time.AsTime . }}{{ end }}
+        {{ if and (not .Draft) (not (.PublishDate.After now)) (not ($date.After now)) }}
+          {{ $projects = $projects | append (dict "page" . "date" $date.Unix "item" $item) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<main data-pagefind-body>
+  {{ partial "landing_page.html" . }}
+  <div class="latest">
+    <section id="research-projects">
+      <h2>{{ $copy.projects }}</h2>
+      <div class="latest-grid">
+        {{ range first $copy.per_section (sort $projects "date" "desc") }}
+          {{ $item := .item }}
+          <article>
+            <a href="{{ .page.RelPermalink }}">
+              {{ with partial "project-image.html" $item }}
+                {{ $img := .Resize "800x webp q90" }}
+                <div class="latest-image {{ $item.preview }}"><img loading="lazy" src="{{ $img.RelPermalink }}" alt="{{ $item.alt }}"></div>
+              {{ end }}
+              <div>
+                {{ with $item.topics }}<small>{{ delimit (first 2 .) " · " }}</small>{{ end }}
+                <h3>{{ .page.Title }}</h3>
+                <p>{{ $item.text }}</p>
+              </div>
+            </a>
+          </article>
+        {{ end }}
+      </div>
+    </section>
+    {{ range slice "blog" "talks" }}
+      {{ $kind := . }}
+      {{ $group := site.GetPage (printf "/stream/%s" .) }}
+      {{ $posts := where (where $group.RegularPages "Draft" false) "PublishDate" "le" now }}
+      <section id="{{ $kind }}">
+        <h2>{{ index $copy $kind }}</h2>
+        <div class="latest-grid">
+          {{ range first $copy.per_section $posts.ByPublishDate.Reverse }}
+            {{ $page := . }}
+            <article>
+              <a href="{{ .RelPermalink }}">
+                <div class="latest-image">
+                  {{ if eq $kind "talks" }}
+                    {{ partial "talks/poster.html" (dict "page" . "mode" "grid") }}
+                  {{ else }}
+                    {{ $img := partial "functions/get_featured_image" . }}
+                    {{ with .Params.display_image }}{{ with $page.Resources.GetMatch . }}{{ $img = . }}{{ end }}{{ end }}
+                    {{ with $img }}
+                      {{ if reflect.IsImageResourceProcessable . }}{{ $img = .Resize "640x webp q85" }}{{ end }}
+                      <img loading="lazy" src="{{ $img.RelPermalink }}" alt="{{ $page.Params.image.alt_text | default "" }}">
+                    {{ end }}
+                  {{ end }}
+                </div>
+                <div>
+                  <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2 January 2006" }}</time>
+                  <h3 lang="{{ .Params.writing_language }}">{{ .Title }}</h3>
+                  <p lang="{{ .Params.writing_language }}">{{ or .Params.summary .Params.subtitle .Summary | plainify | truncate 145 }}</p>
+                </div>
+              </a>
+            </article>
+          {{ else }}
+            {{ if eq $kind "talks" }}<p>{{ $copy.empty_talks }}</p>{{ end }}
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </div>
+</main>
+{{ end }}

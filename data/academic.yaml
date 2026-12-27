@@ -1,0 +1,144 @@
+# The banner is independent of the gallery.
+cover: /images/academic/academic-background.jpg
+# journey:
+#   origin: Savar
+#   destination: Erlangen
+
+overview: |
+  I began studying geography and environmental sciences at Jahangirnagar University in Bangladesh. I combine observations on the ground with GIS and satellite imagery to study environmental change.
+
+  At FAU in Germany, I study physical geography with a focus on climate and environmental sciences. One question connects my work in both countries: how does the growth of cities and industrial areas change the temperature of the land around them? I use remote sensing and geospatial analysis to investigate that question in Savar, Bangladesh.
+
+# Keep qualifications in reverse chronological order. Course entries refer to these IDs.
+# Optional fields: department, start, end, status, specialization, description,
+# thesis, grade, certificate (path under static/). Dates are display strings.
+education:
+  - id: fau
+    title: "M.Sc. in Physical Geography: Climate and Environmental Sciences"
+    institution: Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)
+    location: Erlangen, Germany
+    logo: /images/academic/fau.svg
+    url: https://www.fau.de/
+    start: May 2024
+    status: Currently pursuing
+    specialization: Climate and environmental sciences
+    description: My coursework combines satellite image analysis with programming for GIS and remote sensing.
+  - id: ju-bsc
+    title: B.Sc. in Geography and Environment
+    institution: Jahangirnagar University
+    location: Savar, Dhaka, Bangladesh
+    logo: /images/academic/ju.png
+    url: https://juniv.edu/
+    start: Jan 2013
+    end: Mar 2017
+    grade: "3.60 out of 4.0"
+  - id: ndc-hsc
+    title: Higher Secondary Certificate (HSC) in Humanities
+    institution: Notre Dame College
+    logo: /images/academic/ndc.png
+    location: Dhaka, Bangladesh
+    url: https://ndc.edu.bd/
+    start: "2009"
+    end: "2011"
+    grade: "GPA 4.70 out of 5.00"
+    description: "Core subjects: Economics, Logic and Statistics."
+
+specializations:
+  - title: Remote Sensing & Earth Observation
+    icon: satellite
+    text: Processing satellite imagery and spectral indices to monitor environmental change and land surface temperature.
+  - title: GIS & Geoinformatics
+    icon: map
+    text: Managing spatial data, analysing geographic patterns and building digital maps and models.
+  - title: Climate & Environmental Sciences
+    icon: climate
+    text: Studying urban climate and environmental change through climate modelling and sustainability research.
+  - title: Physical Geography
+    icon: terrain
+    text: Exploring how Earth surface processes shape landscapes and connect geomorphology with environmental systems.
+  - title: Geospatial AI & Data Science
+    icon: nodes
+    text: Combining machine learning, statistics and scientific programming in computational geography.
+  - title: Field & Laboratory Methods
+    icon: flask
+    text: Connecting GNSS surveys and field observations with environmental sampling and soil analysis.
+
+# Use the title as shown in the CV. Optional per course: semester, ects,
+# description, outcomes, tools, assignments, project (URL). A degree ID supplies
+# the institution automatically, or specify university directly.
+coursework:
+  - title: Geospatial Science & Remote Sensing
+    courses:
+      - title: "Remote sensing: Spectroscopy and analysis of spectral data"
+        degree: fau
+      - title: Applications of Geographic Information Systems (GIS)
+        degree: ju-bsc
+      - title: Remote Sensing for Resource Appraisal and Mapping
+        degree: ju-bsc
+  - title: Computational & Analytical Methods
+    courses:
+      - title: Scripting for remote sensing of the environment
+        degree: fau
+      - title: Scripting for GIS analysis
+        degree: fau
+      - title: Digital Image Processing
+        degree: ju-bsc
+
+# Replace [] with a list of records when available. All fields except title are optional.
+# - title: ...
+#   degree: ...
+#   university: ...
+#   year: ...
+#   supervisor: ...
+#   summary: ...
+#   abstract: |
+#     ...
+#   objectives: ...
+#   study_area: ...
+#   methodology: ...
+#   findings: ...
+#   keywords: [...]
+#   image: /images/academic/...
+#   alt: ...
+#   pdf: /uploads/...
+#   project: /projects/...
+theses: []
+
+# Only completed: true records appear. Optional: logo, duration, skills,
+# credential_id, certificate (local file), verification (HTTPS URL).
+certifications:
+  - title: The R and R Studio Environment
+    issuer: Virtual University of Bavaria
+    category: Programming and Data Science
+    start: Oct 2025
+    date: Jan 2026
+    completed: true
+  - title: "Learn to Program: The Fundamentals (Python)"
+    issuer: Coursera
+    category: Programming and Data Science
+    start: Apr 2020
+    date: May 2020
+    completed: true
+
+# List in chronological order. Optional: institution, date, description,
+# document (local path), url (external link).
+achievements: []
+
+# Use an existing image under static/ with a leading slash. Optional: date, location,
+# caption and category. Filters appear for multiple categories and 4+ images.
+gallery:
+  - image: /images/academic/notre-dame-college.jpg
+    title: Notre Dame College
+    alt: A red mosaic monument surrounded by palms and shrubs at Notre Dame College
+    location: Dhaka, Bangladesh
+    category: College Life
+  - image: /images/academic/jahangirnagar-university.png
+    title: Jahangirnagar University
+    alt: The red-brick Shaheed Minar above the lawns and trees of Jahangirnagar University
+    location: Savar, Dhaka, Bangladesh
+    category: University Life
+  - image: /images/academic/fau-erlangen.jpg
+    title: Friedrich-Alexander University of Erlangen–Nuremberg
+    alt: An aerial view of Erlangen Palace and the surrounding university grounds
+    location: Erlangen, Germany
+    category: University Life

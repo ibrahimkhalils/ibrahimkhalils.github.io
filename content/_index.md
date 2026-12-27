@@ -3,6 +3,13 @@ title: ''
 summary: ''
 date: 2022-10-24
 type: landing
+layout: latest
+latest:
+  per_section: 4
+  projects: Recent Research Projects
+  blog: Recent Blog Articles
+  talks: Recent Talks
+  empty_talks: No talks published yet.
 
 sections:
 
@@ -20,56 +27,45 @@ sections:
         {{< raw >}}
         <div class="homepage-slider">
 
-          <img src="/images/hero/hero-image.jpg">
-          <img src="/images/hero/fau.jpg">
-          <img src="/images/hero/fau2.jpg">
+          {{< hero-image "hero-image.jpg" "first" >}}
+          {{< hero-image "fau.jpg" >}}
+          {{< hero-image "fau2.jpg" >}}
 
 
           <div class="hero-text">
 
-              <h1>
-                  <span id="typing-text"></span>
+              <h1 id="typing-text">
+                  <span>Driven by Curiosity,</span>
+                  <span>Guided by Science,</span>
+                  <span>Inspired by Discovery...</span>
               </h1>
 
           </div>
 
-          <script src="/js/hero-typing.js"></script>
         </div>
         {{< /raw >}}
 
 
   - block: markdown
 
+    id: home-intro
     content:
-
       title: 'I am...'
 
       subtitle: ''
 
       text: |-
 
-        Ibrahim Khalil, a Physical Geography researcher specializing in GIS, Remote Sensing, and spatial data analysis. My work focuses on using satellite observations and geospatial technologies to understand environmental changes, urban dynamics, and sustainability challenges.
+        Ibrahim Khalil, a physical geography researcher and geospatial analyst based in Germany. I studied Geography and Environment at Jahangirnagar University in Bangladesh and am now pursuing a master’s degree in Physical Geography at FAU Erlangen-Nürnberg, where I focus on climate and environmental sciences.
 
-        With experience in land cover analysis, urban heat studies, GNSS-based field data collection, and spatial modelling, I aim to develop data-driven approaches for addressing complex environmental problems.
+        My research starts with a question about Savar, Bangladesh. As factories and neighborhoods expand, which parts of the landscape grow hotter? I use satellite imagery and GIS to map changes in land cover and surface temperature from 2000 to 2025. Comparing these maps helps me trace how urban heat shifts over time.
+
+        My work as a GIS specialist and research assistant has also taken me into the field. In Cox’s Bazar, I helped establish a GNSS network for precise surveying. I also prepared ground control data for drone mapping and checked field survey data. Outside my research, I write in Bengali about politics, philosophy and everyday life.
 
         [Read More About Me →](/about/)
 
-    design:
-
-      columns: '1'
-
-      spacing:
-
-        padding: ["100px", "0", "80px", "0"]
-
-      background:
-
-        gradient_mesh:
-
-          enable: true
-
-
-
+# Previous collection settings retained outside the active landing sections.
+legacy_sections:
   - block: collection
 
     id: research-projects

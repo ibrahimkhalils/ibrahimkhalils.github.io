@@ -1,0 +1,6 @@
+{{ $p := .page }}
+{{ with partial "functions/get_featured_image" $p }}
+  {{ $img := . }}
+  {{ if and (reflect.IsImageResourceProcessable .) (gt .Width 800) }}{{ $img = .Resize (cond (eq $.mode "grid") "800x webp q84" "1280x webp q84") }}{{ end }}
+  <img src="{{ $img.RelPermalink }}" alt="{{ $p.Params.image.alt_text | default $p.Title }}" {{ if eq $.mode "grid" }}loading="lazy"{{ end }}>
+{{ else }}{{ partial "talks/sound.html" $p }}{{ end }}

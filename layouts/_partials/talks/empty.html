@@ -1,0 +1,43 @@
+{{/* Only published writing is linked here. The first public talk replaces this panel. */}}
+<div class="stream-layout">
+  <aside>
+    {{ partial "writing/stream-nav.html" . }}
+  </aside>
+  <div>
+    <section class="talk-intro">
+      <h2>{{ partial "academic/icon.html" "microphone" }}{{ .Params.label }}</h2>
+      <p>{{ .Params.intro }}</p>
+      <div class="talk-notice">
+        <div>
+          <h3>{{ .Params.empty_title }}</h3>
+          <p>{{ .Params.empty_text }}</p>
+        </div>
+        {{ partial "talks/sound.html" . }}
+      </div>
+    </section>
+    {{ with site.GetPage "/stream/blog" }}
+      {{ $blog := . }}
+      {{ with first 2 (where .RegularPages.ByPublishDate.Reverse "Draft" false) }}
+        <section class="talk-reading" data-pagefind-ignore>
+          <div class="ink-bar">
+            <h2>{{ partial "academic/icon.html" "book" }}Recent writing</h2>
+            <a href="{{ $blog.RelPermalink }}">All articles →</a>
+          </div>
+          {{ range . }}
+            {{ $meta := partial "writing/meta.html" . }}
+            <article>
+              {{ partial "writing/image.html" (dict "page" . "mode" "grid") }}
+              <div>
+                <h3 lang="{{ $meta.lang }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <div class="ink-meta">
+                  <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2 Jan 2006" }}</time>
+                  {{ with $meta.categories }}<span>{{ index . 0 }}</span>{{ end }}
+                </div>
+              </div>
+            </article>
+          {{ end }}
+        </section>
+      {{ end }}
+    {{ end }}
+  </div>
+</div>

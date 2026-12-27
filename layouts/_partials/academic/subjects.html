@@ -1,0 +1,7 @@
+<div class="ac-grid ac-subjects">
+  {{ range . }}<article>
+    {{ with .icon }}{{ partial "academic/icon.html" . }}{{ end }}
+    <h3>{{ .title }}</h3>
+    {{ with .text }}<p>{{ . }}</p>{{ end }}
+  </article>{{ end }}
+</div>

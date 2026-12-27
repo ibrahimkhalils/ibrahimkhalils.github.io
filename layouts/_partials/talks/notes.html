@@ -1,0 +1,23 @@
+{{ with .Params.chapters }}
+<section class="talk-chapters">
+  <h2 lang="en">Chapters</h2>
+  {{ range sort . "seconds" }}
+    <div><button disabled data-seek="{{ .seconds }}">{{ partial "talks/time.html" .seconds }} · {{ .title }}</button>
+    {{ with .description }}<small>{{ . }}</small>{{ end }}</div>
+  {{ end }}
+</section>
+{{ end }}
+{{ range .Params.transcripts }}
+<details class="talk-transcript" lang="{{ .lang | default $.Params.writing_language }}">
+  <summary lang="en">Read Transcript · {{ if eq (.lang | default $.Params.writing_language) "bn" }}বাংলা{{ else }}English{{ end }}</summary>
+  {{ with .text }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
+  {{ range .entries }}
+    <p>{{ if isset . "seconds" }}<button disabled data-seek="{{ .seconds }}">{{ partial "talks/time.html" .seconds }}</button> {{ end }}
+      {{ with .speaker }}<strong>{{ . }}</strong> {{ end }}{{ .text }}</p>
+  {{ end }}
+  {{ with .download }}{{ with $.Resources.GetMatch . }}<a download href="{{ .RelPermalink }}">Download transcript</a>{{ end }}{{ end }}
+</details>
+{{ end }}
+{{ $files := slice }}
+{{ range .Params.documents }}{{ $name := .title }}{{ with $.Resources.GetMatch .file }}{{ $files = $files | append (dict "name" $name "url" .RelPermalink) }}{{ end }}{{ end }}
+{{ with $files }}<h2 lang="en">Supporting materials</h2>{{ range . }}<p><a href="{{ .url }}">{{ .name }}</a></p>{{ end }}{{ end }}

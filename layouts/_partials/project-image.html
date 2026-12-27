@@ -1,0 +1,7 @@
+{{ $source := false }}
+{{ if .image }}
+  {{ $source = resources.Get (printf "images/professional/%s" .image) }}
+{{ else }}
+  {{ with site.GetPage .page }}{{ $source = .Resources.GetMatch "featured.*" }}{{ end }}
+{{ end }}
+{{ return $source }}

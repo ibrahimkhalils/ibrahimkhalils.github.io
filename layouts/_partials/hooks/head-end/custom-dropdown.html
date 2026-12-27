@@ -1,5 +1,5 @@
 {{ $js := resources.Get "js/custom-dropdown.js" }}
 
 {{ if $js }}
-<script src="{{ $js.RelPermalink }}" defer></script>
+<script src="{{ ($js | minify | fingerprint).RelPermalink }}" defer></script>
 {{ end }}

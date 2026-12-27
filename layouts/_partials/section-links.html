@@ -1,0 +1,12 @@
+{{- $page := .page -}}
+{{- range where site.Menus.main "Name" .group }}
+  <nav class="section-links" aria-label="{{ .Name | title }} pages" data-pagefind-ignore>
+    <a href="{{ site.Home.RelPermalink }}">{{ partial "academic/icon.html" "home" }} Home</a>
+    {{ range .Children }}
+      {{ $name := .Name }}
+      {{ with site.GetPage .URL }}
+        <a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ else if .IsAncestor $page }} aria-current="location"{{ end }}>{{ $name }}</a>
+      {{ end }}
+    {{ end }}
+  </nav>
+{{ end -}}

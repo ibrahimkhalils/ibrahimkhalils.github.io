@@ -1,0 +1,71 @@
+{{ define "main" }}
+{{ $group := .Parent }}
+{{ with .Params.collection }}{{ $group = site.GetPage . }}{{ end }}
+{{ $item := false }}
+{{ range $group.Params.items }}
+  {{ if and .page (eq (site.GetPage .page) $) }}{{ $item = . }}{{ end }}
+{{ end }}
+{{ if not $item }}{{ errorf "Missing project entry for %s" .RelPermalink }}{{ end }}
+{{ $paper := index hugo.Data.papers ($item.figure_set | default "") }}
+{{ if $paper }}
+  {{ partial "project-paper.html" (dict "page" . "group" $group "item" $item "paper" $paper) }}
+{{ else }}
+<main class="academic ac-profile rp-study" data-pagefind-body>
+  <header>
+    <div>
+      <a class="rp-back" href="{{ $group.RelPermalink }}">{{ partial "academic/icon.html" "arrow-right" }}{{ $group.Title }}</a>
+      <h1>{{ .Title }}</h1>
+      <p>{{ $item.text }}</p>
+      <div class="rp-links">
+        {{ with $item.pdf }}<a href="{{ . | relURL }}" download>{{ partial "academic/icon.html" "download" }}Download PDF</a>{{ end }}
+        {{ with $item.figures }}<a href="#figures">View figures ({{ len . }})</a>{{ end }}
+      </div>
+    </div>
+    {{ with partial "project-image.html" $item }}
+      {{ $preview := .Fit "1200x900 webp q90" }}
+      <a class="rp-cover" href="{{ .RelPermalink }}" aria-label="View full image – {{ $item.alt }}">
+        <img src="{{ $preview.RelPermalink }}" alt="{{ $item.alt }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}">
+      </a>
+    {{ end }}
+  </header>
+  <div class="rp-report">
+    <section>
+      <h2>Abstract</h2>
+      <p>{{ $item.abstract }}</p>
+      {{ with .Content }}<details><summary>Project background</summary>{{ . }}</details>{{ end }}
+    </section>
+    <section>
+      <h2>Findings</h2>
+      <p>{{ $item.results }}</p>
+    </section>
+  </div>
+  {{ with $item.figures }}
+    <section id="figures">
+      <h2>Figures</h2>
+      <div class="rp-plates">
+        {{ range $i, $figure := . }}
+          {{ $n := add $i 1 }}
+          {{ with partial "project-figure.html" (dict "figure" $figure "item" $item "number" $n) }}
+            {{ $preview := .Fit "1000x660 webp q90" }}
+            <a href="{{ .RelPermalink }}">
+              <img src="{{ $preview.RelPermalink }}" alt="{{ $figure.alt | default "" }}" loading="lazy">
+              <span><b>Fig. {{ $n }}</b> {{ $figure.caption }}</span>
+            </a>
+          {{ end }}
+        {{ end }}
+      </div>
+      <dialog aria-labelledby="rp-caption">
+        <form method="dialog"><button autofocus aria-label="Close figure">×</button></form>
+        <a aria-label="Open original image"><img alt=""></a>
+        <div>
+          <button type="button" aria-label="Previous figure">←</button>
+          <span id="rp-caption" aria-live="polite"></span>
+          <button type="button" aria-label="Next figure">→</button>
+        </div>
+      </dialog>
+    </section>
+  {{ end }}
+  <a class="rp-back" href="{{ $group.RelPermalink }}">{{ partial "academic/icon.html" "arrow-right" }}{{ $group.Title }}</a>
+</main>
+{{ end }}
+{{ end }}

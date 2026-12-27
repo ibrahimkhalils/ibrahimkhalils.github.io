@@ -1,0 +1,13 @@
+{{- $lang := .Params.writing_language | default "en" -}}
+{{- $speed := cond (eq $lang "bn") 160 220 -}}
+{{- $minutes := .Params.reading_minutes | default (math.Max 1 (math.Ceil (div (float .WordCount) $speed))) -}}
+{{- $categories := .Params.categories | default slice -}}
+{{- with .Params.category }}{{ $categories = (slice .) | append $categories | uniq }}{{ end -}}
+{{- $author := index hugo.Data.authors (index (.Params.authors | default (slice "me")) 0) | default hugo.Data.authors.me -}}
+{{- $kind := .Params.article_type -}}
+{{- $duration := "" -}}
+{{- if eq .Type "talks" -}}
+  {{- $kind = .Params.talk_format -}}
+  {{- with .Params.duration_seconds }}{{ $duration = partial "talks/time.html" . }}{{ end -}}
+{{- end -}}
+{{- return (dict "kind" $kind "duration" $duration "categories" $categories "author" $author "minutes" $minutes "lang" $lang "language" (cond (eq $lang "bn") "বাংলা" "English")) -}}

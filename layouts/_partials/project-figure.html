@@ -1,0 +1,5 @@
+{{ $path := printf "images/professional/%s" .figure.image }}
+{{ with .item.figure_set }}
+  {{ $path = printf "images/research/%s-%02d.png" . $.number }}
+{{ end }}
+{{ return resources.Get $path }}

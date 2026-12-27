@@ -1,5 +1,6 @@
 {{ $css := resources.Get "css/recent-contact.css" }}
 
 {{ if $css }}
+{{ $css = $css | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ end }}

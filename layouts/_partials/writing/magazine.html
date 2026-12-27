@@ -1,0 +1,135 @@
+{{ $talk := eq .Type "talks" }}
+{{ $posts := .RegularPages.ByPublishDate.Reverse }}
+{{ $plural := cond $talk "Talks" "Articles" }}
+{{ $noun := cond $talk "talk" "article" }}
+{{ if $talk }}{{ $posts = where $posts "Draft" false }}{{ end }}
+{{ $size := .Params.per_page | default 9 }}
+{{ $pager := .Paginate $posts $size }}
+{{ $rss := (.OutputFormats.Get "RSS").RelPermalink }}
+{{ $records := slice }}
+{{ $speechText := dict }}
+{{ $cats := slice }}{{ $types := slice }}{{ $langs := slice }}{{ $years := slice }}
+{{ range $posts }}
+  {{ $m := partial "writing/meta.html" . }}
+  {{ if $talk }}
+    {{/* The English listing's Pagefind instance cannot see Bengali pages.
+         Load plain notes and transcripts only when a visitor searches. */}}
+    {{ $words := slice .Plain }}
+    {{ range .Params.transcripts }}
+      {{ with .text }}{{ $words = $words | append (. | markdownify | plainify) }}{{ end }}
+      {{ range .entries }}{{ $words = $words | append .speaker .text }}{{ end }}
+    {{ end }}
+    {{ $speechText = merge $speechText (dict .RelPermalink (delimit $words " ")) }}
+  {{ end }}
+  {{ $year := .PublishDate.Format "2006" }}
+  {{ $cats = $cats | append $m.categories }}
+  {{ with $m.kind }}{{ $types = $types | append . }}{{ end }}
+  {{ $langs = $langs | append $m.language }}
+  {{ $years = $years | append $year }}
+  {{ $card := partialCached "writing/preview.html" (dict "page" . "mode" "grid") .RelPermalink }}
+  {{ $records = $records | append (dict "title" .Title "category" $m.categories "kind" $m.kind "duration" .Params.duration_seconds "language" $m.language "year" $year "url" .RelPermalink "text" (delimit (slice .Params.subtitle .Params.summary .Params.description (delimit (.Params.tags | default slice) " ")) " ") "html" (string $card)) }}
+{{ end }}
+{{ $facets := dict "category" (sort (uniq $cats)) "kind" (sort (uniq $types)) "language" (sort (uniq $langs)) "year" (sort (uniq $years) "value" "desc") }}
+{{ $bannerPage := false }}{{ $bannerImage := .Params.banner_image | default "featured.*" }}
+{{ with .Params.banner_page }}{{ $bannerPage = site.GetPage . }}{{ end }}
+<main class="ink ink-index ac-profile article-index{{ if $talk }} talks-page{{ end }}" data-pagefind-body>
+  <header class="ac-banner">
+    {{ with $bannerPage }}
+      {{ with .Resources.GetMatch $bannerImage }}
+        {{ if reflect.IsImageResourceProcessable . }}
+          {{ $cover := .Fill "1440x540 Center webp q82" }}
+          {{ $small := .Fill "800x540 Center webp q80" }}
+          <img src="{{ $cover.RelPermalink }}" srcset="{{ $small.RelPermalink }} 800w, {{ $cover.RelPermalink }} 1440w"
+               sizes="(max-width:780px) 100vw, 67vw" width="1440" height="540" alt="" fetchpriority="high">
+        {{ else }}
+          <img src="{{ .RelPermalink }}" alt="">
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    <div class="ac-banner-copy">
+      {{ partial "section-links.html" (dict "page" . "group" "STREAM") }}
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Params.subtitle }}</p>
+      <ul class="ac-facts">
+        {{ with $posts }}<li><strong>{{ len . }}</strong> {{ $noun }}{{ if ne (len .) 1 }}s{{ end }}</li>{{ end }}
+        {{ with $facets.category }}<li><strong>{{ len . }}</strong> {{ if eq (len .) 1 }}topic{{ else }}topics{{ end }}</li>{{ end }}
+        <li>{{ template "writing-rss-link" $rss }}</li>
+      </ul>
+    </div>
+  </header>
+  {{ if not $posts }}
+    {{ if $talk }}
+      {{ partial "talks/empty.html" . }}
+    {{ else }}
+      <section class="ink-empty">
+        <div>
+          <h2>{{ .Params.empty_title }}</h2>
+          <p>{{ .Params.empty_text }}</p>
+          <a class="ink-link" href="/about/">About the author →</a>
+        </div>
+        {{ partial "writing/book.html" . }}
+      </section>
+    {{ end }}
+  {{ else }}
+    {{ $index := resources.FromString (cond $talk "writing/talks.json" "writing/articles.json") ($records | jsonify) | fingerprint }}
+    {{ if eq $pager.PageNumber 1 }}
+      {{ with first 3 (where $posts "Params.featured" true) }}
+        <section class="ink-features" aria-label="Featured {{ lower $plural }}">
+          {{ range . }}{{ partial "writing/preview.html" (dict "page" . "mode" "lead") }}{{ end }}
+        </section>
+      {{ end }}
+    {{ end }}
+    <section id="{{ lower $plural }}" data-noun="{{ $noun }}" {{ if $talk }}data-notes="{{ (resources.FromString "writing/spoken-text.json" ($speechText | jsonify) | fingerprint).RelPermalink }}"{{ end }} data-catalog="{{ $index.RelPermalink }}" data-limit="{{ $size }}" data-home="{{ .RelPermalink }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}">
+      <h2 class="sr-only">{{ title $noun }} archive</h2>
+      <form class="ink-tools" role="search" data-pagefind-ignore hidden>
+        <div class="article-sidebar">
+          {{ if gt (len $facets.category) 1 }}
+            <h3>Browse by topic</h3>
+            <div class="ink-topics" role="group" aria-label="Categories">
+              <button type="button" data-topic="" aria-pressed="true">All {{ $plural }}<span>{{ len $posts }}</span></button>
+              {{ range $facets.category }}
+                <button type="button" data-topic="{{ . }}" aria-pressed="false">
+                  {{ . }}<span>{{ len (where $records "category" "intersect" (slice .)) }}</span>
+                </button>
+              {{ end }}
+            </div>
+          {{ end }}
+          <div class="article-note">
+            <h3>{{ partial "academic/icon.html" (cond $talk "microphone" "book") }}{{ .Params.label }}</h3>
+            <p>{{ .Params.intro }}</p>
+          </div>
+        </div>
+        <div class="ink-row">
+          <label class="article-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" name="q" placeholder="Search {{ lower $plural }}…" aria-label="Search {{ lower $plural }}">
+          </label>
+          {{ range slice "kind" "language" "year" }}
+            {{ $options := index $facets . }}
+            {{ if gt (len $options) 1 }}
+              {{ $label := index (dict "kind" (cond $talk "Talk formats" "Article types") "language" "Languages" "year" "Years") . }}
+              <select name="{{ . }}" aria-label="{{ $label }}"><option value="">{{ $label }}</option>{{ range $options }}<option>{{ . }}</option>{{ end }}</select>
+            {{ end }}
+          {{ end }}
+          {{ if gt (len $posts) 1 }}<select name="sort" aria-label="Sort {{ lower $plural }}"><option value="">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option>{{ if $talk }}<option value="short">Shortest duration</option><option value="long">Longest duration</option>{{ end }}</select>{{ end }}
+        </div>
+        <div class="ink-bar"><output aria-live="polite">{{ len $posts }} {{ $noun }}{{ if ne (len $posts) 1 }}s{{ end }}</output><button type="reset" hidden>Reset filters</button></div>
+      </form>
+      <div class="ink-grid">{{ range $pager.Pages }}{{ partialCached "writing/preview.html" (dict "page" . "mode" "grid") .RelPermalink }}{{ end }}</div>
+      <nav class="ink-pager" aria-label="{{ title $noun }} pages">
+        {{ with $pager.Prev }}<a href="{{ .URL }}#{{ lower $plural }}">← Previous</a>{{ end }}
+        {{ if gt $pager.TotalPages 1 }}<span>{{ $pager.PageNumber }} / {{ $pager.TotalPages }}</span>{{ end }}
+        {{ with $pager.Next }}<a href="{{ .URL }}#{{ lower $plural }}">Next →</a>{{ end }}
+      </nav>
+    </section>
+  {{ end }}
+  {{ with $bannerPage }}
+    {{ if and (ne $.Params.banner_caption false) (.Resources.GetMatch $bannerImage) }}
+      {{ with .Params.image.caption }}<small class="article-credit">{{ . | markdownify }}</small>{{ end }}
+    {{ end }}
+  {{ end }}
+</main>
+
+{{ define "writing-rss-link" }}
+  <a href="{{ . }}"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="16" r="1" fill="currentColor"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14"/></svg> RSS feed</a>
+{{ end }}

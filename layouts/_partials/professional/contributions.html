@@ -1,0 +1,53 @@
+<div class="pro-grid">
+{{ range . }}
+  <article class="pro-entry">
+    <h3>{{ .title }}</h3>
+    {{ with .role }}{{ range where hugo.Data.professional.experience "id" . }}
+      <p class="ac-muted">{{ .title }} · {{ .organization }}</p>
+    {{ end }}{{ end }}
+    {{ with .text }}<p>{{ . }}</p>{{ end }}
+    {{ with .tools }}<p class="ac-muted">{{ delimit . " · " }}</p>{{ end }}
+    {{ partial "professional/photos.html" .photos }}
+    {{ partial "academic/file.html" (slice .document "Supporting document") }}
+    {{ with .project }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}{{ end }}
+  </article>
+{{ end }}
+</div>
+{{ $slides := slice }}
+{{ range hugo.Data.professional.slides }}
+  {{ $info := . }}
+  {{ if and .image .caption .alt }}
+    {{ with resources.Get (printf "images/professional/%s" .image) }}
+      {{ $slides = $slides | append (dict "asset" . "info" $info) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with $slides }}
+  <div class="pro-show" id="work-gallery" role="region" aria-label="Selected work" aria-roledescription="carousel">
+    <div class="pro-stage">
+      {{ range $i, $slide := . }}
+        {{ $large := .asset.Resize "1600x webp q86" }}
+        {{ $small := .asset.Resize "800x webp q82" }}
+        <figure{{ if $i }} inert{{ end }}{{ if .info.diagram }} class="pro-diagram"{{ end }}>
+          <img loading="lazy" decoding="async" src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 800w, {{ $large.RelPermalink }} 1600w"
+               sizes="(max-width: 960px) 91vw, (max-width: 1450px) 68vw, 984px" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .info.alt }}">
+          <figcaption>
+            {{ with .info.title }}<strong>{{ . }}</strong>{{ end }}
+            {{ .info.caption }}
+            {{ if .info.diagram }}<a href="{{ .asset.RelPermalink }}" target="_blank" rel="noopener">Open full map ↗</a>{{ end }}
+          </figcaption>
+        </figure>
+      {{ end }}
+    </div>
+    {{ if gt (len .) 1 }}
+      <div class="pro-controls" hidden>
+        <button type="button" data-step="-1" aria-label="Previous image">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" data-step="1" aria-label="Next image">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    {{ end }}
+  </div>
+{{ end }}

@@ -1,0 +1,27 @@
+{{ if eq .Layout "academic" "professional" "project-index" "project-detail" }}
+  {{ with resources.Get "css/academic-background.css" }}
+    <link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">
+  {{ end }}
+  {{ $script := cond (eq .Layout "project-index" "project-detail") "js/project-index.js" "js/academic.js" }}
+  {{ with resources.Get $script }}
+    <script defer src="{{ (. | minify | fingerprint).RelPermalink }}"></script>
+  {{ end }}
+  {{ with resources.Get "css/academic-profile.css" }}
+    <link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">
+  {{ end }}
+{{ end }}
+{{ if eq .Layout "professional" }}
+  {{ with resources.Get "css/professional-background.css" }}
+    <link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">
+  {{ end }}
+{{ end }}
+{{ if eq .Layout "professional" "community" }}
+  {{ with resources.GetMatch "js/professional-gallery.js" }}
+    <script defer src="{{ (. | minify | fingerprint).RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+{{ if eq .Layout "project-index" "project-detail" }}
+  {{ with resources.Get "css/project-index.css" }}
+    <link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">
+  {{ end }}
+{{ end }}

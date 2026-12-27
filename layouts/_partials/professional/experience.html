@@ -1,0 +1,31 @@
+<ol class="ac-timeline">
+  {{ range . }}
+    <li>
+      <article class="ac-degree">
+        <div>
+          <div class="pro-job">
+            {{ if and .logo (fileExists (printf "static%s" .logo)) }}<img class="ac-logo" src="{{ .logo }}" alt="">{{ end }}
+            <div>
+              <h3>{{ .title }}</h3>
+              {{ if .website }}<a href="{{ .website }}">{{ .organization }} ↗</a>{{ else }}{{ .organization }}{{ end }}
+              {{ with .department }}<p>{{ . }}</p>{{ end }}
+              <div class="ac-meta">{{ with .location }}<span>{{ . }}</span>{{ end }}{{ with .type }}<span>{{ . }}</span>{{ end }}</div>
+            </div>
+            {{ with .period }}<span class="pro-date">{{ partial "academic/icon.html" "calendar" }}{{ . }}</span>{{ end }}
+          </div>
+          {{ with .overview }}<p>{{ . }}</p>{{ end }}
+          {{ with .tools }}<ul class="pro-tools" aria-label="Tools and methods">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+          {{ with .responsibilities }}
+            <details>
+              <summary>View Responsibilities {{ partial "academic/icon.html" "chevron" }}</summary>
+              <div class="ac-more"><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>
+            </details>
+          {{ end }}
+          {{ with .contributions }}<div class="ac-more"><strong>Contributions</strong><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+          {{ partial "professional/photos.html" .photos }}
+          {{ partial "academic/file.html" (slice .certificate "Experience certificate") }}
+        </div>
+      </article>
+    </li>
+  {{ end }}
+</ol>

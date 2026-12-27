@@ -1,0 +1,128 @@
+# Banner image in assets/images/professional/. Keep the credit with its source.
+cover: workspace.jpg
+
+overview: |
+  My professional background combines geospatial analysis, remote sensing, environmental research and spatial data management. Through my experience as a GIS Specialist and Research Assistant, I have developed practical expertise in geospatial data acquisition, GNSS surveying, spatial data processing, quality assurance and scientific documentation.
+
+  My professional interests focus on applying geospatial technologies and multidisciplinary research approaches to understand environmental change and address real-world environmental challenges.
+
+# Newest first. Give each role a unique id for the contribution references below.
+# Optional: logo (/images/...), department, type, website, certificate (/files/...),
+# contributions (list of strings), photos (list of image and alt pairs under static).
+experience:
+  - id: celltron
+    title: GIS Specialist
+    organization: Celltron EMS Limited
+    location: Dhaka, Bangladesh
+    period: August 2023 – February 2024
+    overview: I acquired and checked spatial data, maintained a GNSS network for high-precision positioning and prepared ground control data for drone mapping.
+    responsibilities:
+      - Acquired spatial data from cadastral maps, historical records, drone imagery and field surveys.
+      - Established and maintained a GNSS network.
+      - Collected, processed and integrated GNSS observations for high-precision positioning.
+      - Applied quality assurance and quality control procedures to spatial data.
+      - Digitized, georeferenced and validated spatial features in ArcGIS and QGIS.
+      - Prepared project boundaries and ground control point datasets for drone flight planning and mapping.
+    tools: [ArcGIS, QGIS, GNSS, Ground control points, Drone mapping, Georeferencing, Digitization, QA/QC]
+  - id: irsgis
+    title: Research Assistant
+    organization: Institute of Remote Sensing and GIS, Jahangirnagar University
+    location: Dhaka, Bangladesh
+    period: February 2021 – July 2023
+    overview: I managed satellite imagery and field observations, prepared geodatabases for environmental analysis and documented the research in technical reports and draft manuscripts.
+    responsibilities:
+      - Sourced and managed satellite imagery and environmental data at multiple resolutions.
+      - Worked with Landsat 5–9, Sentinel-2 and Maxar imagery, along with SRTM elevation data.
+      - Managed ground station records, administrative data and demographic datasets.
+      - Collected qualitative and quantitative data from residents through field visits, focus groups and questionnaires.
+      - Maintained and updated geodatabases.
+      - Edited, cleaned and prepared data for analysis using GIS, remote sensing and GPS.
+      - Wrote technical reports and contributed to manuscripts for submission to peer-reviewed journals.
+    tools: [GIS, Remote sensing, GPS, Landsat, Sentinel-2, Maxar, SRTM, Geodatabases]
+
+expertise:
+  - title: GIS & Spatial Analysis
+    icon: map
+    text: Spatial data processing, digitization, georeferencing, digital mapping and validation.
+  - title: Remote Sensing & Earth Observation
+    icon: satellite
+    text: Managing and interpreting satellite imagery at multiple resolutions for environmental research.
+  - title: GNSS & Field Surveying
+    icon: target
+    text: High-precision positioning, GNSS network maintenance, GPS surveys and ground control point preparation.
+  - title: Geospatial Data Management
+    icon: database
+    text: Maintaining geodatabases, integrating and cleaning spatial data, and checking data quality.
+  - title: Environmental Research & Analysis
+    icon: terrain
+    text: Environmental change, landscape assessment, urban heat studies and flood vulnerability research.
+  - title: Scientific Research & Documentation
+    icon: document
+    text: Systematic literature reviews, critical and statistical analysis, technical reporting and manuscript preparation.
+
+competencies:
+  - title: GIS Software
+    skills: [ArcGIS, QGIS, Remote sensing plugins]
+  - title: Remote Sensing & Earth Observation
+    skills: [ERDAS Imagine, Google Earth Engine, Landsat, Sentinel-2, Maxar imagery, SRTM elevation data]
+  - title: Programming & Scientific Computing
+    skills: [Python, R, RStudio]
+  - title: Geospatial Data Management
+    skills: [Geodatabases, Spatial data integration, Data cleaning, Data processing, Digitization, Georeferencing, Spatial data validation, Quality assurance and quality control]
+  - title: Field & Survey Technologies
+    skills: [GPS, GNSS, Ground control points, Field data collection, Drone flight planning support]
+  - title: Research & Analytical Methods
+    skills: [Systematic literature review, Critical analysis, Statistical analysis, Questionnaire surveys, Focus group discussions, Academic report writing, Technical documentation, Manuscript preparation]
+
+workflows:
+  - title: Geospatial Data Processing
+    icon: map
+    steps: [Data acquisition, Digitization & georeferencing, Spatial data processing, Quality control, Mapping outputs]
+  - title: GNSS & Drone Mapping Support
+    icon: target
+    steps: [Field data collection, GNSS data processing, Ground control point preparation, Project boundary preparation, Drone mapping support]
+  - title: Remote Sensing & Environmental Research
+    icon: satellite
+    steps: [Satellite data acquisition, Data cleaning & preparation, Geodatabase management, Analytical assessment, Technical documentation]
+  - title: Field-Based Research
+    icon: document
+    steps: [Field visits & surveys, Qualitative and quantitative data collection, Data organization, Analytical assessment, Research reporting]
+
+# Optional: tools (list), photos (as above), document (/files/...), project (Hugo page path).
+contributions:
+  - title: Geospatial Mapping & Data Preparation
+    role: celltron
+    text: I digitized and georeferenced features from maps and imagery, prepared project boundaries and checked the spatial data for errors.
+  - title: GNSS & Surveying Contributions
+    role: celltron
+    text: I established and maintained a GNSS network and processed high-precision observations into ground control point datasets for drone mapping.
+  - title: Research Data Management
+    role: irsgis
+    text: I maintained geodatabases, cleaned satellite and environmental datasets and collected both survey responses and qualitative field observations.
+  - title: Technical & Scientific Documentation
+    role: irsgis
+    text: I documented research methods, wrote technical reports and contributed to draft scientific manuscripts.
+
+# Display order in the Professional Contributions slideshow.
+slides:
+  - image: cox-team.jpg
+    title: Cox’s Bazar Master Plan
+    caption: Field survey team on the first day of GNSS network establishment and geospatial data acquisition.
+    alt: Six members of the survey team beside a tripod-mounted GNSS receiver.
+  - image: cox-gnss.jpg
+    title: Cox’s Bazar Master Plan
+    caption: GNSS network establishment for high-precision positioning and geospatial mapping.
+    alt: Surveyors checking a GNSS receiver and recording observations in the field.
+  - image: savar-suhi.png
+    title: Urban Heat Island Study · Savar, Bangladesh
+    caption: Surface Urban Heat Island (SUHI) intensity at the 75th percentile, 2000–2025.
+    alt: Six maps of Savar showing SUHI intensity from 2000–2001 through 2024–2025, with a temperature legend and scale.
+    diagram: true
+  - image: gazaria-eia.jpg
+    title: Environmental Impact Assessment (EIA)
+    caption: Field visit to the Active Pharmaceutical Ingredients (API) Industrial Park in Gazaria, Munshiganj, Bangladesh.
+    alt: Two people surveying open land from a paved road.
+  - image: fau-soil.jpg
+    title: Particle Size Analysis (PSA)
+    caption: Laboratory analysis of soil particle size distribution and soil profile characteristics at FAU’s Environmental Science Laboratory.
+    alt: Researchers in lab coats working with sample bottles and pipettes at a laboratory bench.

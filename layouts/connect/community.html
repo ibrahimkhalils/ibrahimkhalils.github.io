@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{ $legacy := .Paginate (first 0 .RegularPages) }}
+<main class="academic ac-profile connect-page" data-pagefind-body>
+  <header class="ac-banner">
+    {{ with resources.Get .Params.cover }}<img src="{{ (.Resize "1600x webp q82").RelPermalink }}" alt="">{{ end }}
+    <div>
+      <nav class="section-links" aria-label="Breadcrumb" data-pagefind-ignore>
+        <a href="{{ site.Home.RelPermalink }}">{{ partial "academic/icon.html" "home" }} Home</a>
+        <span aria-current="page">{{ .Title }}</span>
+      </nav>
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Params.subtitle }}</p>
+    </div>
+  </header>
+  <div class="community">
+    <nav aria-label="Organizations">
+      {{ range .Params.associations }}<a href="#{{ .id }}">{{ .label }}</a>{{ end }}
+    </nav>
+    {{ range .Params.associations }}
+      <article id="{{ .id }}" tabindex="-1">
+        {{ $name := .name }}
+        {{ with .photos }}
+          <div class="pro-show" role="region" aria-label="{{ $name }} photos" {{ if gt (len .) 1 }}aria-roledescription="carousel"{{ end }}>
+            {{ range $i, $item := . }}
+              {{ with $.Resources.GetMatch $item.image }}
+                <figure {{ if $i }}inert{{ end }}>
+                  <img loading="lazy" src="{{ (.Fit "1200x1000 webp q85").RelPermalink }}" alt="{{ $item.alt }}">
+                </figure>
+              {{ else }}{{ errorf "Missing Connect image %s" $item.image }}{{ end }}
+            {{ end }}
+            {{ if gt (len .) 1 }}
+              <div class="pro-controls" hidden>
+                <button type="button" data-step="-1" aria-label="Previous photo">{{ partial "academic/icon.html" "chevron" }}</button>
+                <button type="button" data-step="1" aria-label="Next photo">{{ partial "academic/icon.html" "chevron" }}</button>
+              </div>
+            {{ end }}
+          </div>
+        {{ else }}
+          <div class="community-scene">{{ partial "community-scene.html" .id }}</div>
+        {{ end }}
+        <div>
+          <header class="community-identity">
+            {{ with .logo }}
+              {{ with $.Resources.GetMatch . }}
+                <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+              {{ else }}{{ errorf "Missing Connect logo %s" . }}{{ end }}
+            {{ end }}
+            <div>
+              <h2>{{ .name }}</h2>
+              <address>
+                <span>{{ partial "academic/icon.html" "pin" }} {{ .location }}</span>
+                <a href="mailto:{{ .email }}">{{ partial "academic/icon.html" "mail" }} {{ .email }}</a>
+              </address>
+            </div>
+          </header>
+          <p>{{ .story }}</p>
+          {{ range .sections }}
+            <details>
+              <summary>{{ .title }}</summary>
+              {{ range .paragraphs }}<p>{{ . }}</p>{{ end }}
+            </details>
+          {{ end }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+</main>
+{{ end }}

@@ -1,51 +1,21 @@
-console.log("NEW HERO SCRIPT");
+const heading = document.getElementById("typing-text");
 
-document.addEventListener("DOMContentLoaded", function () {
+if (heading && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Keep the full heading available to screen readers during the animation.
+  heading.setAttribute("aria-label", heading.textContent.trim().replace(/\s+/g, " "));
 
-    const textElement = document.getElementById("typing-text");
-
-    if (!textElement) return;
-
-
-    const lines = [
-        "Driven by Curiosity,",
-        "Guided by Science,",
-        "Inspired by Discovery..."
-    ];
-
-
-    let delay = 0;
-
-
-    lines.forEach((line, lineIndex) => {
-
-        const lineDiv = document.createElement("div");
-
-
-        [...line].forEach((char) => {
-
-            const span = document.createElement("span");
-
-            span.textContent = char === " " ? "\u00A0" : char;
-
-            span.className = "smooth-char";
-
-            span.style.animationDelay = `${delay}s`;
-
-            lineDiv.appendChild(span);
-
-
-            delay += 0.090;
-
-        });
-
-
-        textElement.appendChild(lineDiv);
-
-
-        delay += 0.8;
-
+  let delay = 0;
+  for (const line of heading.children) {
+    const letters = Array.from(line.textContent, character => {
+      const span = document.createElement("span");
+      span.className = "smooth-char";
+      span.textContent = character === " " ? "\u00a0" : character;
+      span.style.animationDelay = delay + "ms";
+      delay += 90;
+      return span;
     });
-
-
-});
+    line.setAttribute("aria-hidden", "true");
+    line.replaceChildren(...letters);
+    delay += 800;
+  }
+}

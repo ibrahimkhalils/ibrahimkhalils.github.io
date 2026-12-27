@@ -1,11 +1,11 @@
 {{ $branding := partialCached "functions/get_branding" . "branding" }}
-{{ $logo := partialCached "functions/get_logo" (dict "constraint" "max_height" "size" 36) "navbar_logo" }}
+{{ $logo := partialCached "functions/get_logo" (dict "constraint" "max_height" "size" 80) "navbar_logo" }}
 {{- $show_logo := site.Params.hugoblox.header.show_logo | default true -}}
 {{- $show_title := site.Params.hugoblox.header.show_title | default true -}}
 {{- $navbar_title := site.Params.hugoblox.header.title | default $branding.name -}}
 <header id="site-header" class="header">
-  <nav class="navbar px-3 flex justify-start">
-    <div class="order-0 h-full">
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-brand-wrap">
       <!-- Brand -->
       <a class="navbar-brand" href="{{ site.Home.RelPermalink }}" title="{{ $branding.site_title }}">
         {{/* Auto-detect logo from assets/media/logo.{svg,png} */}}
@@ -30,10 +30,10 @@
       </a>
     </div>
     <!-- Mobile menu -->
-    <input id="nav-toggle" type="checkbox" class="hidden" />
+    <input id="nav-toggle" type="checkbox" class="nav-switch" aria-label="Navigation menu" aria-controls="nav-menu" />
     <label
       for="nav-toggle"
-      class="order-3 cursor-pointer flex items-center lg:hidden text-[var(--hb-color-header-fg)] lg:order-1">
+      class="nav-open">
       <svg id="show-button" class="h-6 fill-current block" viewBox="0 0 20 20">
         <title>Open Menu</title>
         <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
@@ -51,37 +51,26 @@
     {{ $align_menu := site.Params.hugoblox.header.align | default "center" }}
     <ul
       id="nav-menu"
-      class="navbar-nav order-3 hidden lg:flex w-full pb-6 lg:order-1 lg:w-auto lg:space-x-2 lg:pb-0 xl:space-x-8 justify-start
-      {{ if in (slice "l" "left") $align_menu }}mr-auto ml-6{{ else if (in (slice "r" "right") $align_menu) }}ml-auto mr-6{{end}}">
-      {{ $currentPage := . }}
-      {{ range site.Menus.main }}
+      class="navbar-nav" data-align="{{ $align_menu }}">
+      {{ $pageURL := .Permalink }}
+      {{ range $index, $item := site.Menus.main }}
       {{ $menuURL := .URL | absLangURL }}
-      {{ $pageURL:= $currentPage.Permalink | absLangURL }}
-      {{ $active := eq $menuURL $pageURL }}
+      {{ $active := hasPrefix $pageURL $menuURL }}
+      {{ range .Children }}
+        {{ if hasPrefix $pageURL (.URL | absLangURL) }}{{ $active = true }}{{ end }}
+      {{ end }}
       {{ if .HasChildren }}
-      <li class="nav-item nav-dropdown group relative">
-            <span
-              role="button"
-              tabindex="0"
-              aria-haspopup="true"
-              aria-expanded="false"
-              data-dropdown-trigger
-              class="nav-link cursor-pointer select-none {{ range .Children }}
-                {{ $childURL := .URL | absLangURL }}
-                {{ $active := eq $childURL $pageURL }}
-                {{ if $active }}active{{ end }}
-              {{ end }} inline-flex items-center">
-              {{ .Name }}
-              <svg class="h-4 w-4 fill-current inline-block" viewBox="0 0 20 20">
-                <path
-                  d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-              </svg>
-            </span>
-        <ul
-          class="nav-dropdown-list lg:group-hover:visible lg:group-hover:opacity-100">
+      <li class="nav-item nav-dropdown">
+        <span role="button" tabindex="0" aria-controls="nav-group-{{ $index }}"
+              aria-expanded="false" data-dropdown-trigger
+              class="nav-link{{ if $active }} active{{ end }}">
+          {{ .Name | lower | title }}
+          {{ partial "academic/icon.html" "chevron" }}
+        </span>
+        <ul id="nav-group-{{ $index }}" class="nav-dropdown-list">
           {{ range .Children }}
           {{ $childURL := .URL | absLangURL }}
-          {{ $active := eq $childURL $pageURL }}
+          {{ $active := hasPrefix $pageURL $childURL }}
           {{ $url := "" }}
           {{- if findRE `^#` .URL -}}
             {{- if not $.IsHome -}}
@@ -93,11 +82,13 @@
           {{- end -}}
           <li class="nav-dropdown-item">
             <a
-              class="nav-dropdown-link {{ if $active }}active{{- end -}}"
+              class="nav-dropdown-link{{ if $active }} active{{ end }}"
+              {{ if eq $childURL $pageURL }}aria-current="page"{{ end }}
               {{ if findRE `^http` .URL }}
               target="_blank" rel="noopener"
               {{ end }}
               href="{{$url}}">
+              {{ with .Params.icon }}{{ partial "academic/icon.html" . }}{{ end }}
               {{ .Name }}
             </a>
           </li>
@@ -116,12 +107,13 @@
       {{- end -}}
       <li class="nav-item">
         <a
-          class="nav-link {{ if $active }}active{{- end -}}"
+          class="nav-link{{ if $active }} active{{ end }}"
+          {{ if eq $menuURL $pageURL }}aria-current="page"{{ end }}
           {{ if findRE `^http` .URL }}
           target="_blank" rel="noopener"
           {{ end }}
           href="{{$url}}"
-        >{{ .Name }}</a
+        >{{ .Name | lower | title }}</a
         >
       </li>
       {{ end }}
@@ -137,24 +129,22 @@
       {{ end }}
     </ul>
 
-    <div class="order-1 ml-auto flex items-center md:order-2 lg:ml-0">
+    <div class="nav-tools">
 
       {{/* Show site search? */}}
       {{ $show_search := site.Params.hugoblox.header.search | default false }}
       {{ with $show_search }}
       <button
-        aria-label="toggle search"
-        class="inline-block px-3 text-xl text-[var(--hb-color-header-fg)] hover:text-primary-500 cursor-pointer"
-        data-search-toggle>
-        <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+        aria-label="Search" title="Search" data-search-toggle>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+        </svg>
       </button>
       {{ end }}
 
       {{ $show_mode_toggle := site.Params.hugoblox.header.theme_toggle | default true }}
       {{ if $show_mode_toggle }}
-      <div class="px-3 text-[var(--hb-color-header-fg)] hover:text-primary-500
-            [&.active]:font-bold [&.active]:text-primary-500">
-        <button class="theme-toggle mt-1" accesskey="t" title="appearance">
+        <button class="theme-toggle" accesskey="t" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">
           <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                stroke-linejoin="round" class="block dark:hidden">
@@ -174,13 +164,16 @@
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         </button>
-      </div>
       {{ end }}
 
       {{/* Theme Picker */}}
       {{ if site.Params.hugoblox.header.theme_picker }}
-      <div class="px-3">
-        <select onchange="document.documentElement.setAttribute('data-theme-pack', this.value); localStorage.setItem('hb-theme-pack', this.value);" class="bg-transparent text-[var(--hb-color-header-fg)] border-none focus:ring-0 cursor-pointer text-sm font-medium">
+      <div class="nav-palette">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2a10 10 0 1 0 0 20c4 0-1-6 4-6h2c6 0 5-14-6-14Z"/>
+          <circle cx="7" cy="11" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="16" cy="9" r=".8"/>
+        </svg>
+        <select aria-label="Color theme" title="Color theme" onchange="document.documentElement.setAttribute('data-theme-pack', this.value); localStorage.setItem('hb-theme-pack', this.value);">
           <option value="">Theme</option>
           {{ range $name, $data := hugo.Data.themes }}
             <option value="{{ $name }}">{{ $name | humanize }}</option>

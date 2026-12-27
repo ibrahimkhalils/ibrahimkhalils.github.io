@@ -15,5 +15,15 @@
     "pagefind": "^1.4.0",
     "preact": "^10.27.2",
     "tailwindcss": "^4.1.12"
+  },
+  "overrides": {
+    "postcss-selector-parser": "6.1.6",
+    "source-map-js": "1.2.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss-selector-parser": "6.1.6",
+      "source-map-js": "1.2.2"
+    }
   }
 }

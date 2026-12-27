@@ -1,0 +1,34 @@
+<section id="home-intro" aria-labelledby="intro-title">
+  <div class="intro-layout">
+    <div class="intro-copy">
+      <h2 id="intro-title">{{ .title }}</h2>
+      {{ .text | markdownify }}
+    </div>
+    <div class="intro-portrait">
+      {{/* Scale the silhouette with the original 775 × 1223 portrait. */}}
+      <svg width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="intro-feather" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="2.4"/>
+          </filter>
+          <mask id="intro-outline" maskContentUnits="objectBoundingBox" style="mask-type:alpha">
+            <path filter="url(#intro-feather)" fill="white" transform="scale(0.001290323 0.000817661)" d="
+              M0 1223 V1006 L9 965 Q4 897 12 825 Q12 766 30 709
+              Q46 666 84 626 L132 605 Q184 579 254 555 L264 506
+              Q224 466 220 409 L214 383 Q204 374 205 345 L211 340
+              Q211 320 202 286 Q197 262 205 231 L206 199
+              Q192 159 257 129 Q287 114 319 108 Q366 96 417 120
+              Q469 131 477 202 Q493 244 485 305
+              C513 290 516 343 500 371 Q490 411 464 404
+              L462 473 Q476 475 477 497 L493 534 L547 566
+              L669 632 Q706 658 729 704 L755 758 L758 784
+              Q769 797 761 820 L760 874 L756 888 Q762 932 755 949
+              Q763 962 756 968 Q771 1036 771 1062 L764 1089
+              L775 1092 V1200 L765 1223 Z"/>
+          </mask>
+        </defs>
+      </svg>
+      <img src="/images/ibrahim-khalil.jpg" width="775" height="1223" alt="Ibrahim Khalil">
+    </div>
+  </div>
+</section>

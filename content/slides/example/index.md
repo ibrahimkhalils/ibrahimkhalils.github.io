@@ -9,6 +9,7 @@ slides:
   highlight_style: dracula  # Code syntax highlighting theme
   diagram: true  # Enable Mermaid diagrams for flowcharts, etc.
   reveal_options:
+    scroll_activation_width: 0  # Keep slide mode on phones and in narrow embeds.
     controls: true      # Show navigation arrows
     progress: true      # Show progress bar
     slideNumber: true   # Show slide numbers

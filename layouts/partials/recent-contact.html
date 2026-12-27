@@ -1,288 +1,102 @@
-<section class="recent-contact-section">
-
-  <!-- LEFT SIDE : RECENT ACTIVITIES -->
-  <div class="recent-left">
-
-    <div class="recent-heading">
-      <div class="recent-heading-icon">
-        ◴
-      </div>
-
-      <div>
+<div class="recent-contact-section" lang="en" data-pagefind-ignore>
+  {{ $world := resources.Get "images/recent-world.svg" | fingerprint }}
+  <div class="recent-landscape" style="--recent-map:url('{{ $world.RelPermalink }}')">
+    <div class="recent-columns">
+      <section class="recent-activities">
         <h2>Recent Activities</h2>
-        <p>Stay updated with my latest work and achievements.</p>
-      </div>
+
+        {{ $activities := slice
+          (dict "url" "/research-projects/" "icon" "layers" "title" "Research Updates"
+            "text" "Latest findings, publications and ongoing research work.")
+          (dict "url" "/stream/blog/" "icon" "write" "title" "New Blog Posts"
+            "text" "Check out my recently published posts.")
+          (dict "url" "/about/credentials/" "icon" "chart" "title" "Portfolio Improvement"
+            "text" "Recent updates and new additions to my portfolio.")
+        }}
+        <div class="recent-list">
+          {{ range $activities }}
+            <a class="recent-item" href="{{ .url }}">
+              <span class="recent-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  {{ if eq .icon "layers" }}
+                    <path d="m1.5 7 10.5-5 10.5 5L12 12 1.5 7Zm3 3.6-3 1.4L12 17l10.5-5-3-1.4M4.5 15.6l-3 1.4L12 22l10.5-5-3-1.4"/>
+                  {{ else if eq .icon "write" }}
+                    <path d="M13 4H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M9 16l1-4L20 2a1.5 1.5 0 0 1 2 0l1 1a1.5 1.5 0 0 1 0 2L13 15l-4 1Zm9-12 3 3"/>
+                  {{ else }}
+                    <path fill="currentColor" stroke="none" d="M1 22v-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v6zm6 0V9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v13zm6 0V12a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v10zm6 0V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v19z"/>
+                  {{ end }}
+                </svg>
+              </span>
+              <div>
+                <h3>{{ .title }}</h3>
+                <p>{{ .text }}</p>
+              </div>
+              <svg class="recent-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-7-7 7 7-7 7"/></svg>
+            </a>
+          {{ end }}
+        </div>
+      </section>
+
+      <section class="recent-contact">
+        <h2>Contact Me</h2>
+
+        <div class="contact-card">
+          <h3>Ibrahim Khalil</h3>
+          <p class="contact-role">Geospatial Analyst | Environmental Researcher</p>
+          <dl>
+            <dt>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="sr-only">Address</span>
+            </dt>
+            <dd>Allersberger Str. 21, 90461 Nuremberg, Germany</dd>
+            <dt>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg>
+              <span class="sr-only">Email</span>
+            </dt>
+            <dd>
+              {{ range slice "hmibrahimkhalils@gmail.com" "ibrahimdotkhalil@gmail.com" "hmikhalils@gmail.com" }}
+                <a href="mailto:{{ . }}">{{ . }}</a>
+              {{ end }}
+            </dd>
+            <dt>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3c-6 4 12 23 17 17l1-2q0-1-5-4l-3 2q-4-2-6-6l2-3Q7 1 6 2Z"/></svg>
+              <span class="sr-only">Mobile</span>
+            </dt>
+            <dd><a href="tel:+4915773856523">+49 157 7385 6523</a></dd>
+          </dl>
+
+          <nav class="contact-follow" aria-label="Social profiles">
+            {{ range slice
+              (slice "LinkedIn" "linkedin" "https://www.linkedin.com/in/ibrahimkhalils")
+              (slice "Facebook" "facebook" hugo.Data.social.profiles.facebook.url)
+              (slice "X" "x" hugo.Data.social.profiles.x.url)
+              (slice "Instagram" "instagram" hugo.Data.social.profiles.instagram.url)
+              (slice "YouTube" "youtube" hugo.Data.social.profiles.youtube.url)
+            }}
+              {{ if index . 2 }}<a href="{{ index . 2 }}" aria-label="{{ index . 0 }}" target="_blank" rel="noopener noreferrer">
+                {{ if eq (index . 1) "linkedin" }}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="4" r="2.3"/><path d="M2 8h4v14H2zm7 0h4v2c1-1.5 2.4-2.4 4.5-2.4 3.8 0 5 2.4 5 6V22H18v-7.5c0-2-.5-3-2.2-3-1.6 0-2.5 1.2-2.5 3V22H9z"/></svg>
+                {{ else if eq (index . 1) "facebook" }}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 24V13.4H18l.6-4.1h-4.2V6.6c0-1.2.4-2.1 2.1-2.1H19V.8A25 25 0 0 0 15.5.5c-3.6 0-5.8 2.2-5.8 6v2.8H6v4.1h3.7V24z"/></svg>
+                {{ else }}
+                  {{ partial "functions/get_icon" (dict "name" (printf "brands/%s" (index . 1)) "attributes" "aria-hidden='true'") }}
+                {{ end }}
+              </a>{{ end }}
+            {{ end }}
+          </nav>
+        </div>
+      </section>
+
     </div>
-
-
-    <a href="/research-projects/" class="recent-item">
-
-      <div class="recent-item-left">
-
-        <div class="recent-number">
-          01
-        </div>
-
-        <div class="recent-small-icon">
-          📄
-        </div>
-
-        <div class="recent-text">
-          <h3>Research Updates</h3>
-          <p>Latest findings, publications and ongoing research work.</p>
-        </div>
-
-      </div>
-
-
-      <div class="recent-arrow">
-        →
-      </div>
-
-    </a>
-
-
-
-    <a href="/blog/" class="recent-item">
-
-      <div class="recent-item-left">
-
-        <div class="recent-number">
-          02
-        </div>
-
-        <div class="recent-small-icon">
-          ◫
-        </div>
-
-        <div class="recent-text">
-          <h3>New Blog Posts</h3>
-          <p>Check out my recently published posts.</p>
-        </div>
-
-      </div>
-
-
-      <div class="recent-arrow">
-        →
-      </div>
-
-    </a>
-
-
-
-<a href="/about/credentials/" class="recent-item">
-
-  <div class="recent-item-left">
-
-    <div class="recent-number">
-      03
-    </div>
-
-    <div class="recent-small-icon">
-      ▥
-    </div>
-
-    <div class="recent-text">
-      <h3>Portfolio Improvement</h3>
-      <p>Recent updates and new additions to my portfolio.</p>
-    </div>
-
   </div>
-
-  <div class="recent-arrow">
-    →
-  </div>
-
-</a>
-
-
-<!-- LEFT SIDE MINI FOOTER -->
-
-<div class="left-mini-footer">
-
-    <div class="footer-copy">
-        © 2026 Ibrahim Khalil · All rights reserved · Built with Hugo Blox
-    </div>
-
-    <div class="footer-links">
-
+  <footer>
+    <div class="recent-footer">
+      <p>© {{ now.Year }} Ibrahim Khalil &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; Built with Hugo Blox</p>
+      <nav aria-label="Footer">
         <a href="/">Home</a>
-
-        <span>|</span>
-
-        <a href="/research-projects/">
-            Research &amp; Projects
-        </a>
-
-        <span>|</span>
-
-        <a href="/contact/">
-            Contact
-        </a>
-
+        <a href="/research-projects/">Research &amp; Projects</a>
+        <a href="/contact/">Contact</a>
+      </nav>
     </div>
-
+  </footer>
 </div>
-
-
-</div> <!-- recent-left -->
-
-
-
-  <!-- RIGHT SIDE : CONTACT -->
-
-  <div class="recent-right">
-
-
-    <div class="recent-heading">
-
-      <div class="recent-heading-icon">
-        ◌
-      </div>
-
-
-      <div>
-
-        <h2>
-          Contact Me
-        </h2>
-
-        <p>
-          Feel free to reach out for collaborations, academic discussions, or any opportunities.
-        </p>
-
-      </div>
-
-    </div>
-
-
-
-
-    <div class="contact-card">
-
-
-      <h3>
-        Ibrahim Khalil
-      </h3>
-
-
-      <p class="contact-role">
-        Geospatial Analyst | Environmental Researcher
-      </p>
-
-
-      <div class="contact-accent-line"></div>
-
-
-
-
-      <div class="contact-info">
-
-
-        <div class="contact-row">
-
-          <span class="contact-label">
-            Address:
-          </span>
-
-          <span>
-            Allersberger Str. 21, 90461 Nuremberg, Germany
-          </span>
-
-        </div>
-
-
-
-
-        <div class="contact-row">
-
-          <span class="contact-label">
-            Email:
-          </span>
-
-
-          <span>
-
-            hmibrahimkhalils@gmail.com<br>
-
-            ibrahimdotkhalil@gmail.com<br>
-
-            hmikhalils@gmail.com
-
-          </span>
-
-        </div>
-
-
-
-
-
-        <div class="contact-row">
-
-          <span class="contact-label">
-            Mobile:
-          </span>
-
-          <span>
-            +4915773856523
-          </span>
-
-        </div>
-
-
-      </div>
-
-
-
-
-      <div class="contact-divider"></div>
-
-
-
-
-      <div class="follow-block">
-
-
-        <p class="follow-title">
-          Follow me:
-        </p>
-
-
-
-       <div class="social-links">
-
-<a href="https://www.linkedin.com/in/ibrahimkhalils" target="_blank">
-    <i class="fa-brands fa-linkedin"></i>
-</a>
-
-<a href="https://www.facebook.com/hmibra/" target="_blank">
-    <i class="fa-brands fa-facebook"></i>
-</a>
-
-<a href="https://x.com/IbraDotKhalil" target="_blank">
-    <i class="fa-brands fa-x-twitter"></i>
-</a>
-
-<a href="https://www.instagram.com/ibrahimdotkhalil/" target="_blank">
-    <i class="fa-brands fa-instagram"></i>
-</a>
-
-<a href="https://www.youtube.com/@dinotion.ibrahim" target="_blank">
-    <i class="fa-brands fa-youtube"></i>
-</a>
-
-</div>
-
-
-      </div>
-
-
-
-    </div>
-
-
-  </div>
-
-
-</section>

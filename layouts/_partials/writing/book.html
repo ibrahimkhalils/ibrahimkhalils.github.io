@@ -1,0 +1,7 @@
+<svg class="ink-book" viewBox="0 0 420 190" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="272" cy="68" r="43" fill="currentColor" opacity=".09" stroke="none"/>
+  <path d="M57 100 130 52 207 98 246 72 267 81 306 53 368 99M123 57l11 6 6-3 15 14 12 1M292 64l15-3 8 7 11 1" opacity=".55"/>
+  <path d="M166 37q10-2 16 6 3-10 15-12m8 26q6-1 10 4 2-6 10-8"/>
+  {{ range seq 0 6 }}<path transform="translate(0 {{ mul . 5 }})" d="M43 96Q133 70 210 119Q282 72 377 96" opacity="{{ if eq . 0 }}1{{ else }}.43{{ end }}"/>{{ end }}
+  <path d="M43 96 24 141Q130 120 210 158Q300 120 396 141L377 96M210 119v39M21 148Q127 129 210 166Q303 127 399 148" stroke-width="1.8"/>
+</svg>

@@ -38,7 +38,7 @@ You can add a podcast or music to a page by placing the MP3 file in the page's f
 
 Try it out:
 
-{{< audio src="ambient-piano.mp3" >}}
+{{< audio src="/courses/hugo-blox/guide/formatting/ambient-piano.mp3" >}}
 
 ## Test students
 

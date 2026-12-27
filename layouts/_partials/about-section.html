@@ -1,0 +1,20 @@
+{{ $id := .id }}
+{{ with .content }}
+  {{ $section := . }}
+  <section id="{{ $id }}">
+    <div class="about-story">
+      {{ if eq $id "who-am-i" }}<h1>{{ .title }}</h1>{{ else }}<h2>{{ .title }}</h2>{{ end }}
+      {{ with .text }}{{ site.Home.RenderString (dict "display" "block") . }}{{ end }}
+      {{ with .topics }}
+        <ul class="about-interests">
+          {{ range . }}<li>{{ partial "academic/icon.html" .icon }}{{ .title }}</li>{{ end }}
+        </ul>
+      {{ end }}
+      {{ with .link }}
+        {{ with site.GetPage . }}
+          <a href="{{ .RelPermalink }}">{{ $section.label | default .Title }} {{ partial "academic/icon.html" "arrow-right" }}</a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

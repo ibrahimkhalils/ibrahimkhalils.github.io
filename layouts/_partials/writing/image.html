@@ -1,0 +1,27 @@
+{{- $page := .page -}}
+{{- $mode := .mode -}}
+{{- $image := partial "functions/get_featured_image" $page -}}
+{{- with $page.Params.display_image }}{{ with $page.Resources.GetMatch . }}{{ $image = . }}{{ end }}{{ end -}}
+{{- with $image }}
+  {{ $source := .RelPermalink }}
+  {{ $set := slice }}
+  {{ if and (reflect.IsImageResourceProcessable .) (ne .MediaType.SubType "gif") }}
+    {{ $img := . }}
+    {{ $limit := cond (eq $mode "grid") 800 1600 }}
+    {{ range slice 420 800 1200 1600 }}
+      {{ if and (le . $limit) (ge $img.Width .) }}
+        {{ $scaled := $img.Resize (printf "%dx webp q84" .) }}
+        {{ $set = $set | append (printf "%s %dw" $scaled.RelPermalink .) }}
+        {{ $source = $scaled.RelPermalink }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  <figure class="ink-photo">
+    {{ if ne $mode "reader" }}<a href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }}">{{ end }}
+    <img src="{{ $source }}" {{ if $set }}srcset="{{ delimit $set ", " }}" sizes="{{ if eq $mode "grid" }}(max-width: 650px) 94vw, (max-width: 1000px) 45vw, 390px{{ else if eq $mode "lead" }}(max-width: 760px) 94vw, 650px{{ else }}(max-width: 1000px) 94vw, 980px{{ end }}"{{ end }}
+      alt="{{ $page.Params.image.alt_text | default $page.Title }}" {{ if eq $mode "grid" }}loading="lazy"{{ end }} decoding="async">
+    {{ if ne $mode "reader" }}</a>{{ else }}
+      {{ with $page.Params.image }}{{ if or .caption .credit }}<figcaption>{{ with .caption }}{{ . | markdownify }}{{ end }} {{ with .credit }}<span>{{ . | markdownify }}</span>{{ end }}</figcaption>{{ end }}{{ end }}
+    {{ end }}
+  </figure>
+{{ end -}}

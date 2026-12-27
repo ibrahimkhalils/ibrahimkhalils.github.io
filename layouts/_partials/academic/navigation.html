@@ -1,0 +1,6 @@
+<nav class="ac-nav" aria-label="On This Page" data-pagefind-ignore>
+  <details open>
+    <summary>On This Page {{ partial "academic/icon.html" "chevron" }}</summary>
+    <div>{{ range . }}<a href="#{{ .key }}">{{ with .symbol }}{{ partial "academic/icon.html" . }}{{ end }}{{ .title }}</a>{{ end }}</div>
+  </details>
+</nav>

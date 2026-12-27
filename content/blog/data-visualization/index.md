@@ -221,7 +221,7 @@ Add engaging call-to-action buttons to your data visualization posts:
 
 &nbsp;
 
-{{< button url="/data/results.csv" style="outline" icon="document-arrow-down" >}}Download Data{{< /button >}}
+<button type="button" disabled title="Example only">Download Data (example)</button>
 
 &nbsp;
 

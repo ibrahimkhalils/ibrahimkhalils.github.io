@@ -2,7 +2,7 @@
 
 {{ if $css }}
 
-{{ $css = $css | resources.Minify }}
+{{ $css = $css | resources.Minify | fingerprint }}
 
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 

@@ -3,6 +3,8 @@ title: "Beyond the Label: δ¹⁵N Confirms Farming System While δ¹³C Reflect
 
 date: 2026-01-01
 featured: true
+layout: project-detail
+collection: /research-projects/research
 
 tags:
   - Stable Isotopes

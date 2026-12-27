@@ -1,40 +1,11 @@
-{{/* Load Hugo Blox - HBX resolver-based system */}}
-
-
-{{/*
-    Custom sidebar only for About page.
-    Other landing pages will not load sidebar.
-*/}}
-
 {{ if eq .RelPermalink "/about/" }}
-
-<div class="about-layout-wrapper">
-
-    <aside class="about-sidebar-container">
-
-        {{ partial "new-sidebar.html" . }}
-
-    </aside>
-
-
-    <main class="about-content-container">
-
-{{ end }}
-
-
-
-
-{{/* About page custom cards */}}
-
-{{ if eq .RelPermalink "/about/" }}
-
+  <main id="about-overview" data-pagefind-body>
     {{ partial "about-cards.html" . }}
-
-{{ end }}
-
-
-
-
+    {{ range .Params.sections }}
+      {{ partial "about-section.html" . }}
+    {{ end }}
+  </main>
+{{ else }}
 {{/* Load Hugo Blox sections */}}
 
 {{- $sections := partial "hbx/sections.html" . -}}
@@ -49,7 +20,11 @@
     {{ if or (not $block.demo) ($block.demo | and (eq (os.Getenv "HUGO_BLOX_DEMO" ) "true")) }}
 
 
-      {{ partial "functions/parse_block_v3" (dict "page" $ "block" $block) }}
+      {{ if and $.IsHome (eq $block.id "home-intro") }}
+        {{ partial "home-intro.html" $block.content }}
+      {{ else }}
+        {{ partial "functions/parse_block_v3" (dict "page" $ "block" $block) }}
+      {{ end }}
 
 
     {{ end }}
@@ -59,23 +34,4 @@
 
 
 {{ end }}
-
-
-
-
-{{/* Close About layout wrapper */}}
-
-{{ if eq .RelPermalink "/about/" }}
-
-    </main>
-
-</div>
-
 {{ end }}
-
-
-
-
-{{/* Recent contact section */}}
-
-{{ partial "recent-contact.html" . }}

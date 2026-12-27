@@ -1,7 +1,12 @@
-{{ if strings.HasPrefix .RelPermalink "/about" }}
+{{ if and .IsHome (eq .Layout "latest") }}
+  {{ range slice "css/blog-bengali.css" "css/latest.css" }}
+    {{ with resources.Get . }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
+  {{ end }}
+{{ else if not .IsHome }}
 
 {{ $css := resources.Get "css/about.css" }}
 {{ if $css }}
+{{ $css = $css | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ end }}
 
@@ -9,18 +14,23 @@
 
 
 
-{{ if strings.HasPrefix .RelPermalink "/stream" }}
-
-{{ $css := resources.Get "css/stream.css" }}
-{{ if $css }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
-{{ end }}
-
-{{ end }}
-
-
-
-{{ if strings.HasPrefix .RelPermalink "/blog" }}
+{{ if or (eq .Layout "message" "endorsements") (and (in (slice "blog" "talks") .Type) (in (slice "magazine" "essay") .Layout)) }}
+  {{ with resources.Get "css/blog.css" }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
+  {{ if eq .Layout "magazine" "essay" }}
+    {{ with resources.Get "js/writing.js" }}<script defer src="{{ (. | fingerprint).RelPermalink }}"></script>{{ end }}
+  {{ end }}
+  {{ if or (eq .Type "blog") (and (eq .Type "talks") (eq .Layout "magazine")) }}
+    {{ with resources.Get "css/blog-bengali.css" }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
+    {{ if eq .Layout "essay" }}
+      {{ with resources.Get "css/blog-reader.css" }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if eq .Layout "magazine" }}
+    {{ range slice "css/academic-profile.css" "css/article-index.css" }}
+      {{ with resources.GetMatch . }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
+    {{ end }}
+  {{ end }}
+{{ else if strings.HasPrefix .RelPermalink "/blog" }}
 
 {{ $css := resources.Get "css/blog.css" }}
 {{ if $css }}
@@ -31,66 +41,39 @@
 
 
 
-{{ if strings.HasPrefix .RelPermalink "/talks" }}
+{{ if eq .Type "talks" }}
 
 {{ $css := resources.Get "css/talks.css" }}
 {{ if $css }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<link rel="stylesheet" href="{{ ($css | minify | fingerprint).RelPermalink }}">
 {{ end }}
-
-{{ end }}
-
-
-
-{{ if strings.HasPrefix .RelPermalink "/social-media" }}
-
-{{ $css := resources.Get "css/social-media.css" }}
-{{ if $css }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
-{{ end }}
-
+{{ if .IsPage }}{{ with resources.Get "js/talks.js" }}<script defer src="{{ (. | fingerprint).RelPermalink }}"></script>{{ end }}{{ end }}
 {{ end }}
 
 
 
-{{ if strings.HasPrefix .RelPermalink "/connect" }}
-
-{{ $css := resources.Get "css/connect.css" }}
-{{ if $css }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if eq .Layout "community" }}
+  {{ range slice "css/academic-background.css" "css/academic-profile.css" "css/connect.css" }}
+    {{ with resources.Get . }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
+  {{ end }}
 {{ end }}
 
+{{ if eq .Layout "message" }}
+  {{ with resources.Get "css/contact.css" }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
+  {{ with resources.Get "js/contact.js" }}<script defer src="{{ (. | minify | fingerprint).RelPermalink }}"></script>{{ end }}
 {{ end }}
 
-
-
-{{ if strings.HasPrefix .RelPermalink "/more" }}
-
-{{ $css := resources.Get "css/more.css" }}
-{{ if $css }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if eq .Layout "endorsements" }}
+  {{ with resources.Get "css/references.css" }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
 {{ end }}
 
+{{ if eq .Layout "academic" "professional" "credentials" "project-index" "magazine" "essay" "message" "endorsements" "community" }}
+  {{ with resources.Get "css/page-banner.css" }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
 {{ end }}
 
-
-
-{{ if strings.HasPrefix .RelPermalink "/contact" }}
-
-{{ $css := resources.Get "css/contact.css" }}
-{{ if $css }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ with resources.Get "css/content-type.css" }}
+  <link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">
 {{ end }}
 
-{{ end }}
-
-
-
-{{ if strings.HasPrefix .RelPermalink "/references" }}
-
-{{ $css := resources.Get "css/references.css" }}
-{{ if $css }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
-{{ end }}
-
-{{ end }}
+{{/* The module stylesheet refers to this asset by its unprocessed URL. */}}
+{{ with resources.Get "media/textures/noise-pattern.svg" }}{{ .Publish }}{{ end }}

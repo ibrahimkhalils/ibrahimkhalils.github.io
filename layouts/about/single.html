@@ -1,20 +1,4 @@
-<!-- ABOUT SINGLE -->
-
-
-<div class="about-layout-wrapper">
-
-
-    <aside class="about-sidebar-container">
-
-        {{ partial "new-sidebar.html" . }}
-
-    </aside>
-
-
-
-    <main class="about-content-container">
-
-
+{{ define "main" }}
         {{- $sections := partial "hbx/sections.html" . -}}
 
 
@@ -31,12 +15,5 @@
 
 
         {{ end }}
-
-
-    </main>
-
-
-</div>
-
-
 {{ partial "page_footer" . }}
+{{ end }}

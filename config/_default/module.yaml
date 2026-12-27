@@ -25,5 +25,10 @@ mounts:
       - '**.css'
   - source: layouts
     target: layouts
+  # Use the site layout for deck pages, keeping the separate presentation view.
+  - source: layouts/baseof.html
+    target: layouts/slides/baseof.html
   - source: assets
     target: assets
+  - source: static/images/hero
+    target: assets/hero

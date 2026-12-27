@@ -1,0 +1,29 @@
+<div class="recognition">
+  <span class="reference-mark" aria-hidden="true">“</span>
+  {{ $paragraphs := split (strings.TrimSpace .statement) "\n\n" }}
+  {{ if .adapted }}
+    <div class="reference-text" lang="{{ .language | default "en" }}" dir="auto">
+      {{ range $paragraphs }}<p>{{ . }}</p>{{ end }}
+    </div>
+  {{ else }}
+    <blockquote class="reference-text" aria-labelledby="mentor-{{ .id }}" lang="{{ .language | default "en" }}" dir="auto">
+      {{ range $paragraphs }}<p>{{ . }}</p>{{ end }}
+    </blockquote>
+  {{ end }}
+  {{ with .source }}<p class="reference-source">{{ . }}</p>{{ end }}
+  {{ if and .date (not (in (.source | default "") (string .date))) }}<p class="reference-date">{{ .date }}</p>{{ end }}
+  {{ with .translation }}{{ if and .language .text }}
+    <details>
+      <summary>Translation · {{ if eq .language "bn" }}বাংলা{{ else if eq .language "en" }}English{{ else }}{{ .language }}{{ end }}</summary>
+      <div lang="{{ .language }}" dir="auto">{{ range split (strings.TrimSpace .text) "\n\n" }}<p>{{ . }}</p>{{ end }}</div>
+    </details>
+  {{ end }}{{ end }}
+  {{ if and (eq .letter_approved true) (findRE "(?i)^[a-z0-9_-]+[.]pdf$" (.letter | default "")) }}
+    {{ with resources.Get (printf "references/letters/%s" .letter) }}
+      <div class="reference-letter">
+        <a href="{{ .RelPermalink }}" target="_blank" rel="noopener noreferrer" aria-label="View Recommendation Letter from {{ $.name }} (PDF, opens in a new tab)">View Recommendation Letter</a>
+        {{ if eq $.download true }}<a href="{{ .RelPermalink }}" download aria-label="Download letter from {{ $.name }}">Download PDF</a>{{ end }}
+      </div>
+    {{ end }}
+  {{ end }}
+</div>

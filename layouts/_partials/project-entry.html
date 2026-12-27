@@ -1,0 +1,75 @@
+{{ $id := .id }}
+{{ with .item }}
+  {{ $item := . }}
+  {{ $source := partial "project-image.html" . }}
+  {{ $href := "" }}
+  {{ if .page }}
+    {{ with site.GetPage .page }}{{ $href = .RelPermalink }}{{ else }}{{ errorf "Missing project page %s" .page }}{{ end }}
+  {{ else if $source }}
+    {{ $href = $source.RelPermalink }}
+  {{ end }}
+  {{ if not $source }}{{ errorf "Missing project or image for %s" .title }}{{ else }}
+    {{ $thumb := $source.Resize "1200x webp q90" }}
+    <article aria-labelledby="{{ $id }}">
+      <a class="rp-image{{ with .preview }} rp-{{ . }}{{ end }}" href="{{ $href }}" aria-label="{{ .action }} – {{ .title }}">
+        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .alt }}" loading="lazy">
+      </a>
+      <div class="rp-copy">
+        <div class="rp-meta">{{ range .topics }}<span>{{ . }}</span>{{ end }}</div>
+        <h2 id="{{ $id }}"><a href="{{ $href }}">{{ .title }}</a></h2>
+        <p>{{ .text }}</p>
+        <div class="rp-actions">
+          <a class="rp-action" href="{{ $href }}">{{ .action }} {{ partial "academic/icon.html" "arrow-right" }}</a>
+          {{ with .pdf }}
+            {{ if and (eq (lower (path.Ext .)) ".pdf") (fileExists (path.Join "static" .)) }}
+              <a class="rp-action rp-download" href="{{ . | relURL }}" download>{{ partial "academic/icon.html" "download" }} Download PDF</a>
+            {{ end }}
+          {{ end }}
+        </div>
+      </div>
+      {{ $paper := index hugo.Data.papers ($item.figure_set | default "") }}
+      {{ $tabs := slice }}
+      {{ range slice (slice "abstract" "Abstract" "document") (slice "results" "Findings" "layers") (slice "figures" "Figures" "photo") }}
+        {{ if and (index $item (index . 0)) (not (and $paper (eq (index . 0) "figures"))) }}{{ $tabs = $tabs | append (dict "key" (index . 0) "label" (index . 1) "icon" (index . 2)) }}{{ end }}
+      {{ end }}
+      {{ with $tabs }}
+        <div class="rp-details">
+          <div class="rp-tabs" aria-label="Details for {{ $item.title }}" hidden>
+            {{ range . }}
+              <button type="button" id="tab-{{ $id }}-{{ .key }}" aria-controls="{{ $id }}-{{ .key }}">{{ partial "academic/icon.html" .icon }}{{ .label }}</button>
+            {{ end }}
+          </div>
+          {{ range . }}
+            {{ $key := .key }}
+            <div id="{{ $id }}-{{ $key }}" class="rp-panel">
+              <h3>{{ .label }}</h3>
+              {{ if eq $key "figures" }}
+                <div class="rp-gallery" role="group" aria-label="Figures for {{ $item.title }}">
+                  <button type="button" hidden aria-label="Previous figures">{{ partial "academic/icon.html" "chevron" }}</button>
+                  <div class="rp-pair">
+                    {{ range $i, $figure := $item.figures }}
+                      {{ $number := add $i 1 }}
+                      {{ with partial "project-figure.html" (dict "figure" $figure "item" $item "number" $number) }}
+                        {{ $img := .Fit "600x360 webp q90" }}
+                        <a href="{{ .RelPermalink }}" class="rp-figure">
+                          <span class="rp-window"><img loading="lazy" src="{{ $img.RelPermalink }}" alt="{{ $figure.alt | default "" }}"></span>
+                          <span>{{ if $item.figure_set }}Fig. {{ $number }} · {{ end }}{{ $figure.caption }}</span>
+                        </a>
+                      {{ else }}
+                        {{ errorf "Missing figure for %s (%d)" $item.title $number }}
+                      {{ end }}
+                    {{ end }}
+                  </div>
+                  <button type="button" hidden aria-label="Next figures">{{ partial "academic/icon.html" "chevron" }}</button>
+                  <span class="rp-count" aria-live="polite"></span>
+                </div>
+              {{ else }}
+                <p>{{ index $item $key }}</p>
+              {{ end }}
+            </div>
+          {{ end }}
+        </div>
+      {{ end }}
+    </article>
+  {{ end }}
+{{ end }}

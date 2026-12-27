@@ -1,0 +1,51 @@
+{{ define "main" }}
+  {{ $profile := hugo.Data.authors.me }}
+  {{ $section := .Params.profile_section }}
+  <article class="profile-detail" data-pagefind-body>
+    <nav aria-label="Breadcrumb"><a href="{{ .Parent.RelPermalink }}">← About Me</a></nav>
+    <h1>{{ .Title }}</h1>
+    <p class="profile-intro">{{ .Summary }}</p>
+
+    {{ if eq $section "skills" }}
+      {{ range $profile.skills }}
+        <section>
+          <h2>{{ .name }}</h2>
+          <ul class="profile-skills">
+            {{ range .items }}<li>{{ .label }}</li>{{ end }}
+          </ul>
+        </section>
+      {{ end }}
+      <section>
+        <h2>Languages</h2>
+        {{ range $profile.languages }}<p>{{ .name }} · {{ .label }}</p>{{ end }}
+      </section>
+    {{ else }}
+      {{ range index $profile $section }}
+        <section>
+          <p class="profile-period">
+            {{ time.Format "Jan 2006" .start }} – {{ with .end }}{{ time.Format "Jan 2006" . }}{{ else }}Present{{ end }}
+          </p>
+          <h2>{{ .degree | default .role }}</h2>
+          {{ if .institution }}
+            <a href="{{ .url }}">{{ .institution }}</a>
+          {{ else }}
+            <p>{{ .org }} · {{ .location }}</p>
+          {{ end }}
+          <div class="profile-summary">{{ .summary | markdownify }}</div>
+        </section>
+      {{ end }}
+      {{ if eq $section "education" }}
+        <section>
+          <h2>Research Interests</h2>
+          <p>{{ delimit $profile.interests " · " }}</p>
+        </section>
+      {{ end }}
+    {{ end }}
+    {{ .Content }}
+    <nav class="profile-related" aria-label="Other About pages" data-pagefind-ignore>
+      {{ range .Parent.Sections }}
+        {{ if ne .RelPermalink $.RelPermalink }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+      {{ end }}
+    </nav>
+  </article>
+{{ end }}

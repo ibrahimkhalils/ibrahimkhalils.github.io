@@ -1,0 +1,18 @@
+{
+  "forms": {
+    "contact": {
+      "name": "Website Contact",
+      "fields": {
+        "name": {"type": "text", "required": true, "maxlength": 100},
+        "email": {"type": "email", "required": true, "maxlength": 254},
+        "phone": {"type": "text", "maxlength": 40},
+        "subject": {"type": "text", "required": true, "maxlength": 160},
+        "message": {"type": "text", "required": true, "maxlength": 5000},
+        "privacy": {"type": "text", "required": true, "maxlength": 8},
+        "source": {"type": "url", "required": true, "maxlength": 512},
+        "submitted_at": {"type": "text", "required": true, "maxlength": 32}
+      },
+      "actions": [{"type": "email", "to": "REPLACE_WITH_VERIFIED_INBOX"}]
+    }
+  }
+}

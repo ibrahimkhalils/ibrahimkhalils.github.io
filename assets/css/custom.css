@@ -20,28 +20,197 @@ h1, h2, h3, h4, h5 {
 
 
 
-/* =====================================================
-   FIXED NAVBAR
-===================================================== */
-
+/* Shared navigation */
 .page-header {
-
-    position: fixed !important;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-
-    z-index: 10000;
-
-    background: rgba(255,255,255,0.92);
-
-    backdrop-filter: blur(12px);
-
-    box-shadow: 0 2px 15px rgba(15,23,42,0.08);
-
+    position:fixed !important;
+    inset:0 0 auto;
+    z-index:10000;
 }
+#site-header.header {
+    --nav-accent:#155fa8;
+    --nav-tint:#edf5ff;
+    --nav-line:#dce5ef;
+    --nav-paper:#fff;
+    --nav-ink:#1a2c43;
+    color:var(--nav-ink);
+    background:var(--nav-paper);
+    border-bottom:1px solid var(--nav-line);
+    box-shadow:0 3px 14px #102e5009;
+    padding:0;
+    font:500 15px/1.4 Inter,system-ui,sans-serif;
+}
+:is(.dark,[data-theme=dark]) #site-header.header {
+    --nav-accent:#9dceff;
+    --nav-tint:#203751;
+    --nav-line:#304159;
+    --nav-paper:#101b2c;
+    --nav-ink:#e7eef9;
+    color-scheme:dark;
+}
+#site-header .navbar {
+    max-width:1600px;
+    margin:auto;
+    padding:0 clamp(20px,4.6vw,78px);
+    height:74px;
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:center;
+    justify-content:space-between;
+}
+#site-header .navbar-brand { display:flex; align-items:center; }
+#site-header .navbar-brand img { height:40px; width:auto; max-height:none; }
+:is(.dark,[data-theme=dark]) #site-header .navbar-brand img {
+    background:white;
+    border-radius:7px;
+    padding:3px 7px;
+}
+#site-header :focus-visible,#nav-toggle:focus-visible + label {
+    outline:2px solid var(--nav-accent);
+    outline-offset:3px;
+}
+#site-header .nav-open,#nav-toggle { display:none; }
+#nav-menu {
+    display:flex;
+    align-items:center;
+    gap:clamp(12px,1.8vw,32px);
+    padding:0;
+    margin:0;
+    list-style:none;
+}
+#nav-menu[data-align=left],#nav-menu[data-align=l] { margin-right:auto; margin-left:28px; }
+#nav-menu[data-align=right],#nav-menu[data-align=r] { margin-left:auto; margin-right:28px; }
+#nav-menu .nav-item { position:relative; margin:0; }
+#nav-menu .nav-link {
+    display:flex;
+    position:relative;
+    align-items:center;
+    gap:6px;
+    padding:13px 2px;
+    color:inherit;
+    font-weight:550;
+    cursor:pointer;
+    white-space:nowrap;
+    text-decoration:none;
+}
+#nav-menu .nav-link > svg { width:14px; height:14px; stroke-width:2; }
+#nav-menu .nav-link[aria-expanded=true] > svg { transform:rotate(180deg); }
+#nav-menu .nav-link:is(:hover,.active,[aria-expanded=true]) { color:var(--nav-accent); }
+#nav-menu .nav-link.active::after {
+    content:"";
+    position:absolute;
+    inset:auto 2px 3px;
+    height:2px;
+    background:currentColor;
+    border-radius:2px;
+}
+#nav-menu .nav-dropdown-list,#nav-toggle:checked ~ #nav-menu {
+    border:1px solid var(--nav-line);
+    border-radius:12px;
+    background:var(--nav-paper);
+    box-shadow:0 12px 32px #071d3921;
+    padding:7px;
+}
+#nav-menu .nav-dropdown-list {
+    display:none;
+    visibility:visible;
+    opacity:1;
+    position:absolute;
+    left:-16px;
+    top:100%;
+    width:max-content;
+    min-width:215px;
+    list-style:none;
+}
+#nav-menu .nav-dropdown:last-child .nav-dropdown-list { left:auto; right:-16px; }
+#nav-menu .nav-dropdown:is(.active,.nav-preview) > ul { display:block; }
+#nav-menu .nav-dropdown-item { margin:0; padding:0; background:none; }
+#nav-menu .nav-dropdown-link {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 14px;
+    border-radius:7px;
+    font-size:14px;
+    font-weight:500;
+    color:inherit;
+    text-decoration:none;
+}
+#nav-menu .nav-dropdown-link svg { width:18px; height:18px; flex:none; color:var(--nav-accent); }
+#site-header .nav-tools { display:flex; align-items:center; gap:3px; }
+#site-header .nav-tools button,#site-header .nav-palette,#site-header .nav-open {
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    margin:0;
+    padding:0;
+    border-radius:8px;
+    color:inherit;
+    cursor:pointer;
+}
+#site-header .nav-tools button,#site-header .nav-palette { display:flex; }
+#site-header .nav-tools svg { width:20px; height:20px; }
+#site-header .nav-palette { position:relative; width:auto; margin-left:6px; }
+#site-header .nav-palette svg { display:none; }
+#site-header select {
+    background-color:var(--nav-paper);
+    color:var(--nav-ink);
+    width:100px;
+    font:500 14px/1.4 Inter,system-ui,sans-serif;
+    height:38px;
+    padding:0 24px 0 11px;
+    border:1px solid var(--nav-line);
+    border-radius:8px;
+    cursor:pointer;
+}
+#nav-menu .nav-dropdown-link:is(:hover,.active,:focus-visible),
+#site-header .nav-tools button:hover,#site-header .nav-open:hover,#site-header .nav-palette:hover {
+    color:var(--nav-accent);
+    background:var(--nav-tint);
+}
+@media (max-width:1150px) {
+    #site-header .navbar { padding-inline:2.5%; }
+    #nav-menu { font-size:14px; gap:14px; }
+}
+@media (max-width:1023px) {
+    #site-header .navbar { height:63px; padding-inline:3%; }
+    #site-header .navbar-brand img { height:34px; }
+    #site-header .nav-tools { margin-left:auto; }
+    #site-header .nav-open { display:flex; order:3; margin-left:5px; }
+    #site-header .nav-open svg { width:22px; }
+    #nav-toggle { display:block; position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
+    #site-header #nav-menu {
+        display:none;
+        position:absolute;
+        inset:calc(100% + 6px) 3% auto auto;
+        width:min(360px,94%);
+        max-height:calc(100dvh - 84px);
+        overflow:auto;
+        overscroll-behavior:contain;
+        margin:0;
+        text-align:left;
+        font-size:15px;
+    }
+    #site-header #nav-toggle:checked ~ #nav-menu { display:block; }
+    #nav-menu .nav-link { justify-content:space-between; padding:13px 14px; border-radius:7px; }
+    #nav-menu .nav-link.active::after { display:none; }
+    #nav-menu .nav-link:is(.active,[aria-expanded=true]) { background:var(--nav-tint); }
+    #nav-menu .nav-dropdown-list {
+        position:static;
+        width:100%;
+        min-width:0;
+        border:0;
+        padding:3px 0 5px 10px;
+        box-shadow:none;
+    }
+}
+@media (max-width:480px) {
+    #site-header .nav-palette { width:40px; margin:0; }
+    #site-header .nav-palette svg { display:block; }
+    #site-header .nav-palette select { position:absolute; inset:0; width:100%; height:100%; padding:0; opacity:0; }
+    #site-header .nav-palette:focus-within { outline:2px solid var(--nav-accent); }
+}
+
 
 
 
@@ -249,27 +418,6 @@ h1, h2, h3, h4, h5 {
 
 
 
-/* Navbar brand logo size */
-.navbar-brand img {
-    height: 30px;
-    width: auto;
-    max-height: none;
-}
-
-
-/* Compact HugoBlox navbar menu */
-#nav-menu {
-    gap: 0.5rem !important;
-    margin-left: 200px !important;
-}
-
-#nav-menu .nav-link {
-    padding-left: 0.10rem !important;
-    padding-right: 0.20rem !important;
-}
-
-
-
 /* =====================================================
    FINAL HOMEPAGE SIDEBAR REMOVE
 ===================================================== */
@@ -357,8 +505,6 @@ body:has(.homepage-slider) #section-markdown:first-of-type .mx-auto {
 
     width:100vw;
 
-    height:450px;
-
     margin-left:calc(50% - 50vw);
 
     position:relative;
@@ -379,7 +525,7 @@ body:has(.homepage-slider) #section-markdown:first-of-type .mx-auto {
 
     width:100%;
 
-    height:450px;
+    height:100%;
 
     object-fit:cover;
 
@@ -471,15 +617,6 @@ body:has(.homepage-slider) #section-markdown:first-of-type .mx-auto {
 
 
 
-/* Keep slider fixed */
-
-.homepage-slider {
-
-    height:450px !important;
-
-}
-
-
 /* ==========================================
    OVERRIDE HUGO BLOX SECTION SPACING
    FOR SLIDER ONLY
@@ -491,7 +628,7 @@ section:has(.homepage-slider).hbb-section {
     padding-top:0 !important;
     padding-bottom:0 !important;
 
-    min-height:450px !important;
+    min-height:0 !important;
 
 }
 
@@ -525,7 +662,7 @@ section:has(.homepage-slider) > div {
 
 .homepage-slider {
 
-    height:450px !important;
+    height:390px !important;
     margin:0 !important;
 
 }
@@ -579,7 +716,6 @@ body:has(.homepage-slider) .page-body {
 .homepage-slider {
 
     width:100vw;
-    height:450px;
     margin-left:calc(50% - 50vw);
 
     position:relative;
@@ -594,7 +730,7 @@ body:has(.homepage-slider) .page-body {
     inset:0;
 
     width:100%;
-    height:450px;
+    height:100%;
 
     object-fit:cover;
 
@@ -708,6 +844,13 @@ body:has(.homepage-slider) .page-body {
 #typing-text {
     font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
     font-weight: 300;
+    margin: 0;
+    text-align: center;
+}
+
+#typing-text > span {
+    display: block;
+    white-space: nowrap;
 }
 
 
@@ -728,7 +871,7 @@ body:has(.homepage-slider) .page-body {
 
     .hero-text h1 {
 
-        font-size:2rem !important;
+        font-size:min(2rem, 7.2vw) !important;
 
         line-height:1.15 !important;
 
@@ -754,66 +897,93 @@ body:has(.homepage-slider) .page-body {
 
 
 
-/* =====================================
-   MOBILE NAVBAR FIX FINAL
-/* =====================================
-   RESTORE HUGO MOBILE MENU TOGGLE
-===================================== */
-
-@media(max-width:768px){
-
-    #nav-menu{
-        position:absolute !important;
-
-        top:100% !important;
-
-        right:0 !important;
-
-        width:180px !important;
-
-        background:rgba(255,255,255,0.85) !important;
-
-        padding:20px !important;
-
-        flex-direction:column !important;
-
-        gap:4px !important;
-
-        z-index:9999 !important;
-
-    }
-
-
-    #nav-toggle:checked ~ #nav-menu{
-
-        display:flex !important;
-
-    }
-
-
-    #nav-toggle:not(:checked) ~ #nav-menu{
-
-        display:none !important;
-
-    }
-
-
-    #nav-menu .nav-item{
-
-        width:100% !important;
-
-    }
-
-
-    #nav-menu .nav-link{
-
-        text-align:right !important;
-
-    }
-
+/* Homepage biography */
+#home-intro {
+    background:
+        radial-gradient(ellipse 32% 65% at 79% 49%, #d7e3f7, transparent 96%),
+        radial-gradient(ellipse at 30% 0%, #e4e6ff, transparent 64%),
+        linear-gradient(150deg, #f1f0ff, #fcfcff 54%, #dbf8f4);
+    color: #10152f;
 }
 
+.intro-layout {
+    max-width: 1680px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 56% 43%;
+    gap: 1%;
+    padding-inline: 12.6% 1.4%;
+    align-items: end;
+}
 
+.intro-copy {
+    align-self: center;
+    padding-block: clamp(24px, 2.5vw, 40px);
+    font: var(--content-body);
+    text-align: justify;
+}
 
+#intro-title {
+    font: var(--content-title);
+    letter-spacing: -.02em;
+    margin: 0 0 15px;
+}
 
+.intro-copy p { margin: 0; }
+.intro-copy a {
+    font-weight: 700;
+    color: #5c36db;
+    text-decoration: none;
+}
+.intro-copy a:hover { text-decoration: underline; }
 
+.intro-portrait {
+    position: relative;
+    width: 85%;
+    justify-self: center;
+    align-self: center;
+    overflow: hidden;
+    /* Fade the lower sleeves and hem without softening the face. */
+    mask-image:
+        linear-gradient(to bottom, black 68%, transparent 100%),
+        radial-gradient(ellipse 59% 77% at 50% 34%, black 70%, transparent 100%);
+    mask-composite: intersect;
+}
+.intro-portrait svg { position: absolute; }
+.intro-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: -9%;
+    margin-bottom: -12%;
+    mask-image: url(#intro-outline);
+}
+
+@media (min-width: 1680px) {
+    .intro-layout { padding-inline: 212px 24px; }
+}
+
+@media (max-width: 1000px) {
+    .intro-layout { padding-inline: 5% 1%; }
+    .intro-copy { text-align: left; }
+}
+
+@media (max-width: 760px) {
+    #home-intro {
+        scroll-margin-top: var(--navbar-height);
+        background:
+            radial-gradient(ellipse 65% 31% at 50% 22%, #d7e3f7, transparent),
+            linear-gradient(160deg, #e8eaff, #fcfcff 54%, #dbf8f4);
+    }
+    .intro-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-inline: 6%;
+    }
+    .intro-copy { padding-block: 12px 32px; }
+    .intro-portrait {
+        grid-row: 1;
+        margin-top: 20px;
+        width: min(66%, 272px);
+    }
+}

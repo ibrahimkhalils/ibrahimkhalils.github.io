@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ $legacy := .Paginate (first 0 .RegularPages) }}
+{{ $settings := hugo.Data.contact }}
+{{ $email := "" }}
+{{ if $settings.show_email }}
+  {{ range first 1 (where hugo.Data.authors.me.links "icon" "at-symbol") }}{{ $email = strings.TrimPrefix "mailto:" .url }}{{ end }}
+{{ end }}
+{{ $id := $settings.form_id | default "" }}
+{{ if not (findRE "^[a-zA-Z0-9_-]+$" $id) }}{{ $id = "" }}{{ end }}
+{{ $context := dict "config" $settings "email" $email "author" hugo.Data.authors.me "formID" $id }}
+<main class="ink ink-index contact-page" data-pagefind-body>
+  <header class="contact-mast">
+    {{ with .Params.cover }}{{ with resources.Get . }}
+      {{ $wide := .Resize "1440x webp q82" }}
+      {{ $small := .Resize "800x webp q80" }}
+      <img src="{{ $wide.RelPermalink }}" srcset="{{ $small.RelPermalink }} 800w, {{ $wide.RelPermalink }} 1440w"
+           sizes="(max-width:760px) 100vw, 58vw" width="{{ $wide.Width }}" height="{{ $wide.Height }}" alt="">
+    {{ end }}{{ end }}
+    <div>
+      {{ partial "section-links.html" (dict "page" . "group" "MORE") }}
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Params.subtitle }}</p>
+    </div>
+  </header>
+  <div class="contact-columns">
+    {{ partial "contact/form.html" $context }}
+    {{ partial "contact/sidebar.html" $context }}
+  </div>
+</main>
+{{ end }}

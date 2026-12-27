@@ -144,7 +144,7 @@ The above buttons are created with:
 
 ### Call-to-Action Button
 
-{{< button url="/signup" style="primary" size="lg" align="center" icon="rocket-launch" >}}Get Started Today{{< /button >}}
+<button type="button" disabled title="Example only">Get Started Today (example)</button>
 
 ```go-html-template
 {{</* button url="/signup" style="primary" size="lg" align="center" icon="rocket-launch" */>}}Get Started Today{{</* /button */>}}
@@ -160,7 +160,7 @@ The above buttons are created with:
 
 ### Download Button
 
-{{< button url="/files/document.pdf" style="secondary" icon="document-arrow-down" rounded="full" >}}Download PDF{{< /button >}}
+<button type="button" disabled title="Example only">Download PDF (example)</button>
 
 ```go-html-template
 {{</* button url="/files/document.pdf" style="secondary" icon="document-arrow-down" rounded="full" */>}}Download PDF{{</* /button */>}}

@@ -1,0 +1,45 @@
+{{ $media := .Params.media | default dict }}
+{{ $id := string ($media.id | default "") }}
+{{ $embed := "" }}{{ $url := "" }}
+{{ if and (eq $media.provider "youtube") (findRE "^[a-zA-Z0-9_-]{11}$" $id) }}
+  {{ $embed = printf "https://www.youtube-nocookie.com/embed/%s" $id }}
+  {{ $url = printf "https://www.youtube.com/watch?v=%s" $id }}
+{{ else if and (eq $media.provider "vimeo") (findRE "^[0-9]+$" $id) }}
+  {{ $embed = printf "https://player.vimeo.com/video/%s?dnt=1" $id }}
+  {{ $url = printf "https://vimeo.com/%s" $id }}
+{{ end }}
+{{ $poster := partial "functions/get_featured_image" . }}
+{{ $src := "" }}
+{{ if and (eq $media.provider "local") $media.file }}
+  {{ with .Resources.GetMatch $media.file }}{{ $src = .Permalink }}{{ end }}
+{{ end }}
+<section class="talk-player" id="recording" aria-label="Recording" lang="en" data-provider="{{ $media.provider }}">
+  {{ if $embed }}
+    <div class="talk-frame">
+      {{ partial "talks/poster.html" (dict "page" . "mode" "reader") }}
+      <button type="button" data-embed="{{ $embed }}">Load {{ if eq $media.provider "youtube" }}YouTube{{ else }}Vimeo{{ end }} player</button>
+    </div>
+    <p>Loading the player shares your IP and browser data with {{ if eq $media.provider "youtube" }}YouTube{{ else }}Vimeo{{ end }}. <a href="{{ $url }}" rel="noreferrer">Open on provider site ↗</a></p>
+  {{ else if $src }}
+    {{ if eq $media.type "audio" }}
+      <div class="talk-audio">{{ partial "talks/poster.html" (dict "page" . "mode" "reader") }}</div>
+      <audio controls preload="metadata" src="{{ $src }}" aria-label="{{ .Title }}"></audio>
+    {{ else }}
+      <video controls playsinline preload="metadata" aria-label="{{ .Title }}" src="{{ $src }}" {{ with $poster }}poster="{{ .RelPermalink }}"{{ end }}>
+        {{ range .Params.subtitles }}{{ $track := . }}{{ with $.Resources.GetMatch .file }}
+          <track kind="subtitles" srclang="{{ $track.lang }}" label="{{ $track.label }}" src="{{ .RelPermalink }}">
+        {{ end }}{{ end }}
+      </video>
+    {{ end }}
+    <label>Playback speed <select data-speed>{{ range slice "0.75" "1" "1.25" "1.5" "2" }}<option value="{{ . }}" {{ if eq . "1" }}selected{{ end }}>{{ . }}×</option>{{ end }}</select></label>
+  {{ else }}<p>This recording is currently unavailable.</p>{{ end }}
+  {{ with .Params.image.credit }}<p>{{ . }}</p>{{ end }}
+  <output aria-live="polite"></output>
+</section>
+{{ if and (not .Draft) (or $src $embed) }}
+  {{ $schema := dict "@context" "https://schema.org" "@type" (cond (eq $media.type "audio") "AudioObject" "VideoObject") "name" .Title "description" (or .Description .Params.summary .Title) "url" .Permalink "inLanguage" .Params.writing_language "uploadDate" (.PublishDate.Format "2006-01-02T15:04:05Z07:00") "author" (dict "@type" "Person" "name" (partial "writing/meta.html" .).author.name.display) }}
+  {{ with $poster }}{{ $schema = merge $schema (dict "thumbnailUrl" .Permalink) }}{{ end }}
+  {{ with .Params.duration_seconds }}{{ $schema = merge $schema (dict "duration" (printf "PT%dS" (int .))) }}{{ end }}
+  {{ if $src }}{{ $schema = merge $schema (dict "contentUrl" $src) }}{{ else }}{{ $schema = merge $schema (dict "embedUrl" $embed) }}{{ end }}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{ end }}

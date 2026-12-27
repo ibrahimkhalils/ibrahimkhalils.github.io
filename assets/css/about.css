@@ -61,10 +61,9 @@
     top:var(--navbar-height);
 
 
-    height:calc(100vh - var(--navbar-height));
-
-
-    overflow:visible;
+    /* Reserve the header space even when the content column is short. */
+    margin-top:var(--navbar-height);
+    min-height:calc(100vh - var(--navbar-height));
 
 }
 
@@ -158,6 +157,8 @@
     .about-sidebar-container {
 
         width:100%;
+        margin-top:0;
+        min-height:0;
 
         position:relative;
 
@@ -211,4 +212,74 @@
 
     }
 
+}
+
+/* About detail pages */
+.profile-detail {
+    max-width: 860px;
+    margin-inline: auto;
+    padding: 1.25rem clamp(20px, 4vw, 64px) 4rem;
+    font: 400 1rem/1.7 Inter, sans-serif;
+    overflow-wrap: anywhere;
+}
+.profile-detail :is(h1,h2) {
+    font-family: inherit;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+}
+.profile-detail h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-weight: 700;
+    margin: 1.25rem 0 .75rem;
+}
+.profile-detail h2 {
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-bottom: .4rem;
+}
+.profile-detail a { color: #305db3; font-weight: 500; }
+.profile-detail a:hover { text-decoration: underline; }
+.profile-intro { margin-bottom: 2rem; }
+.profile-detail section, .profile-related {
+    border-top: 1px solid #dce3ee;
+    padding-block: 1.6rem;
+}
+.profile-period { font-size: .9rem; margin-bottom: .4rem; opacity: .8; }
+.profile-summary p { margin-top: .9rem; }
+.profile-summary ul { list-style: disc; padding-left: 1.3rem; }
+.profile-skills, .profile-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1.5rem;
+}
+.profile-skills { list-style: disc inside; }
+.profile-skills li::marker, .profile-summary li::marker { color: #597ab4; }
+.dark .profile-detail a { color: #a3c4ff; }
+
+/* Keep wide examples scrollable within the article at narrow widths. */
+.about-layout-wrapper .about-content-container {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+.about-content-container :is(main, article, .content, [data-pagefind-body], .highlight) {
+    min-width: 0;
+    max-width: 100%;
+}
+.about-content-container :is(pre, .highlight, .mermaid, .markmap) {
+    max-width: 100%;
+    overflow-x: auto;
+}
+.about-content-container :is(iframe, video, audio, img) {
+    max-width: 100%;
+}
+@media (max-width: 600px) {
+    .about-content-container :is(.content, [data-pagefind-body]) > table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+.about-content-container .flex.justify-center:has(> a.bg-primary-100) {
+    flex-wrap: wrap;
+    row-gap: .5rem;
 }

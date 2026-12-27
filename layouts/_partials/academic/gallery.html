@@ -1,0 +1,33 @@
+{{ $categories := slice }}
+{{ range . }}{{ with .category }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
+{{ $categories = uniq $categories }}
+{{ if and (ge (len .) 4) (gt (len $categories) 1) }}
+  <div class="ac-filters" role="group" aria-label="Filter photographs" hidden>
+    <button type="button" data-filter="" aria-pressed="true">All</button>
+    {{ range $categories }}<button type="button" data-filter="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
+  </div>
+{{ end }}
+<div class="ac-grid ac-gallery">
+  {{ range . }}
+    {{ $src := printf "static%s" .image }}
+    {{ $photo := resources.FromString (printf "academic/%s" (strings.TrimPrefix "/" .image)) (readFile $src) }}
+    {{ $thumb := $photo.Fill "800x400 Center webp q82" }}
+    {{ $large := $photo.Fit "1800x1440 webp q88" }}
+    <figure data-category="{{ .category }}">
+      <a href="{{ $large.RelPermalink }}" aria-label="Enlarge {{ .title }}">
+        <img src="{{ $thumb.RelPermalink }}" width="800" height="400" alt="{{ .alt }}" loading="lazy" decoding="async">
+      </a>
+      <figcaption><strong>{{ .title }}</strong>
+        {{ with .caption }}<span>{{ . }}</span>{{ end }}
+        {{ with .location }}<span>{{ . }}</span>{{ end }}
+        {{ with .date }}<span>{{ . }}</span>{{ end }}
+      </figcaption>
+    </figure>
+  {{ end }}
+</div>
+<dialog class="ac-lightbox" aria-label="Academic photograph">
+  <form method="dialog"><button autofocus aria-label="Close photograph">Close ×</button></form>
+  <img alt="">
+  <p aria-live="polite"></p>
+  <div><button type="button" data-step="-1">← Previous</button><button type="button" data-step="1">Next →</button></div>
+</dialog>

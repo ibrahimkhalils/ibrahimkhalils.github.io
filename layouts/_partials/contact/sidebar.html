@@ -1,0 +1,36 @@
+<aside aria-labelledby="contact-title">
+  <h2 class="sr-only" id="contact-title">Contact Information</h2>
+  <div class="contact-person">
+    {{ with resources.Get "media/authors/me.png" }}<img src="{{ (.Fill "152x152 webp").RelPermalink }}" width="76" height="76" alt="">{{ end }}
+    <div><strong>{{ .author.name.display }}</strong><p>{{ .author.role }}</p></div>
+  </div>
+  <dl>
+    {{ if .formID }}{{ with .email }}
+      <dt>{{ partial "functions/get_icon" (dict "name" "envelope") }} Email</dt>
+      <dd><a href="mailto:{{ . }}">{{ . }}</a></dd>
+    {{ end }}{{ end }}
+    {{ range .config.extra_emails }}{{ $label := .label }}{{ with .address }}
+      <dt>{{ partial "functions/get_icon" (dict "name" "envelope") }} {{ $label }}</dt>
+      <dd><a href="mailto:{{ . }}">{{ . }}</a></dd>
+    {{ end }}{{ end }}
+    {{ $phones := slice }}
+    {{ if .config.show_phone }}{{ range where .author.links "icon" "phone" }}{{ $phones = $phones | append (strings.TrimPrefix "tel:" .url) }}{{ end }}{{ end }}
+    {{ range .config.extra_phones }}{{ with . }}{{ $phones = $phones | append . }}{{ end }}{{ end }}
+    {{ with $phones }}
+      <dt>{{ partial "functions/get_icon" (dict "name" "phone") }} Phone</dt>
+      {{ range . }}<dd><a href="tel:{{ replaceRE "[^0-9+]" "" . }}">{{ . }}</a></dd>{{ end }}
+    {{ end }}
+    {{ with .config.location }}
+      <dt>{{ partial "functions/get_icon" (dict "name" "map-pin") }} Location</dt><dd>{{ . }}</dd>
+    {{ end }}
+    {{ with .config.academic_id }}{{ range where hugo.Data.academic.education "id" . }}
+      <dt>{{ partial "functions/get_icon" (dict "name" "academic-cap") }} Academic affiliation</dt>
+      <dd>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .institution }} ↗</a>{{ else }}{{ .institution }}{{ end }}
+        {{ with .department }}<p>{{ . }}</p>{{ end }}<p>{{ .title }}</p></dd>
+    {{ end }}{{ end }}
+    {{ with .config.professional_id }}{{ range where hugo.Data.professional.experience "id" . }}
+      <dt>{{ partial "functions/get_icon" (dict "name" "briefcase") }} Professional affiliation</dt>
+      <dd>{{ .organization }}<p>{{ .title }} · {{ .period }}</p></dd>
+    {{ end }}{{ end }}
+  </dl>
+</aside>

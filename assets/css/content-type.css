@@ -1,0 +1,62 @@
+/* Academic Background's reading scale, shared by the portfolio and Hugo content. */
+.page-body {
+  --content-face: Inter,"Noto Serif Bengali",system-ui,sans-serif;
+  --content-title: 700 clamp(20px,1.65vw,24px)/1.28 var(--content-face);
+  --content-subtitle: 680 17px/1.28 var(--content-face);
+  --body-size:15px;
+  --content-body: 400 var(--body-size)/1.55 var(--content-face);
+  --content-gap: 12px;
+  --section-gap: 24px;
+}
+
+/* Keep navigation, mastheads, controls, captions and the profile rail independent. */
+.page-body :is(main,.about-content-container,.intro-copy,.latest,.recent-columns)
+  :is(h1,h2,.reference-heading):not(:where(
+    .ac-banner *, .contact-mast *, .reference-mast *, .hero-text *, .stream-layout nav *,
+    .ac-content *, .rp-copy *, .mentor-identity *, .sr-only
+  )) {
+  font:var(--content-title);
+  letter-spacing:-.02em;
+  margin-bottom:15px;
+}
+.page-body :is(main,.about-content-container,.latest,.recent-columns)
+  :is(h3,h4,.rp-copy h2,.mentor-identity h2):not(:where(nav *, .article-sidebar > h3, .ac-profile:not(.professional) .ac-content *, .sr-only)) {
+  font:var(--content-subtitle);
+  letter-spacing:-.02em;
+  margin-bottom:5px;
+}
+.page-body :is(main,.about-content-container,.intro-copy,.latest,.recent-columns)
+  :is(p,.prose,.rp-panel li,.rp-report li,.paper-layout section li):not(:where(
+    .ac-banner *, .contact-mast *, .reference-mast *, .reference-heading, .reference-text p,
+    .paper-equation,.ink-body *,figcaption *,nav *, .sr-only,
+    .ac-profile:not(.professional) .ac-content *,.pro-credit,.cr-facts *,.mentor-details *,.ac-meta,.ac-muted,.cr-facts,.cr-issuer,.ink-meta,.reference-source,.reference-date
+  )) {
+  font:var(--content-body);
+  letter-spacing:normal;
+}
+.page-body :is(.intro-copy,.prose,.community,.rp-report,.paper-layout,.reference-text,.contact-columns)
+  p + p:not(.paper-equation,.paper-bullet) { margin-top:var(--content-gap); }
+.page-body :is(.prose,.rp-report,.paper-layout,.ink-body,.talk-intro,.talk-notice,.ink-preview) :is(h2,h3,h4) + p { margin-top:0; }
+.page-body :is(.prose,.ink-body) :is(h2,h3,h4):not(:first-child) { margin-top:var(--section-gap); }
+
+/* In flex and grid heading rows the parent supplies the space below the title. */
+.page-body :is(main,.about-content-container) :is(.ink-bar,.about-story) :is(h1,h2) { margin-bottom:0; }
+
+.page-body .community article > div > p { margin-block:var(--content-gap) 15px; }
+.page-body .community article { padding-block:var(--section-gap); }
+.page-body .paper-layout section { padding-bottom:var(--section-gap); margin-bottom:var(--section-gap); }
+.page-body .latest section + section { margin-top:var(--section-gap); }
+
+/* Keep reader size preferences and Bengali glyph shaping. */
+.page-body .ink-reader .ink-body {
+  font:400 var(--size)/1.55 var(--content-face);
+}
+.page-body .ink-reader .ink-body p {
+  font:inherit;
+  margin-block:0;
+}
+.page-body .ink-reader .ink-body p + p { margin-top:var(--content-gap); }
+.page-body :is(.latest,.ink) :is(h1,h2,h3,h4,p,.ink-body):lang(bn) {
+  font-family:"Noto Serif Bengali",Inter,"Bangla Sangam MN","Nirmala UI",sans-serif;
+  letter-spacing:normal;
+}

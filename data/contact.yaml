@@ -1,0 +1,11 @@
+# Public settings only. Set the Formspree ID after configuring the verified inbox.
+form_id: ""
+location: Nuremberg, Germany
+academic_id: fau
+professional_id: ""
+show_email: true
+show_phone: true
+# extra_emails:
+#   - {label: Academic, address: ""}
+extra_phones: []
+profiles: [linkedin, github, facebook, youtube, googlescholar, orcid]

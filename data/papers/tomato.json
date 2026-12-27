@@ -1,0 +1,603 @@
+{
+  "author": "Ibrahim Khalil¹˒²*",
+  "role": "¹ Master’s Student in Physical Geography: Climate and Environmental Sciences",
+  "email": "Email: ibrahim.khalil@fau.de",
+  "institution": "² Institut für Geographie, Friedrich-Alexander University of Erlangen–Nuremberg, Wetterkreuz 15, 91058 Erlangen, Germany.",
+  "keywords": [
+    "Stable isotope analysis",
+    "δ¹⁵N",
+    "δ¹³C",
+    "Organic",
+    "Conventional",
+    "Tomato products",
+    "Geographic origin"
+  ],
+  "sections": [
+    {
+      "title": "1. Introduction",
+      "blocks": [
+        {
+          "p": "The growing demand for organic produce has heightened the need for robust analytical methods to verify labeling and trace the origin of products. Stable isotope ratio analysis has emerged as a powerful approach in food authentication, since the isotopic composition of plants reflects both nutrient inputs and environmental conditions (Kelly et al. 2005). Among these, carbon (δ¹³C) and nitrogen (δ¹⁵N) isotopes are particularly relevant to agricultural systems and are increasingly applied in food authenticity studies (Bontempo et al. 2020)."
+        },
+        {
+          "p": "Nitrogen isotopes offer insight into the sources of fertilizers. Synthetic nitrogen fertilizers produced via the Haber–Bosch process generally have δ¹⁵N values near 0‰, while organic amendments, such as manures and composts, have higher δ¹⁵N values than synthetic fertilizers (due to microbial processing and volatilization) (Bateman & Kelly 2007). Consequently, crops grown with organic fertilizers often show higher δ¹⁵N values than those cultivated with synthetic inputs. Tomato studies confirm this pattern; (Nakano et al. 2003) observed a δ¹⁵N value of +7.1‰ under organic fertigation versus +0.3‰ with inorganic fertilizer, and (Trandel et al. 2018) reported consistently higher δ¹⁵N values in greenhouse tomatoes amended with organic matter. However, our findings align with this pattern, showing a highly significant enrichment of +5–6‰ in organic tomato products relative to conventional ones, with almost no overlap between groups. These findings demonstrate δ¹⁵N as a robust discriminator of production method. In contrast, δ¹³C is less effective for distinguishing between farming systems, as it primarily reflects plant water-use efficiency and environmental stress, rather than the type of fertilizer used (Nakano et al. 2003; Bontempo et al. 2020). We also found similar results in our study; value differences in δ¹³C by farming type were marginal and only regionally consistent (e.g., Bavarian samples), highlighting environmental drivers as the primary source of variability."
+        },
+        {
+          "p": "Beyond production methods, stable isotopes also carry regional signals. Climate, soil type, and hydrology can alter baseline isotopic compositions (δ¹⁵N, δ¹³C), independently of farming system (Amundson et al. 2003). Multi-isotope approaches have been successful in distinguishing the regional origins of foods. For instance, (Bontempo et al. 2011) achieved high accuracy in classifying Italian tomato products using δ¹³C, δ¹⁵N, δ34S, and mineral profiles, while (Kelly et al. 2005) highlighted the value of isotopes in geographic traceability across diverse commodities. However, in our dataset, bulk δ¹³C and δ¹⁵N achieved only ~65% accuracy for regional classification, underscoring their limited power for origin tracing when used alone. Δ13C value clearly distinguished more arid from humid regions, while δ¹⁵N value varied with both fertilizer type and soil baselines, resulting in partial confounding of farming and regional effects, possibly due to imbalanced sampling. Moreover, as (Bontempo et al. 2020) showed for tomato passata, bulk δ¹³C and δ¹⁵N values alone provide intense discrimination of farming methods but limited power for clear regional separation, underscoring the importance of compound-specific or multi-isotope approaches."
+        },
+        {
+          "p": "We therefore address two overarching questions: (1) Can δ¹⁵N and δ¹³C values reliably differentiate tomato products by farming type across different regions? (2) To what extent is the isotopic signature driven by production method versus geographic/environmental factors? By sampling tomato fruits and derived products from multiple regions and cultivation systems, this study evaluates isotopic ratios under real-world conditions and discusses the potential and limitations of δ¹⁵N and δ¹³C values as markers of organic provenance."
+        }
+      ]
+    },
+    {
+      "title": "2. Materials and Methods",
+      "blocks": [
+        {
+          "heading": "2.1 Sample collection and preparation:"
+        },
+        {
+          "p": "In this study, tomato products (A–J) representing both organic and conventional farming systems were purchased from major European retailers (Aldi, Kaufland, Ebl Naturkost, and EDEKA; Table 1). Samples originated from three central production regions: Bavaria (Germany), Almería (Spain), and Souss-Massa (Morocco). Each product was subsampled in quadruplicate (except for B(n = 12), D(n = 3), and J(n = 9), resulting in a total of n = 52 samples. All samples were freeze-dried, homogenized with a mortar and pestle, and stored airtight. Approximately 1000 µg ± 100 µg of homogenized powder was weighed into tin capsules (IVA, Germany) for analysis."
+        },
+        {
+          "table": 1,
+          "caption": "Table 1. Sample inventory: Tomato products grouped by producer with replicate codes.",
+          "rows": [
+            [
+              "A",
+              "Aldi",
+              "Organic",
+              "Bavaria (Germany)",
+              "4"
+            ],
+            [
+              "B",
+              "Aldi",
+              "Organic",
+              "Almería (Spain)",
+              "12"
+            ],
+            [
+              "C",
+              "Aldi",
+              "Conventional",
+              "Bavaria (Germany)",
+              "4"
+            ],
+            [
+              "D",
+              "Kaufland",
+              "Conventional",
+              "Bavaria (Germany)",
+              "3"
+            ],
+            [
+              "E",
+              "Kaufland",
+              "Conventional",
+              "Bavaria (Germany)",
+              "4"
+            ],
+            [
+              "F",
+              "Kaufland",
+              "Conventional",
+              "Bavaria (Germany)",
+              "4"
+            ],
+            [
+              "G",
+              "Ebl Naturkost",
+              "Organic",
+              "Bavaria (Germany)",
+              "4"
+            ],
+            [
+              "H",
+              "Ebl Naturkost",
+              "Organic",
+              "Bavaria (Germany)",
+              "4"
+            ],
+            [
+              "I",
+              "Ebl Naturkost",
+              "Organic",
+              "Bavaria (Germany)",
+              "4"
+            ],
+            [
+              "J",
+              "EDEKA",
+              "Conventional",
+              "Souss-Massa (Morocco)",
+              "9"
+            ],
+            [
+              "Total",
+              "",
+              "—",
+              "—",
+              "52"
+            ]
+          ],
+          "columns": [
+            "Sample Code",
+            "Supplier",
+            "Farming System",
+            "Region of Origin",
+            "Replicates (n)"
+          ]
+        },
+        {
+          "heading": "2.2 Isotopic and elemental analysis:"
+        },
+        {
+          "p": "Stable isotope ratios of carbon (δ¹³C) and nitrogen (δ¹⁵N), together with elemental composition (%C, %N, and C:N ratio), were analyzed using a Flash 2000 Elemental Analyzer (Thermo Scientific) coupled via a Conflo II interface to a Delta V Advantage IRMS (Thermo Scientific). Isotope values are expressed in δ notation (‰) relative to Vienna Pee Dee Belemnite (VPDB) for carbon and atmospheric N₂ (AIR) for nitrogen. Calibration was performed against international reference standards (IAEA-N1, IAEA-N2, USGS-41, IAEA-CH7) and a laboratory standard (“Peptone II”), with elemental quantification calibrated using atropine and cyclohexanone-2,4-dinitrophenylhydrazone."
+        },
+        {
+          "heading": "2.3 Statistical analysis:"
+        },
+        {
+          "p": "All analyses were performed in R (v4.4.2). Farming system comparisons were evaluated with Welch’s t-tests (reporting t, df, and p). Regional effects were tested using one-way ANOVA, while combined two-way ANOVA models assessed the influence of Region, Farming Type, and their interaction. For ANOVAs, F-statistics, p-values, and η² effect sizes were extracted. Multivariate structure was explored using principal component analysis (PCA) on z-standardized isotopic and elemental variables (δ¹³C, δ¹⁵N, %C, %N, C:N), and classification performance was assessed using linear discriminant analysis (LDA). PCA variance explained by the first components and LDA classification accuracies for farming type and region were reported in the results section. Statistical significance was set at α = 0.05."
+        }
+      ]
+    },
+    {
+      "title": "3. Results",
+      "blocks": [
+        {
+          "heading": "3.1 Comparative Isotopic and Elemental Profiles:"
+        },
+        {
+          "p": "Isotopic differences were observed between organic and conventional tomato products, whereas basic elemental composition broadly overlaps. For δ¹³C (Figure 1, top left), δ¹³C was slightly higher in organic tomatoes (mean –29.2 ± 1.0‰) than in conventional ones (–30.5 ± 1.1‰), indicating δ¹³C values were ~1.4‰ higher in organic management. Along with partial overlap between groups, the trend was found as (t = 2.10, p = 0.070)."
+        },
+        {
+          "p": "In contrast, (Figure 1, top right), δ¹⁵N showed a pronounced difference: organic tomatoes averaged around +5.9 ± 2.0‰, while conventional tomatoes were near +0.1 ± 0.6‰, a gap of ~5–6‰ that was highly significant (t = 6.12, p = 0.002). There was essentially no overlap in δ¹⁵N between the two groups."
+        },
+        {
+          "p": "Elemental traits (%N and C:N ratio; Figure 1, bottom panels) did not differ significantly between farming systems. Both groups, Organic and Conventional products, had similar %N (1.7 ± 0.2% vs. 1.7 ± 0.3%, p = 0.761) and overlapping C:N ratios (24.4 ± 3.1 vs. 28.3 ± 8.35, p = 0.367)."
+        },
+        {
+          "figure": 1,
+          "caption": "Figure 1: Isotopic (δ¹³C, δ¹⁵N) and elemental (%N, C:N) traits in product group and farming type."
+        },
+        {
+          "heading": "3.2 δ¹³C and δ¹⁵N across Farming Types and Regions:"
+        },
+        {
+          "p": "To disentangle farming effects from geographic variation, we examined δ¹³C and δ¹⁵N at the regional level (Table 2, Figure 2). In Bavaria, where we had both farming types, Organic samples averaged δ¹³C –29.3‰ and δ¹⁵N +6.3‰, compared to δ¹³C –30.8‰ and δ¹⁵N +0.2‰ for Conventional samples. The Bavarian organic tomato products had a higher δ¹⁵N of ~6‰ relative to their conventional counterparts."
+        },
+        {
+          "p": "In Almería, only an organic product was available (n = 12); it showed δ¹³C –28.7‰ and δ¹⁵N +4.5‰. This Almería organic sample had a higher δ¹³C (less negative) than any Bavarian sample. Its δ¹⁵N value of +4.5‰ was slightly lower than the Bavarian organic mean, but still well above any conventional value. In Souss-Massa, only a conventional product (n = 9) was available, which showed δ¹³C –29.6‰ and δ¹⁵N –0.2‰. This δ¹⁵N value is near zero, as expected for synthetic fertilizer usage, and its δ¹³C (–29.6‰) is higher (less negative) than the Bavarian conventional (–30.8‰)."
+        },
+        {
+          "table": 2,
+          "caption": "Table 2: Product type and region level δ¹³C, δ¹⁵N with mean, ±SD",
+          "rows": [
+            [
+              "Almeria",
+              "Organic",
+              "12",
+              "-28.724",
+              "0.837",
+              "4.542",
+              "0.438"
+            ],
+            [
+              "Bavaria",
+              "Conventional",
+              "15",
+              "-30.840",
+              "1.475",
+              "0.157",
+              "0.809"
+            ],
+            [
+              "Bavaria",
+              "Organic",
+              "16",
+              "-29.279",
+              "1.049",
+              "6.266",
+              "2.051"
+            ],
+            [
+              "Souss-Massa",
+              "Conventional",
+              "9",
+              "-29.623",
+              "0.384",
+              "-0.211",
+              "0.848"
+            ]
+          ],
+          "columns": [
+            "region",
+            "farming type",
+            "n",
+            "d13C_mean",
+            "d13C_sd",
+            "d15N_mean",
+            "d15N_sd"
+          ]
+        },
+        {
+          "p": "Figure 2(A) visualizes these findings more clearly: δ¹⁵N values cluster tightly by farming type across regions, with all organic samples (~+4 to +6‰) and all conventional samples near 0‰. By contrast, δ¹³C values overlap substantially between farming systems. Figure 2(B), (δ¹³C vs. δ¹⁵N scatter) makes this even clearer: all organic products lie well above the conventional ones along the δ¹⁵N axis, while the δ¹³C axis exhibits regional variation (Almería’s organic samples have higher δ¹³C than Bavaria’s, and the Souss-Massa conventional sample has slightly higher δ¹³C than the Bavarian conventional)."
+        },
+        {
+          "figure": 2,
+          "caption": "Figure 2: (A) δ¹³C and δ¹⁵N distributions by farming type, (B) Scatterplot of δ¹³C vs δ¹⁵N by region and farming type (replicates; regions in color, farming type by shape)."
+        },
+        {
+          "heading": "3.3 Effects of Region and Farming Type (ANOVA):"
+        },
+        {
+          "p": "We used factorial ANOVA to formally assess the influence of Region, Farming Type, and their interaction on tomato’s δ¹³C and δ¹⁵N values (Table 3). The two-way ANOVA results revealed a significant effect of Region on both isotopes, with differing interaction patterns. For δ¹³C, Region had a highly significant impact (F = 39.93, p < 0.001), and there was also a strong Region × Farming Type interaction (F = 28.15, p < 0.001). In contrast, the Farming Type main effect on δ¹³C was not significant (no estimate). For δ¹⁵N, Region was the only significant factor (F = 8.18, p = 0.029). Neither Farming type (F = 0.09, p = 0.764) nor the Region × Farming Type interaction (F = 0.08, p = 0.925) reached significance."
+        },
+        {
+          "table": 3,
+          "caption": "Table 3: Two-way ANOVA for δ¹³C and δ¹⁵N (Region, Farming type, and interaction)",
+          "rows": [
+            [
+              "δ¹³C"
+            ],
+            [
+              "Region",
+              "2",
+              "133.308",
+              "39.927",
+              "<0.001 ***"
+            ],
+            [
+              "Farming type",
+              "1",
+              "(no est.)",
+              "–",
+              "–"
+            ],
+            [
+              "Region × Farming type",
+              "2",
+              "93.974",
+              "28.146",
+              "<0.001 ***"
+            ],
+            [
+              "Residual",
+              "48",
+              "80.131",
+              "–",
+              "–"
+            ]
+          ],
+          "note": "(n.s. = not significant, p <0.05= *significant)",
+          "columns": [
+            "Source of variation",
+            "df",
+            "Sum of squares",
+            "F",
+            "p-value"
+          ],
+          "continued": {
+            "columns": [
+              "Source of variation",
+              "df",
+              "Sum of squares",
+              "F",
+              "p-value"
+            ],
+            "rows": [
+              [
+                "δ¹⁵N"
+              ],
+              [
+                "Region",
+                "2",
+                "96.02",
+                "8.18",
+                "0.029 *"
+              ],
+              [
+                "Farming type",
+                "1",
+                "0.55",
+                "0.09",
+                ">0.1"
+              ],
+              [
+                "Region × Farming type",
+                "2",
+                "0.89",
+                "0.08",
+                ">0.1"
+              ],
+              [
+                "Residual",
+                "48",
+                "281.99",
+                "–",
+                "–"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "To further clarify, we performed supporting one-way ANOVAs (Table 4) for Farming Type (ignoring Region) and for Region (ignoring Farming Type). The one-way results confirmed what the two-way model obscured. Across the total dataset, Farming Type had a highly significant effect on δ¹⁵N (F = 38.49, p < 0.001), explaining roughly 43.5% of the total variance. By contrast, farming type’s effect on δ15C was much weaker (F = 3.54, p = 0.065). Conversely, Region alone was a significant determinant of both δ¹³C (F = 8.25, p < 0.001, ~25% variance explained) and δ¹⁵N (F = 11.35, p < 0.001, ~32% variance explained)."
+        },
+        {
+          "table": 4,
+          "caption": "Table 4: One-way ANOVA for δ¹³C and δ¹⁵N by farming type and Region (replicates).",
+          "rows": [
+            [
+              "δ¹³C"
+            ],
+            [
+              "Farming type",
+              "1",
+              "14.11",
+              "3.54",
+              "0.065 ns"
+            ],
+            [
+              "Residual",
+              "50",
+              "199.42",
+              "–",
+              "–"
+            ],
+            [
+              "δ¹⁵N"
+            ],
+            [
+              "Farming type",
+              "1",
+              "305.74",
+              "38.49",
+              "<0.001 ***"
+            ],
+            [
+              "Residual",
+              "50",
+              "397.5",
+              "–",
+              "–"
+            ]
+          ],
+          "note": "(n.s. = not significant, p <0.05= *significant)",
+          "columns": [
+            "Source",
+            "df",
+            "Sum of squares",
+            "F",
+            "p-value"
+          ],
+          "continued": {
+            "columns": [
+              "Source",
+              "df",
+              "Sum of squares",
+              "F",
+              "p-value"
+            ],
+            "rows": [
+              [
+                "δ¹³C"
+              ],
+              [
+                "Region",
+                "2",
+                "124.27",
+                "8.25",
+                "<0.001 ***"
+              ],
+              [
+                "Residual",
+                "49",
+                "368.98",
+                "–",
+                "–"
+              ],
+              [
+                "δ¹⁵N"
+              ],
+              [
+                "Region",
+                "2",
+                "408.65",
+                "11.35",
+                "<0.001 ***"
+              ],
+              [
+                "Residual",
+                "49",
+                "882.16",
+                "–",
+                "–"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "3.4 Multivariate Separation of Isotopic and Elemental Traits:"
+        },
+        {
+          "p": "Principal component analysis (PCA) was used to explore joint variation in δ¹³C, δ¹⁵N, %N, %C, and C:N (Figure 3). The first two axes explained 73.2% of the variance (PC1 = 43.9%, PC2 = 29.3%). PC1 mainly reflected elemental composition, with positive loadings for C:N (+0.60) and %C (+0.48) and negative loadings for %N (–0.43) and δ¹⁵N (–0.45). This “compositional axis” distinguished samples by nutrient profile and product type rather than farming regime; for example, the Souss-Massa conventional tomato scored high on PC1 due to its dried form and elevated C:N. PC2, by contrast, served as the “isotopic axis,” with δ¹³C (+0.63) and δ¹⁵N (+0.45) loading positively. It clearly separated Organic from Conventional samples, where Organic tomatoes (high in δ¹⁵N and relatively low in δ¹³C values) scored high, while Conventional samples scored low (Figure 3)."
+        },
+        {
+          "figure": 3,
+          "caption": "Figure 3: PCA biplot of isotopic and elemental traits (δ¹³C, δ¹⁵N, %N, %C, C:N), showing variable loadings and sample clustering by region and farming type."
+        },
+        {
+          "p": "Finally, we applied linear discriminant analysis (LDA) using δ¹³C and δ¹⁵N to classify samples by farming type. The LDA achieved 95–96% correct classification of farming method; 23 of 24 conventional samples and 27 of 28 organic samples were correctly identified (Table 5). In contrast, regional classification was weak (65.4% accuracy). Samples from Bavaria and Almería were often misclassified by origin."
+        },
+        {
+          "table": 5,
+          "caption": "Table 5: LDA classification of farming type (Organic vs Conventional) and region (Bavaria, Almería, Souss-Massa).",
+          "rows": [
+            [
+              "Conventional",
+              "23",
+              "1",
+              "95.8"
+            ],
+            [
+              "Organic",
+              "1",
+              "27",
+              "96.4"
+            ],
+            [
+              "Overall accuracy = 96.2% (50/52 correct classifications)"
+            ]
+          ],
+          "columns": [
+            "True class",
+            "Predicted Conventional",
+            "Predicted Organic",
+            "Row accuracy (%)"
+          ],
+          "continued": {
+            "columns": [
+              "True region",
+              "Pred. Almería",
+              "Pred. Bavaria",
+              "Pred. Souss-Massa",
+              "Row accuracy (%)"
+            ],
+            "rows": [
+              [
+                "Almería",
+                "2",
+                "10",
+                "0",
+                "16.7"
+              ],
+              [
+                "Bavaria",
+                "2",
+                "27",
+                "2",
+                "87.1"
+              ],
+              [
+                "Souss-Massa",
+                "0",
+                "4",
+                "5",
+                "55.6"
+              ],
+              [
+                "Overall accuracy = 65.4%"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "4. Discussion",
+      "blocks": [
+        {
+          "heading": "4.1 Isotopic and Elemental Structure:"
+        },
+        {
+          "p": "The summary of isotopic and elemental traits suggests that organically grown plants had marginally higher water-use efficiency, likely due to reduced irrigation or water stress, resulting in higher 13C values in plant tissue. This can eventually lead to stomatal closure and high 13C (Bontempo et al. 2020). Moreover, organic farming often aims to conserve soil moisture and water resources (especially under drought conditions), and lower nitrogen availability in organic fields may also induce stronger water-use efficiency and higher δ¹³C (Paolini et al. 2015)."
+        },
+        {
+          "p": "The higher δ¹⁵N values in organic products reflect the use of organic fertilizers (manure or compost), which leaves crops with higher 15N levels, compared to synthetic N fertilizers in conventional farming, which have δ¹⁵N values close to 0‰ (Bateman & Kelly 2007). These results are consistent with previous studies showing δ¹⁵N as a reliable indicator of fertilizer source and organic management (Nakano et al. 2003; Bateman et al. 2005); (Trandel 2019)."
+        },
+        {
+          "p": "Our results show that such elemental measures of nutrient content lack discriminatory power relative to isotope markers: a tomato’s %N alone does not reveal how that N was sourced. This suggests that the overall nutrient status of the tomatoes was similar across both farming methods, likely because both cultivation systems provided sufficient nitrogen to the plants. The comparable %N and C:N underscore that an organic tomato can be just as nutrient-rich as a conventional one; what differs is the source and isotopic signature of that nitrogen."
+        },
+        {
+          "heading": "4.2 δ¹³C and δ¹⁵N vs Methods and Origin:"
+        },
+        {
+          "p": "To explore the interaction between δ¹³C and δ¹⁵N in relation to farming type and region, our findings reveal distinct δ¹⁵N differences within a single region, reinforcing the isotopic imprint of farming practices as a testament to the substantial impact of manure-based versus synthetic fertilizers on plant δ¹⁵N. We also found that the same farming system within the different regions, for example, both Bavarian and Almerían organic products, showed slight differences in δ¹⁵N values. This finding also suggests that there are significant differences in nitrogen sources, reflected in δ¹⁵N values. Likewise, (Choi et al. 2017) note that animal manures and composts “have higher δ¹⁵N values” because organic processes remove 14N, leaving the remaining material relatively 15N-rich. Therefore, we can infer that changes in δ¹⁵N values within the same farming type may occur due to different sources of 15N."
+        },
+        {
+          "p": "The δ¹³C difference also suggests that the organic Bavarian crops experienced drier or more water-limited conditions, which could reflect different irrigation strategies or microclimates between the farming systems. Our findings are consistent with previous research. (Kirkels et al. 2022) observed that δ¹³C values of C₃ vegetation in the Godavari basin (India) became significantly higher under drier conditions, with mean annual precipitation emerging as a dominant control on plant δ¹³C. Similarly, (Fischer & Du Toit 2019) reported that higher (less negative) δ¹³C values in tree rings were associated with reduced water availability, reflecting higher water-use efficiency under drought stress in plantation forests."
+        },
+        {
+          "heading": "4.3 ANOVA Test:"
+        },
+        {
+          "p": "The two-way ANOVA outcome indicates that the δ¹³C value response to organic vs. conventional farming varied by region, meaning that farming type per se did not shift δ¹³C values uniformly across all sites, which makes sense given our earlier observation (Section 3.2) that the organic–conventional δ¹³C value difference was evident in Bavaria but confounded by the regions."
+        },
+        {
+          "p": "By contrast, the two-way ANOVA revealed that region was the only significant factor for δ¹⁵N. This initially seems surprising, given the distinct δ¹⁵N values observed between organic and conventional samples, but it reflects our unbalanced sampling design; Organic samples came from two particular regions (Bavaria and Almería), and Conventional samples from Bavaria and Souss-Massa, so the Farming Type and Region effects were partially confounded (for example, there was no Conventional sample from Almería). In such a case, the ANOVA cannot isolate a pure farming effect (hence “no estimate” for Farming Type), though this does not mean farming type had no effect on δ¹⁵N, only that it could not be estimated in the two-way model."
+        },
+        {
+          "p": "Our one-way ANOVAs clarify this issue. Across the entire dataset, Farming Type had a highly significant effect on δ¹⁵N values (F = 38.49, p < 0.001) and a weaker effect on δ¹³C, consistent with the earlier t-test results. The region alone was significant for both isotopes, explaining approximately 25% of the δ¹³C variance and 32% of the δ¹⁵N variance. Thus, these one-way analyses reveal why the two-way ANOVA yielded unexpected results. In other words, if one ignores the region (or vice versa), the δ¹⁵N distinction between farming systems is highly significant, matching our univariate findings and many previous studies (Bateman & Kelly 2007; Trandel et al. 2018). Meanwhile, the δ¹³C value results confirm that carbon isotopes contributed less to distinguishing farming types and more to distinguishing regions, likely because climatic factors (such as rainfall and humidity) primarily drive δ¹³C value differences, as found by (Bontempo et al. 2020)."
+        },
+        {
+          "heading": "4.4 PCA and LDA Test:"
+        },
+        {
+          "p": "These multivariate results clearly reinforce our univariate findings. The PCA indicates that isotopic markers, especially δ¹⁵N, encode farming approach, whereas elemental traits capture product or regional differences. In particular, the inverse %N–δ¹⁵N pattern reflects underlying fertilizer dynamics; synthetic fertilizers are rich in readily available (14N) nitrogen, which boosts %N but dilutes δ¹⁵N values, whereas organic amendments supply less available N that is a high 15N value (Trandel et al., 2018; Bateman et al., 2005)."
+        },
+        {
+          "p": "The LDA results further emphasize the strength of these markers. The proximate classification of farming type emphasizes δ¹⁵N (and δ¹³C) as powerful authenticity indicators. The few misclassifications highlight cases where conventional farms may use manure or organic farms use legumes, demonstrating the value of multi-isotope approaches (Bontempo et al. 2020). In contrast, the inadequate regional classification confirms that δ¹³C and δ¹⁵N by themselves do not provide unique geographic signatures; samples from Almería and Bavaria were frequently confused. Thus, δ¹³C and δ¹⁵N are excellent predictors of production method but not of origin, unless supplemented by additional isotopic systems (Choi et al. 2017b)."
+        }
+      ]
+    },
+    {
+      "title": "5. Conclusion",
+      "blocks": [
+        {
+          "p": "The isotopic data reveal that the δ¹⁵N value serves as a distinct marker of production method, while the differences in δ¹³C values between farming systems are minimal. Notably, tomatoes grown using organic methods consistently showed higher δ¹⁵N values compared to their conventional counterparts, whereas δ¹³C alone did not effectively distinguish between cultivation types. The one-way ANOVA analysis confirmed that δ¹⁵N is a strong discriminator of farming practices, while the variations in δ¹³C values were found to be marginal. Additionally, geographic region emerged as the primary source of variance for δ¹³C and contributed some variance to δ¹⁵N values, highlighting the influence of environmental and climatic factors. Two-way ANOVA also addressed our research questions by indicating a significant interaction between region and farming for δ¹³C, in contrast to δ¹⁵N, which was less effective in differentiating farming types and the interaction between region and farming type due to the imbalanced sample array. Overall, δ¹⁵N values proved to be the most reliable indicator of organic versus conventional farming in terms of isotopes. Nevertheless, future research should integrate these isotopes into multivariate models alongside additional tracers, ensuring an adequate sample that captures geographic and climatic signals to enhance origin traceability."
+        }
+      ]
+    },
+    {
+      "title": "Acknowledgements",
+      "blocks": [
+        {
+          "p": "We are grateful for the guidance and support of Christoph Mayr throughout this study. Special thanks are also extended to Lisa-Marie Weinschenk and Christoph Mayr for generously providing the tomato samples. We sincerely appreciate the skilled assistance of Roswitha Höfner-Stich and Lukas Grauf. Additionally, I am grateful to Mr. Hossain and my colleagues, who contributed valuable data, ideas, and engaging discussions that significantly enhanced the quality of this manuscript. This study has been prepared and submitted in partial fulfillment of the requirements for the Stable Isotope Analysis course."
+        }
+      ]
+    },
+    {
+      "title": "References",
+      "blocks": [
+        {
+          "p": "Amundson, R., Austin, A. T., Schuur, E. A. G., Yoo, K., Matzek, V., Kendall, C., Uebersax, A., Brenner, D., & Baisden, W. T. (2003). Global patterns of the isotopic composition of soil and plant nitrogen. Global Biogeochemical Cycles, 17(1), 2002GB001903. https://doi.org/10.1029/2002GB001903"
+        },
+        {
+          "p": "Bateman, A. S., & Kelly, S. D. (2007). Fertilizer nitrogen isotope signatures. Isotopes in Environmental and Health Studies, 43(3), 237–247. https://doi.org/10.1080/10256010701550732"
+        },
+        {
+          "p": "Bontempo, L., Camin, F., Manzocco, L., Nicolini, G., Wehrens, R., Ziller, L., & Larcher, R. (2011). Traceability along the production chain of Italian tomato products on the basis of stable isotopes and mineral composition. Rapid Communications in Mass Spectrometry, 25(7), 899–909. https://doi.org/10.1002/rcm.4935"
+        },
+        {
+          "p": "Bontempo, L., Van Leeuwen, K. A., Paolini, M., Holst Laursen, K., Micheloni, C., Prenzler, P. D., Ryan, D., & Camin, F. (2020). Bulk and compound-specific stable isotope ratio analysis for authenticity testing of organically grown tomatoes. Food Chemistry, 318, 126426. https://doi.org/10.1016/j.foodchem.2020.126426"
+        },
+        {
+          "p": "Choi, W.-J., Kwak, J.-H., Lim, S.-S., Park, H.-J., Chang, S. X., Lee, S.-M., Arshad, M. A., Yun, S.-I., & Kim, H.-Y. (2017a). Synthetic fertilizer and livestock manure differently affect δ¹⁵N in the agricultural landscape: A review. Agriculture, Ecosystems & Environment, 237, 1–15. https://doi.org/10.1016/j.agee.2016.12.020"
+        },
+        {
+          "p": "Choi, W.-J., Kwak, J.-H., Lim, S.-S., Park, H.-J., Chang, S. X., Lee, S.-M., Arshad, M. A., Yun, S.-I., & Kim, H.-Y. (2017b). Synthetic fertilizer and livestock manure differently affect δ¹⁵N in the agricultural landscape: A review. Agriculture, Ecosystems & Environment, 237, 1–15. https://doi.org/10.1016/j.agee.2016.12.020"
+        },
+        {
+          "p": "Fischer, P., & Du Toit, B. (2019). Use of δ¹³C as water stress indicator and potential silvicultural decision support tool in Pinus radiata stand management in South Africa. iForest - Biogeosciences and Forestry, 12(1), 51–60. https://doi.org/10.3832/ifor2628-011"
+        },
+        {
+          "p": "Kelly, S., Heaton, K., & Hoogewerff, J. (2005). Tracing the geographical origin of food: The application of multi-element and multi-isotope analysis. Trends in Food Science & Technology, 16(12), 555–567. https://doi.org/10.1016/j.tifs.2005.08.008"
+        },
+        {
+          "p": "Kirkels, F. M. S. A., De Boer, H. J., Concha Hernández, P., Martes, C. R. T., Van Der Meer, M. T. J., Basu, S., Usman, M. O., & Peterse, F. (2022). Carbon isotopic ratios of modern C and C vegetation on the Indian peninsula and changes along the plant–3 4 soil–river continuum – implications for vegetation reconstructions. Biogeosciences, 19(17), 4107–4127. https://doi.org/10.5194/bg-19-4107-2022"
+        },
+        {
+          "p": "Nakano, A., Uehara, Y., & Yamauchi, A. (2003). Effect of organic and inorganic fertigation on yields, δ¹⁵N values, and δ¹³C values of tomato (Lycopersicon esculentum Mill. Cv. Saturn). Plant and Soil, 255(1), 343–349. https://doi.org/10.1023/A:1026180700963"
+        },
+        {
+          "p": "Trandel, M. A. (2019). Stable Isotope Analysis as a Tool to Determine Nitrogen Fertilizer Source. Modern Concepts & Developments in Agronomy, 5(1). https://doi.org/10.31031/MCDA.2019.05.000603"
+        },
+        {
+          "p": "Trandel, M. A., Vigardt, A., Walters, S. A., Lefticariu, M., & Kinsel, M. (2018). Nitrogen Isotope Composition, Nitrogen Amount, and Fruit Yield of Tomato Plants Affected by the Soil–Fertilizer Types. ACS Omega, 3(6), 6419–6426. https://doi.org/10.1021/acsomega.8b00296"
+        }
+      ]
+    }
+  ]
+}

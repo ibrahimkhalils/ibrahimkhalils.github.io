@@ -1,0 +1,14 @@
+{{ range . }}
+  <article class="ac-record">
+    <div>
+      <h3>{{ .title }}</h3>
+      <div class="ac-meta">{{ with .degree }}<span>{{ . }}</span>{{ end }}{{ with .university }}<span>{{ . }}</span>{{ end }}{{ with .year }}<span>{{ . }}</span>{{ end }}</div>
+      {{ with .summary }}<p>{{ . }}</p>{{ end }}
+      {{ if and .image .alt }}<img loading="lazy" src="{{ .image }}" alt="{{ .alt }}">{{ end }}
+      {{ with .abstract }}<details><summary>Read Abstract {{ partial "academic/icon.html" "chevron" }}</summary><div class="ac-more">{{ . | markdownify }}</div></details>{{ end }}
+      {{ partial "academic/fields.html" (slice . (slice "supervisor" "Supervisor") (slice "objectives" "Objectives") (slice "study_area" "Study area") (slice "methodology" "Methodology") (slice "findings" "Key findings") (slice "keywords" "Keywords")) }}
+      {{ partial "academic/file.html" (slice .pdf "View Full Thesis") }}
+      {{ with .project }}<a href="{{ . }}">Related project →</a>{{ end }}
+    </div>
+  </article>
+{{ end }}

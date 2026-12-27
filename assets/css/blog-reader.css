@@ -1,0 +1,73 @@
+.ink-reader {
+  --wash:color-mix(in srgb,var(--blue) 5%,var(--paper));
+  font-family:Inter,"Noto Serif Bengali",system-ui,sans-serif;
+  padding-top:var(--top);
+}
+.ink-reader .ink-head { max-width:none; }
+.essay-opening {
+  display:grid;
+  align-items:center;
+  max-width:1100px;
+  margin:auto;
+  padding-block:clamp(16px,1.6vw,22px);
+  background:var(--wash);
+  box-shadow:0 0 0 100vmax var(--wash);
+  clip-path:inset(0 -100vmax);
+}
+.essay-opening:has(.ink-photo) { grid-template-columns:1.65fr 1fr; gap:5%; }
+.essay-opening nav { font-size:13px; word-spacing:4px; margin-bottom:10px; }
+.essay-opening nav a { color:var(--sub); word-spacing:normal; }
+.essay-opening .ink-kicker { gap:8px 12px; letter-spacing:.09em; }
+.essay-opening .ink-kicker span { color:var(--sub); }
+.essay-opening .ink-kicker a + span { padding-left:12px; border-left:1px solid var(--line); }
+.ink-reader .ink-head .essay-opening h1 {
+  margin-top:8px;
+  text-wrap:balance;
+}
+.essay-opening .ink-byline { margin:0; gap:12px; }
+.essay-opening .ink-byline a { color:var(--type); font-size:15px; font-weight:600; }
+.essay-opening .ink-meta { gap:3px 14px; font-size:13px; }
+.essay-opening .ink-photo img { border-radius:12px; box-shadow:0 6px 20px #0e23441a; }
+.essay-opening figcaption { font-size:13px; line-height:1.55; }
+.essay-opening figcaption span:lang(bn) { font-style:normal; }
+.ink-head .ink-actions {
+  max-width:var(--measure);
+  margin:auto;
+  padding-block:12px;
+  border-top:0;
+  gap:4px 20px;
+  font-size:14px;
+  font-weight:500;
+}
+.ink-actions details { margin-right:auto; }
+.ink-actions summary { display:flex; align-items:center; gap:9px; }
+.ink-actions summary::-webkit-details-marker { display:none; }
+.ink-actions summary::before { content:"Aa"; font:600 19px Georgia,serif; }
+.ink-actions summary::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
+.ink-actions details[open] summary::after { transform:translateY(2px) rotate(225deg); }
+.ink-actions output:empty { display:none; }
+.ink-actions output { flex-basis:100%; font-size:13px; }
+.ink-actions .ink-options { border-radius:10px; box-shadow:0 8px 28px #10264821; }
+.ink-reader .ink-layout { margin-top:26px; }
+.ink-reader .ink-body > :first-child { margin-top:0; }
+.ink-reader .ink-body:lang(bn) :is(h2,h3,h4) { line-height:1.45; }
+.ink-reader .ink-body:lang(bn) blockquote { font-style:normal; background:var(--wash); padding:1em 1.3em; }
+.ink-reader .ink-body blockquote p:last-child { margin-bottom:0; }
+.ink-reader .ink-end h2 { font:700 19px/1.4 Inter,"Noto Serif Bengali",sans-serif; }
+.ink-end .ink-neighbors { align-items:flex-start; }
+.ink-neighbors a:nth-child(2) { text-align:right; }
+@media(max-width:740px) {
+  .essay-opening:has(.ink-photo) { grid-template-columns:1fr; gap:14px; }
+  .essay-opening { max-width:var(--measure); padding-block:14px; }
+  .essay-opening .ink-photo { width:min(88%,380px); margin:auto; }
+}
+@media(max-width:540px) {
+  .ink-head .ink-actions { gap:3px 14px; font-size:13px; }
+  .ink-actions details { flex-basis:100%; padding-block:5px; }
+  .ink-reader .ink-layout { margin-top:20px; }
+  .ink-end .ink-neighbors a { max-width:100%; text-align:left; }
+}
+@media print {
+  .ink-head .essay-opening { display:block; padding:0; background:none; box-shadow:none; clip-path:none; }
+  .essay-opening .ink-photo { max-width:60%; margin:1em auto; }
+}

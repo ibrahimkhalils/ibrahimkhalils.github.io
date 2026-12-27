@@ -1,0 +1,14 @@
+/* Local variable font shared by home, blog and the Talks listing. */
+@font-face {
+  font-family:"Noto Serif Bengali";
+  src:url("../fonts/noto-serif-bengali/bengali.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1;
+}
+
+.article-index.ink { font-family:Inter,"Noto Serif Bengali",system-ui,sans-serif; }
+.talk-reading h3:lang(bn),
+.article-index .ink-preview h3:lang(bn) { font-weight:700; line-height:1.45; }
+.article-index .ink-preview p:lang(bn) { font-size:17px; line-height:1.75; }

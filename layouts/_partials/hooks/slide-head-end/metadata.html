@@ -1,0 +1,5 @@
+{{/* Reveal's base template uses the original icon URL for both links. */}}
+{{ with resources.Get "media/icon.png" }}{{ .Publish }}{{ end }}
+{{ with .Summary | plainify }}
+  <meta name="description" content="{{ . }}">
+{{ end }}

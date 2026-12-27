@@ -1,0 +1,4 @@
+{{- $url := index . 0 -}}
+{{- if and $url (hasPrefix $url "/") (fileExists (printf "static%s" $url)) -}}
+  <a class="ac-link" href="{{ $url }}">{{ index . 1 }} ↗</a>
+{{- end -}}

@@ -48,12 +48,6 @@ main:
     parent: STREAM
     weight: 32
 
-  - name: Social Media
-    url: '/#social-media'
-    parent: STREAM
-    weight: 33
-
-
   # Connect
 
   - name: CONNECT

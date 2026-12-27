@@ -1,0 +1,28 @@
+# Profile links shared by Contact, the sidebar and the footer.
+profiles:
+  facebook:
+    url: https://www.facebook.com/hmibra/
+    name: Facebook
+  youtube:
+    url: https://www.youtube.com/@dinotion.ibrahim
+    name: YouTube
+  instagram:
+    url: https://www.instagram.com/ibrahimdotkhalil/
+    name: Instagram
+  x:
+    url: https://x.com/IbraDotKhalil
+    name: X / Twitter
+  linkedin:
+    author_icon: brands/linkedin
+    name: LinkedIn
+  github:
+    url: https://github.com/ibrahimkhalils
+    name: GitHub
+  googlescholar:
+    name: Google Scholar
+  researchgate:
+    name: ResearchGate
+  orcid:
+    name: ORCID
+  academia:
+    name: Academia.edu

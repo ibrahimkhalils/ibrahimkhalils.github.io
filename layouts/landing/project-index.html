@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{ $root := site.GetPage "/research-projects" }}
+{{ $groups := sort $root.Sections "Params.tab_order" }}
+{{ $current := . }}
+{{ if eq . $root }}{{ $current = index $groups 0 }}{{ end }}
+{{ $data := $root.Params }}
+<main class="academic ac-profile rp" data-pagefind-body>
+  <header class="ac-banner">
+    {{ with resources.Get (printf "images/professional/%s" $data.cover) }}
+      {{ $cover := .Fill "1440x540 Center webp q82" }}
+      {{ $small := .Fill "800x540 Center webp q80" }}
+      <img src="{{ $cover.RelPermalink }}" srcset="{{ $small.RelPermalink }} 800w, {{ $cover.RelPermalink }} 1440w"
+           sizes="(max-width: 780px) 100vw, 67vw" width="1440" height="540" alt="" fetchpriority="high">
+    {{ end }}
+    <div class="ac-banner-copy">
+      <nav class="section-links" aria-label="Breadcrumb" data-pagefind-ignore>
+        <a href="{{ site.Home.RelPermalink }}">{{ partial "academic/icon.html" "home" }} Home</a>
+        <a href="{{ $root.RelPermalink }}" aria-current="{{ if eq . $root }}page{{ else }}location{{ end }}">{{ $root.Title }}</a>
+      </nav>
+      <h1 aria-live="polite">{{ $current.Title }}</h1>
+      <p>{{ $current.Params.subtitle }}</p>
+    </div>
+  </header>
+  <nav class="rp-nav" aria-label="Project collections">
+    {{ range $groups }}
+      <a href="{{ .RelPermalink }}" data-subtitle="{{ .Params.subtitle }}" aria-controls="group-{{ .File.ContentBaseName }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .Title }}</a>
+    {{ end }}
+  </nav>
+  <div class="rp-index">
+    {{ range $groups }}
+      <section id="group-{{ .File.ContentBaseName }}" aria-label="{{ .Title }}"{{ if ne . $current }} hidden data-pagefind-ignore{{ end }}>
+        {{ $group := .File.ContentBaseName }}
+        {{ range $i, $item := .Params.items }}
+          {{ partial "project-entry.html" (dict "item" $item "id" (printf "%s-%d" $group $i)) }}
+        {{ else }}
+          <div class="rp-empty">
+            <p>{{ .Params.empty }}</p>
+            {{ range $groups }}{{ if .Params.items }}
+              <a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "academic/icon.html" "arrow-right" }}</a>
+            {{ end }}{{ end }}
+          </div>
+        {{ end }}
+      </section>
+    {{ end }}
+  </div>
+</main>
+{{ end }}

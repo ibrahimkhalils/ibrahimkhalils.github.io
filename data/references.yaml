@@ -1,0 +1,86 @@
+# Pending adaptations appear only on the dedicated review server.
+entries:
+  - id: sheikh-tawhidul-islam
+    order: 2
+    approved: true
+    visible: true
+    adapted: true
+    language: en
+    name: "Prof. Dr. Sheikh Tawhidul Islam"
+    portrait: sheikh-tawhidul-islam.jpeg
+    portrait_approved: true
+    initials: "STI"
+    designation: "Founder and Professor"
+    department: "Institute of Remote Sensing and GIS"
+    department_url: https://juniv.edu/institute/irs
+    institution: "Jahangirnagar University"
+    institution_url: https://juniv.edu/
+    country: "Bangladesh"
+    qualification: "PhD, Durham University, United Kingdom"
+    relationship: "Academic Professor & Supervisor"
+    date: "9 January 2024"
+    source: "Adapted from an academic letter of recommendation dated 9 January 2024."
+    statement: |-
+      Ibrahim Khalil possesses a remarkable combination of intellectual curiosity, critical thinking, calm maturity and deeply humanistic values. His enthusiasm for new ideas, analytical abilities and passion for understanding complex environmental phenomena distinguish him as a promising researcher. He is diligent, thoughtful and capable of working effectively both independently and collaboratively. His academic dedication, research skills, leadership qualities and commitment to society make him an exceptional individual with strong potential for future academic and professional contributions.
+
+  - id: md-nurul-islam
+    order: 1
+    approved: true
+    visible: true
+    adapted: true
+    language: en
+    name: "Prof. Dr. Md. Nurul Islam"
+    portrait: md-nurul-islam.jpg
+    portrait_approved: true
+    initials: "NI"
+    designation: "Vice Chancellor"
+    additional_designation: "Professor, Department of Geography and Environment"
+    institution: "Jahangirnagar University"
+    institution_url: https://juniv.edu/
+    country: "Bangladesh"
+    qualification: "PhD, University of Nottingham, United Kingdom"
+    relationship: "Academic Professor & Research Co-supervisor"
+    date: "19 March 2023"
+    source: "Adapted from an academic letter of recommendation dated 19 March 2023."
+    statement: |-
+      Ibrahim Khalil is an intelligent, diligent and highly motivated individual with an exceptional capacity for critical thinking and independent judgment. His academic excellence, advanced theoretical and applied knowledge of GIS and Remote Sensing, and commitment to continuous scientific development reflect his strong research potential. Beyond his academic abilities, he demonstrates excellent organizational, communication and interpersonal skills. His intellectual independence, determination and openness to constructive criticism make him well suited for advanced research and academic pursuits.
+
+  - id: krishna-prosad-mondal
+    order: 3
+    approved: true
+    visible: true
+    adapted: true
+    language: en
+    name: "Krishna Prosad Mondal"
+    portrait: krishna-prosad-mondal.jpeg
+    portrait_crop: "480x480 Center"
+    portrait_approved: true
+    initials: "KPM"
+    designation: "Doctoral Student"
+    department: "College of Resources and Environment"
+    institution: "University of Chinese Academy of Sciences (UCAS)"
+    institution_url: https://english.ucas.ac.cn/
+    additional_designation: "Research Assistant"
+    research_institution: "Technology and Engineering Center for Space Utilization (CSU), Chinese Academy of Sciences (CAS)"
+    location: "Beijing, China"
+    relationship: "Academic Senior & Research Teammate"
+    since: "2017"
+    source: "Adapted from a personal academic and research testimonial."
+    statement: |-
+      Ibrahim Khalil is an enthusiastic and intellectually curious individual with a genuine passion for new ideas and knowledge. Having known and worked with him since 2017, I have witnessed his excellent communication skills, technical competence and dedication during collaborative research and fieldwork. He is hardworking, approachable and capable of working effectively both independently and within a team. His combination of intellectual curiosity, calm maturity, humanistic values and strong leadership qualities makes him a highly capable and dependable individual.
+
+# Optional fields for an entry
+#    period: ""
+#    translation:
+#      language: bn
+#      text: |
+#    profile_url: ""
+#    research_url: ""
+#    email: ""
+#    email_approved: false
+#    portrait: ""
+#    portrait_approved: false
+#    portrait_alt: ""
+#    letter: ""
+#    letter_approved: false
+#    download: false

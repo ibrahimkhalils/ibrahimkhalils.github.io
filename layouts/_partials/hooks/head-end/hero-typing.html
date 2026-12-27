@@ -1,0 +1,4 @@
+{{ if .IsHome }}
+  {{ $js := resources.Get "js/hero-typing.js" | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

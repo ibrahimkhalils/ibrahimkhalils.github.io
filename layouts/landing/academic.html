@@ -1,0 +1,112 @@
+{{ define "main" }}
+{{ $data := hugo.Data.academic }}
+{{ $sections := slice }}
+{{ $icons := dict "overview" "book" "education" "cap" "specializations" "layers" "coursework" "document" "certifications" "award" "gallery" "photo" "theses" "book" "achievements" "award" }}
+{{ range slice
+  (slice "overview" "Academic Overview")
+  (slice "education" "Education")
+  (slice "specializations" "Academic Specialization")
+  (slice "coursework" "Selected Coursework")
+  (slice "theses" "Theses & Dissertations")
+  (slice "certifications" "Training & Certifications")
+  (slice "achievements" "Achievements & Awards")
+  (slice "gallery" "Academic Journey")
+}}
+  {{ $key := index . 0 }}
+  {{ $items := index $data $key }}
+  {{ if and $items (ne $key "overview") }}
+    {{ $valid := slice }}
+    {{ range $items }}
+      {{ $show := .title }}
+      {{ if eq $key "certifications" }}{{ $show = and $show .completed }}{{ end }}
+      {{ if eq $key "coursework" }}{{ $show = and $show .courses }}{{ end }}
+      {{ if eq $key "gallery" }}{{ $show = and $show .image .alt (fileExists (printf "static%s" .image)) }}{{ end }}
+      {{ if $show }}{{ $valid = $valid | append . }}{{ end }}
+    {{ end }}
+    {{ $items = $valid }}
+  {{ end }}
+  {{ if $items }}{{ $sections = $sections | append (dict "key" $key "title" (index . 1) "items" $items "symbol" (index $icons $key)) }}{{ end }}
+{{ end }}
+<main class="academic ac-profile" data-pagefind-body>
+  <header class="ac-banner">
+    {{ with $data.cover }}
+      {{ if fileExists (printf "static%s" .) }}
+        {{/* A replacement at the same static path needs a distinct Hugo resource key. */}}
+        {{ $bytes := readFile (printf "static%s" .) }}
+        {{ $photo := resources.FromString (printf "academic/covers/%s/%s" (crypto.SHA256 $bytes) (path.Base .)) $bytes }}
+        {{ $cover := $photo.Resize "1440x webp q79" }}
+        {{ $small := $photo.Fill "800x540 Right webp q78" }}
+        <img src="{{ $cover.RelPermalink }}" srcset="{{ $small.RelPermalink }} 800w, {{ $cover.RelPermalink }} 1440w"
+             sizes="(max-width: 780px) 100vw, 61vw" width="1440" height="{{ $cover.Height }}" alt="" fetchpriority="high">
+      {{ end }}
+    {{ end }}
+    <div class="ac-banner-copy">
+      {{ partial "academic/banner-nav.html" . }}
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Summary }}</p>
+      <ul class="ac-facts">
+        {{ range $sections }}
+          {{ if eq .key "education" }}
+            {{ $institutions := slice }}
+            {{ range .items }}{{ with .institution }}{{ $institutions = $institutions | append . }}{{ end }}{{ end }}
+            {{ with uniq $institutions }}<li><strong>{{ len . }}</strong> {{ if eq (len .) 1 }}institution{{ else }}institutions{{ end }}</li>{{ end }}
+          {{ else if eq .key "specializations" }}
+            <li><strong>{{ len .items }}</strong> {{ if eq (len .items) 1 }}specialization{{ else }}specializations{{ end }}</li>
+          {{ else if eq .key "coursework" }}
+            {{ $count := 0 }}
+            {{ range .items }}{{ $count = add $count (len .courses) }}{{ end }}
+            <li><strong>{{ $count }}</strong> selected {{ if eq $count 1 }}course{{ else }}courses{{ end }}</li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </div>
+  </header>
+  {{ partial "academic/related.html" . }}
+  <div class="ac-layout">
+    {{ partial "academic/navigation.html" $sections }}
+    <div class="ac-content">
+      {{ range $sections }}
+        <section id="{{ .key }}" aria-labelledby="{{ .key }}-title">
+          <h2 id="{{ .key }}-title" tabindex="-1">{{ partial "academic/icon.html" .symbol }}{{ .title }}</h2>
+          {{ if eq .key "overview" }}
+            <div class="ac-intro">
+              <div>{{ .items | markdownify }}</div>
+              {{ with $data.journey }}
+                {{/* Crop the shared Robinson map to Eurasia. Positions use its original 2000 × 1020 grid. */}}
+                {{ $map := resources.Get "images/recent-world.svg" | fingerprint }}
+                <svg class="ac-route" viewBox="920 70 720 470" role="img" aria-label="Academic journey from {{ .origin }} to {{ .destination }}">
+                  <image href="{{ $map.RelPermalink }}" width="2000" height="1020" opacity=".48"/>
+                  <path d="M1479 362 Q1310 80 1053 201" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="10 9"/>
+                  <circle cx="1053" cy="201" r="13"/>
+                  <circle cx="1479" cy="362" r="13"/>
+                  <text x="1053" y="156" text-anchor="middle">{{ .destination }}</text>
+                  <text x="1479" y="420" text-anchor="middle">{{ .origin }}</text>
+                </svg>
+              {{ end }}
+            </div>
+          {{ else if eq .key "specializations" }}
+            {{ partial "academic/subjects.html" .items }}
+          {{ else if eq .key "achievements" }}
+            {{ range .items }}
+              <article class="ac-record">
+                {{ partial "academic/icon.html" "award" }}
+                <div><h3>{{ .title }}</h3>
+                  <div class="ac-meta">{{ with .institution }}<span>{{ . }}</span>{{ end }}{{ with .date }}<span>{{ . }}</span>{{ end }}</div>
+                  {{ with .description }}<p>{{ . }}</p>{{ end }}
+                  {{ partial "academic/file.html" (slice .document "Supporting document") }}
+                  {{ with .url }}<a href="{{ . }}">More information ↗</a>{{ end }}
+                </div>
+              </article>
+            {{ end }}
+          {{ else if eq .key "certifications" }}
+            {{ partial "academic/records.html" .items }}
+          {{ else }}
+            {{ partial (printf "academic/%s.html" .key) .items }}
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+  </div>
+  {{ partial "academic/related.html" . }}
+</main>
+{{ end }}

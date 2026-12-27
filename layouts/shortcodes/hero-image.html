@@ -1,0 +1,11 @@
+{{- $image := resources.Get (printf "hero/%s" (.Get 0)) -}}
+{{- $sources := slice -}}
+{{- range slice 640 1024 1600 2240 -}}
+  {{- if lt . $image.Width -}}
+    {{- $variant := $image.Resize (printf "%dx webp q85" .) -}}
+    {{- $sources = $sources | append (printf "%s %dw" $variant.RelPermalink .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $full := $image.Fit "2560x2560 webp q85" -}}
+{{- $sources = $sources | append (printf "%s %dw" $full.RelPermalink $full.Width) -}}
+<img src="{{ $full.RelPermalink }}" srcset="{{ delimit $sources ", " }}" sizes="100vw" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="" fetchpriority="{{ if eq (.Get 1) "first" }}high{{ else }}low{{ end }}">

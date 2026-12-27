@@ -1,0 +1,20 @@
+{{ range . }}
+  <details class="ac-category">
+    <summary><span>{{ .title }}</span>
+      <span class="ac-count">{{ len .courses }} {{ if eq (len .courses) 1 }}course{{ else }}courses{{ end }}</span>
+      {{ partial "academic/icon.html" "chevron" }}</summary>
+    <div class="ac-more">
+      {{ range .courses }}
+        <article>
+          <h3>{{ .title }}</h3>
+          {{ $uni := .university }}
+          {{ with .degree }}{{ range where hugo.Data.academic.education "id" . }}{{ $uni = .institution }}{{ end }}{{ end }}
+          <div class="ac-meta">{{ with $uni }}<span>{{ . }}</span>{{ end }}{{ with .semester }}<span>{{ . }}</span>{{ end }}{{ with .ects }}<span>{{ . }} ECTS</span>{{ end }}</div>
+          {{ with .description }}<p>{{ . }}</p>{{ end }}
+          {{ partial "academic/fields.html" (slice . (slice "outcomes" "Learning outcomes") (slice "tools" "Methods and tools") (slice "assignments" "Assignments")) }}
+          {{ with .project }}<a href="{{ . }}">Related project →</a>{{ end }}
+        </article>
+      {{ end }}
+    </div>
+  </details>
+{{ end }}

@@ -1,0 +1,20 @@
+{{ $p := .page }}
+{{ $talk := eq $p.Type "talks" }}
+{{ $lead := eq .mode "lead" }}
+{{ $m := partial "writing/meta.html" $p }}
+<article class="ink-preview{{ if $lead }} ink-lead{{ end }}">
+  {{ if $talk }}
+    <figure class="ink-photo talk-cover"><a href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}">
+      {{ partial "talks/poster.html" . }}
+      <span class="talk-play" aria-hidden="true">▶</span>
+      {{ with $m.duration }}<span class="talk-length">{{ . }}</span>{{ end }}
+    </a></figure>
+  {{ else }}{{ partial "writing/image.html" . }}{{ end }}
+  <div>
+    <div class="ink-kicker">{{ if $lead }}<b>Featured</b>{{ end }}{{ with $m.categories }}<span>{{ index . 0 }}</span>{{ end }}{{ with $m.kind }}<span>{{ . }}</span>{{ end }}</div>
+    <h3 lang="{{ $m.lang }}"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    {{ with or $p.Params.summary $p.Params.subtitle ($p.Summary | plainify | truncate 165) }}<p lang="{{ $m.lang }}">{{ . | plainify }}</p>{{ end }}
+    <div class="ink-meta">{{ if $lead }}<span>{{ $m.author.name.display }}</span>{{ end }}<time datetime="{{ $p.PublishDate.Format "2006-01-02" }}">{{ $p.PublishDate.Format "2 Jan 2006" }}</time>{{ if not $talk }}<span>{{ $m.minutes }} min read</span>{{ end }}<span lang="{{ $m.lang }}">{{ $m.language }}</span></div>
+    {{ if $lead }}<a class="ink-link" href="{{ $p.RelPermalink }}">{{ if $talk }}{{ if eq $p.Params.media.type "audio" }}Listen to Talk{{ else }}Watch Talk{{ end }}{{ else }}Read Article{{ end }} →</a>{{ end }}
+  </div>
+</article>

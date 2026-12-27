@@ -1,16 +1,9 @@
 ---
-title: "Professional Background"
+title: Professional Background
 type: landing
+layout: professional
+weight: 20
+summary: Geospatial Technologies · Environmental Research · Spatial Analysis
+intro: I turn field observations and satellite imagery into maps and datasets for environmental research.
+cv: /cv/Ibrahim_Khalil_CV1.pdf
 ---
-
-## Professional Experience
-
-My professional journey includes research projects, technical experiences, internships, and applied geospatial works.
-
-### Areas of Experience
-
-- GIS Analysis
-- Remote Sensing Applications
-- Spatial Modelling
-- Environmental Research
-- Data-driven Analysis

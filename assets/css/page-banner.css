@@ -1,0 +1,77 @@
+/* Research Projects uses 83px of padding, a 13px breadcrumb, 14px of
+   gaps and one line each for the title and subtitle. Let enlarged text grow. */
+:is(.ac-banner,.contact-mast,.reference-mast) {
+  display:grid;
+  align-items:center;
+  box-sizing:border-box;
+  min-height:calc(117.15px + clamp(40.96px,4.096vw,61.44px) + clamp(23.25px,1.9375vw,27.9px));
+  padding-block:10px 15px;
+}
+main :is(.ac-banner,.contact-mast,.reference-mast) h1 {
+  margin:0;
+  color:white;
+  font:730 clamp(32px,3.2vw,48px)/1.28 Inter,system-ui,sans-serif;
+  letter-spacing:-.03em;
+}
+main :is(.ac-banner,.contact-mast,.reference-mast) p {
+  margin:5px 0 0;
+  color:#e2ebf6;
+  font:400 clamp(15px,1.25vw,18px)/1.55 Inter,system-ui,sans-serif;
+  letter-spacing:normal;
+}
+@media (max-width:680px) {
+  :is(.ac-banner,.contact-mast,.reference-mast) {
+    min-height:150.35px;
+    padding-block:9px;
+  }
+  main :is(.ac-banner,.contact-mast,.reference-mast) h1 {
+    font-size:clamp(23px,5.3vw,32px);
+    line-height:1.13;
+  }
+  main :is(.ac-banner,.contact-mast,.reference-mast) p {
+    font-size:14px;
+    line-height:1.35;
+    margin-top:4px;
+  }
+  .ac-banner .ac-facts { margin-top:6px; }
+}
+/* The reference subtitle wraps onto two lines on small phones. */
+@media (width < 436px) {
+  :is(.ac-banner,.contact-mast,.reference-mast) { min-height:173.6px; }
+}
+
+/* Shared navigation in section banners and Stream readers. */
+nav.section-links {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 0;
+  font:400 13px/1.55 Inter,system-ui,sans-serif;
+}
+nav.section-links > :is(a,span) {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font:inherit;
+  white-space:nowrap;
+}
+nav.section-links svg { width:16px; height:16px; }
+nav.section-links > * + * {
+  margin-left:12px;
+  padding-left:12px;
+  border-left:1px solid color-mix(in srgb,currentColor 40%,transparent);
+}
+nav.section-links > [aria-current] {
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+:is(.ac-banner,.contact-mast,.reference-mast) .section-links { margin-bottom:9px; }
+:is(.ac-banner,.contact-mast,.reference-mast) .section-links > :is(a,span) { color:#e6f0ff; }
+:is(.ac-banner,.contact-mast,.reference-mast) .section-links a:focus-visible { outline-color:white; }
+@media(max-width:480px) {
+  nav.section-links { font-size:12px; }
+  nav.section-links > * + * { padding-left:7px; margin-left:7px; }
+  nav.section-links svg { display:none; }
+  :is(.ac-banner,.contact-mast,.reference-mast) .section-links { margin-bottom:4px; }
+}

@@ -1,0 +1,53 @@
+.latest {
+  --ink:#142944; --body:#43566c; --blue:#145ca5; --line:#dae4ee; --panel:white;
+  max-width:1024px; margin:auto; padding:48px 24px 64px;
+  color:var(--body); font:400 15px/1.6 Inter,system-ui,sans-serif;
+}
+:is(.dark,[data-theme=dark]) .latest {
+  --ink:#edf5ff; --body:#c2d0df; --blue:#91c8ff; --line:#34485d; --panel:#182536;
+}
+.latest section + section { margin-top:52px; }
+.latest section {
+  --accent:#398ee8;
+  min-height:116px;
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--accent) 21%,transparent),
+    color-mix(in srgb,var(--accent) 7%,transparent) 56px,
+    transparent 116px);
+}
+.latest #blog { --accent:#14a593; }
+.latest #talks { --accent:#9770d8; }
+.latest h2 {
+  margin-bottom:26px;
+  padding:15px clamp(14px,2vw,24px);
+  color:var(--ink);
+  font:700 clamp(20px,2.4vw,27px)/1.3 Inter,system-ui,sans-serif;
+  letter-spacing:-.025em;
+}
+.latest-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; }
+.latest-grid > p { grid-column:1/-1; text-align:center; }
+.latest article a { display:block; height:100%; overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:0 6px 16px #13294712; color:inherit; text-decoration:none; }
+.latest-image { aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid var(--line); }
+.latest-image :is(img,svg) { width:100%; height:100%; object-fit:cover; }
+.latest-image.map img { object-fit:contain; background:white; }
+.latest-image + div { padding:22px 24px 26px; }
+.latest :is(time,small) { display:block; font-size:13px; font-weight:600; color:var(--blue); }
+.latest h3 { font-family:inherit; margin:8px 0; color:var(--ink); font-size:20px; font-weight:700; line-height:1.35; letter-spacing:-.02em; }
+.latest :is(h3,p):lang(bn) { font-family:"Noto Serif Bengali","Bangla Sangam MN","Nirmala UI",sans-serif; letter-spacing:normal; }
+.latest h3:lang(bn) { font-size:22px; line-height:1.45; }
+.latest p:lang(bn) { font-size:17px; line-height:1.75; }
+.latest a:is(:hover,:focus-visible) h3 { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
+.latest a:focus-visible { outline:2px solid var(--blue); outline-offset:5px; }
+@media (prefers-reduced-motion:no-preference) {
+  .latest article a { transition:transform 220ms ease-out, box-shadow 220ms ease-out; }
+  .latest article a:focus-visible { transform:scale(1.025); }
+  @media (hover:hover) {
+    .latest article a:hover { transform:scale(1.025); box-shadow:0 12px 28px #13294726; }
+  }
+}
+@media(max-width:767px) {
+  .latest { padding:34px 18px; }
+  .latest-grid { grid-template-columns:1fr; gap:24px; }
+  .latest-image + div { padding:18px; }
+  .latest section + section { margin-top:36px; }
+}

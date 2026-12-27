@@ -1,0 +1,41 @@
+<ol class="ac-timeline">
+{{ range . }}
+  {{ $degree := . }}
+  {{ $courses := slice }}
+  {{ with .id }}
+    {{ $id := . }}
+    {{ range hugo.Data.academic.coursework }}
+      {{ range where .courses "degree" $id }}{{ $courses = $courses | append .title }}{{ end }}
+    {{ end }}
+  {{ end }}
+  <li>
+    <div class="ac-degree">
+      {{ with .logo }}<img class="ac-logo" width="62" height="48" src="{{ . }}" alt="">{{ end }}
+      <div>
+        {{ with .status }}<span class="ac-status">{{ . }}</span>{{ end }}
+        <h3>{{ .title }}</h3>
+        {{ with .institution }}{{ with $degree.url }}<a href="{{ . }}">{{ $degree.institution }} ↗</a>{{ else }}<p>{{ . }}</p>{{ end }}{{ end }}
+        {{ with .department }}<p>{{ . }}</p>{{ end }}
+        {{ with .location }}<p class="ac-muted">{{ . }}</p>{{ end }}
+        {{ if or .start .end }}
+          <div class="ac-meta">
+            <span>{{ partial "academic/icon.html" "calendar" }}{{ .start }}{{ if and .start .end }} – {{ else if and .start (eq .status "Currently pursuing") }} – Present{{ end }}{{ .end }}</span>
+          </div>
+        {{ end }}
+        {{ $file := partial "academic/file.html" (slice .certificate "View Certificate") }}
+        {{ if or .description .specialization .thesis .grade $courses $file }}
+          <details>
+            <summary>View Academic Details {{ partial "academic/icon.html" "chevron" }}</summary>
+            <div class="ac-more">
+              {{ with .description }}<p>{{ . }}</p>{{ end }}
+              {{ partial "academic/fields.html" (slice . (slice "specialization" "Specialization") (slice "grade" "Final grade") (slice "thesis" "Thesis")) }}
+              {{ with $courses }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+              {{ $file }}
+            </div>
+          </details>
+        {{ end }}
+      </div>
+    </div>
+  </li>
+{{ end }}
+</ol>

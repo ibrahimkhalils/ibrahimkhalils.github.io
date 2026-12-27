@@ -1,7 +1,72 @@
-/* =====================================
-   TALKS PAGE
-===================================== */
+.talk-sound { width:100%; max-width:480px; justify-self:center; color:var(--blue); }
+.talk-cover a,.talk-frame,.talk-audio { position:relative; aspect-ratio:16/9; background:color-mix(in srgb,var(--blue) 7%,var(--paper)); }
+.talk-cover svg,.talk-frame :is(svg,img),.talk-audio :is(svg,img) { width:100%; height:100%; object-fit:cover; margin:auto; }
+.talk-cover svg,.talk-frame svg,.talk-audio svg { padding:7%; display:block; }
+.talk-length,.talk-play,.talk-frame button[data-embed] { position:absolute; color:white; background:#0d1d37e8; font:500 14px/1.5 system-ui,sans-serif; }
+.talk-play,.talk-frame button[data-embed] { top:50%; left:50%; transform:translate(-50%,-50%); }
+.talk-play { border-radius:50%; padding:11px 13px 11px 16px; }
+.talk-length { bottom:10px; right:10px; padding:2px 7px; border-radius:3px; font-variant-numeric:tabular-nums; }
+.talk-frame button[data-embed] { padding:12px 20px; border-radius:4px; white-space:nowrap; }
+.talk-player { max-width:940px; margin:32px auto; font-size:14px; color:var(--sub); }
+.talk-player :is(audio,video,iframe) { display:block; width:100%; border:0; }
+.talk-player :is(video,iframe) { aspect-ratio:16/9; background:#101926; }
+.talk-player :is(p,label,output) { display:block; margin-top:12px; }
+.talk-player a { text-decoration:underline; }
+.talk-player,.ink #talks { scroll-margin-top:calc(var(--top) + 20px); }
+.talk-audio { max-width:520px; margin:0 auto 18px; }
+.talk-chapters > div,.talk-transcript { border-bottom:1px solid var(--line); padding:12px 0; }
+.talk-chapters small { display:block; color:var(--sub); }
+.talk-transcript { margin-top:24px; border-top:1px solid var(--line); }
+.ink [data-seek] { text-align:start; font:500 16px/1.6 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+.ink [data-seek][aria-current] { font-weight:700; text-decoration:underline; text-underline-offset:5px; }
+.ink [data-seek]:disabled { color:var(--sub); cursor:default; }
 
-.talks-page {
+/* Keep the presenter beside the copy as the banner narrows. */
+.talks-page .ac-banner img { object-position:50% 70%; }
+@media (max-width:1100px) {
+  .talks-page .ac-banner-copy { max-width:65%; }
+  .talks-page .ac-banner img,
+  .talks-page .ac-banner::after { width:50%; }
+  .talks-page .ac-banner img { object-position:36% 70%; }
+  .talks-page .ac-banner::after {
+    background:linear-gradient(90deg,#101a27,#101a27c9 24%,#10284133 56%);
+  }
+}
 
+/* Until a recording is published, show the Stream navigation and recent writing. */
+.talk-intro > p { margin:12px 0 20px; max-width:80ch; }
+.talk-notice {
+  display:flex;
+  gap:5%;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 24px;
+  border-left:3px solid var(--accent);
+  background:var(--panel);
+}
+.talk-notice h3 { font-size:18px; color:var(--ink); }
+.talk-notice p { margin-top:6px; color:var(--quiet); max-width:56ch; }
+.talk-notice .talk-sound { width:24%; max-width:200px; flex:none; }
+.talk-reading { margin-top:30px; }
+.talk-reading .ink-bar { margin-bottom:12px; }
+.talk-reading article {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  border-top:1px solid var(--rule);
+  padding-block:16px;
+}
+.talk-reading .ink-photo { flex:0 0 150px; }
+.talk-reading .ink-photo img { aspect-ratio:16/9; object-fit:cover; border-radius:5px; }
+.talk-reading h3 { font-size:20px; line-height:1.55; }
+.talk-reading h3 a { color:var(--ink); }
+.talk-reading h3 a:hover { color:var(--accent); }
+.talk-reading .ink-meta { margin-top:6px; }
+@media (max-width:600px) {
+  .talk-notice .talk-sound { display:none; }
+  .talk-notice { padding:16px; }
+  .talk-reading article { gap:12px; align-items:start; }
+  .talk-reading .ink-photo { flex-basis:30%; margin-top:4px; }
+  .talk-reading h3 { font-size:17px; }
+  .talk-reading .ink-meta { font-size:12px; }
 }

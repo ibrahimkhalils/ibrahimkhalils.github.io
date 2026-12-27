@@ -1,0 +1,47 @@
+{{ $posts := where .Parent.RegularPages.ByPublishDate.Reverse "Draft" false }}
+{{ $prev := $posts.Prev . }}
+{{ $next := $posts.Next . }}
+{{ $series := .Params.series_name }}
+{{ with $series }}
+  {{ $parts := sort (where $posts "Params.series_name" .) "Params.sequence" }}
+  <nav aria-label="Series" class="ink-series">
+    <h2>{{ . }}</h2>{{ with $.Params.series_description }}<p>{{ . }}</p>{{ end }}
+    <ol>{{ range $i, $part := $parts }}
+      <li value="{{ .Params.sequence | default (add $i 1) }}">
+        {{ if eq . $ }}<span aria-current="page">{{ .Title }}</span>
+          {{ if gt $i 0 }}{{ $prev = index $parts (sub $i 1) }}{{ else }}{{ $prev = false }}{{ end }}
+          {{ if lt (add $i 1) (len $parts) }}{{ $next = index $parts (add $i 1) }}{{ else }}{{ $next = false }}{{ end }}
+        {{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      </li>
+    {{ end }}</ol>
+  </nav>
+{{ end }}
+{{ $talk := eq .Type "talks" }}
+{{ $cross := cond $talk "related_articles" "related_talks" }}
+{{ $other := cond $talk "blog" "talks" }}
+{{ $links := slice }}
+{{ range index .Params $cross }}{{ with site.GetPage . }}
+  {{ if and (eq .Parent (site.GetPage (printf "/stream/%s" $other))) (not .Draft) }}{{ $links = $links | append . }}{{ end }}
+{{ end }}{{ end }}
+{{ with $links }}<nav class="ink-related"><h2>Related {{ if $talk }}Articles{{ else }}Talks{{ end }}</h2>
+  {{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+</nav>{{ end }}
+{{ $related := slice }}
+{{ range index .Params (cond $talk "related_talks" "related_articles") }}{{ with site.GetPage . }}{{ if and (in $posts .) (ne . $) }}{{ $related = $related | append . }}{{ end }}{{ end }}{{ end }}
+{{ $m := partial "writing/meta.html" . }}
+{{ range $posts }}
+  {{ if and (ne . $) (or $talk (not (and $series (eq $series .Params.series_name)))) (lt (len $related) 3) (not (in $related .)) }}
+    {{ if or (and $talk $series (eq $series .Params.series_name)) (intersect ($.Params.tags | default slice) (.Params.tags | default slice)) (intersect $m.categories (partial "writing/meta.html" .).categories) }}
+      {{ $related = $related | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with first 3 ($related | uniq) }}
+  <nav class="ink-related" aria-label="Related {{ if $talk }}Talks{{ else }}articles{{ end }}"><h2>Related {{ if $talk }}Talks{{ else }}articles{{ end }}</h2>
+    {{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+{{ end }}
+{{ if or $prev $next }}<nav class="ink-neighbors" aria-label="Reading order">
+  {{ with $prev }}<a href="{{ .RelPermalink }}">← Previous{{ if $series }} in series{{ end }}<br>{{ .Title }}</a>{{ end }}
+  {{ with $next }}<a href="{{ .RelPermalink }}">Next{{ if $series }} in series{{ end }} →<br>{{ .Title }}</a>{{ end }}
+</nav>{{ end }}

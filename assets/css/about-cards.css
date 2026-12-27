@@ -1,413 +1,275 @@
-/* =====================================================
-   ABOUT CARDS
-   Academic | Professional | Credentials
-===================================================== */
+/* The shared profile shell is restyled only for the About overview. */
+.about-layout-wrapper:has(#about-overview) {
+  --ink:#101721;
+  --text:#303c4a;
+  --blue:#185da8;
+  --line:#dce4ec;
+  --soft:#f5f8fb;
+  --profile-surface:#e3ebf4;
+  --paper:#fff;
+  max-width:1580px;
+  margin:auto;
+  padding-top:var(--navbar-height);
+  grid-template-columns:clamp(290px,26vw,360px) minmax(0,1fr);
+  gap:0;
+  align-items:stretch;
+  font:400 15px/1.55 Inter,system-ui,sans-serif;
+  color:var(--text);
+  background:var(--paper);
+  overflow-wrap:anywhere;
+}
+:is(.dark,[data-theme=dark]) .about-layout-wrapper:has(#about-overview) {
+  --ink:#f4f7fc;
+  --text:#d5dde7;
+  --blue:#94c5ff;
+  --line:#344354;
+  --soft:#172231;
+  --profile-surface:#111d2b;
+  --paper:#101722;
+}
+.about-layout-wrapper:has(#about-overview) .about-content-container { padding:0; }
+.about-layout-wrapper:has(#about-overview) aside {
+  position:static;
+  margin:0;
+  width:100%;
+  min-height:0;
+  background:var(--profile-surface);
+  border-right:1px solid var(--line);
+}
+.about-layout-wrapper:has(#about-overview) .new-sidebar {
+  width:100%;
+  position:sticky;
+  top:var(--navbar-height);
+  box-shadow:none;
+  background:none;
+  border:0;
+  padding:32px 20px 10px;
+}
+.about-layout-wrapper:has(#about-overview) .new-sidebar-avatar { width:164px; height:auto; aspect-ratio:1; box-shadow:0 3px 14px #1436591c; }
+.about-layout-wrapper:has(#about-overview) .new-sidebar-name { color:var(--ink); font:700 24px/1.28 Inter,system-ui,sans-serif; letter-spacing:-.02em; }
+.about-layout-wrapper:has(#about-overview) .new-sidebar-role { color:var(--text); line-height:1.55; }
+.about-layout-wrapper:has(#about-overview) .new-sidebar-card-content strong { color:var(--ink); font:600 14px/1.35 Inter,system-ui,sans-serif; margin:0; }
+.about-layout-wrapper:has(#about-overview) .new-sidebar-card-content a { display:block; color:var(--text); font:400 13px/1.4 Inter,system-ui,sans-serif; margin:3px 0 0; padding:0; }
+.about-layout-wrapper:has(#about-overview) .new-sidebar-card-content a:hover { text-decoration:underline; }
+.about-layout-wrapper:has(#about-overview) :is(.new-sidebar-card,.new-sidebar-icons a) {
+  box-shadow:0 2px 6px #12294406;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+}
+.about-layout-wrapper:has(#about-overview) .new-sidebar-card { padding:10px; }
+.about-layout-wrapper:has(#about-overview) .new-sidebar-card-icon { color:var(--blue); background:var(--soft); }
+.about-layout-wrapper:has(#about-overview) .new-sidebar-cv a { background:var(--blue); color:var(--paper); box-shadow:none; }
+.about-layout-wrapper:has(#about-overview) a:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
 
-
-/* =====================================================
-   Wrapper
-===================================================== */
-
+#about-overview {
+  --bar-height:96px;
+  --gutter:9%;
+  background:var(--soft);
+  padding-bottom:25px;
+}
 .about-cards-wrapper {
-
-    width:100%;
-
-    display:flex;
-
-    flex-direction:row;
-
-    justify-content:center;
-
-    align-items:stretch;
-
-    gap:18px;
-
-    margin-bottom:35px;
-
+  position:sticky;
+  top:var(--navbar-height);
+  z-index:2;
+  display:grid;
+  grid-template-columns:1.05fr 1.15fr .8fr;
+  background:var(--profile-surface);
+  border-bottom:1px solid var(--line);
+  --divider:#234b753d;
+  --academic:#165eb5;
+  --professional:#087477;
+  --credentials:#5949a9;
+  box-shadow:0 4px 12px #1634550d;
 }
+:is(.dark,[data-theme=dark]) .about-cards-wrapper {
+  --divider:#cde5ff45;
+  --academic:#a6d7ff;
+  --professional:#8de5df;
+  --credentials:#d1c5ff;
+}
+.about-card { --accent:var(--academic); }
+.about-card:nth-of-type(2) { --accent:var(--professional); }
+.about-card:nth-of-type(3) { --accent:var(--credentials); }
+#about-overview .about-card {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(8px, .85vw, 14px);
+  min-height:var(--bar-height);
+  padding:8px;
+  color:var(--accent);
+  text-align:center;
+  text-decoration:none;
+  outline-offset:-4px;
+}
+.about-card + .about-card::before {
+  content:"";
+  position:absolute;
+  left:0;
+  height:50%;
+  border-left:2px solid var(--divider);
+}
+.about-card strong { color:var(--ink); font-size:clamp(16px,1.3vw,18px); font-weight:800; line-height:1.3; }
+.about-card > svg { flex:none; }
+.about-card > svg:first-child {
+  box-sizing:border-box;
+  width:44px;
+  height:44px;
+  padding:9px;
+  border-radius:10px;
+  background:var(--accent);
+  color:var(--paper);
+  box-shadow:0 2px 5px #112c4821;
+}
+.about-card > svg:last-child { width:21px; height:21px; }
+.about-card:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--accent) 7%,transparent);
+  box-shadow:inset 0 -3px var(--accent);
+}
+.about-card:is(:hover,:focus-visible) strong { color:inherit; }
+#about-overview section {
+  scroll-margin-top:calc(var(--navbar-height) + var(--bar-height) + 8px);
+  width:min(760px,calc(100% - 2 * var(--gutter)));
+  margin-inline:auto;
+  margin-top:18px;
+}
+/* Keep each story's color when the section order changes. */
+#about-overview #who-am-i { --story-color:#398ee8; }
+#about-overview #my-research { --story-color:#14a593; }
+#about-overview #research-motivation { --story-color:#d99432; }
+#about-overview #beyond-academia { --story-color:#9770d8; }
+#about-overview #research-interests { --story-color:#5182af; }
+.about-story {
+  --tone:var(--story-color, var(--blue));
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px 16px;
+  padding:clamp(18px,2vw,32px);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--tone) 21%,var(--soft)),
+    color-mix(in srgb,var(--tone) 7%,var(--soft)) 56px,
+    var(--soft) 116px);
+}
+.about-story :is(h1,h2) {
+  grid-area:1/1/2/-1;
+  color:var(--ink);
+  font:700 clamp(17px,1.45vw,19px)/1.25 Inter,system-ui,sans-serif;
+  letter-spacing:-.025em;
+  margin:0;
+  text-wrap:balance;
+}
+.about-story p {
+  grid-column:1/-1;
+  margin:0;
+  line-height:1.55;
+  font-weight:400;
+  text-align:justify;
+}
+.about-story em { color:var(--blue); }
+.about-story > a {
+  grid-area:1/2;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:color-mix(in srgb,var(--blue) 78%,var(--ink));
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+}
+.about-story:has(> a) h2 { grid-column:1; }
+.about-story > a:hover { text-decoration:underline; text-underline-offset:4px; }
+.about-story > a svg { width:18px; height:18px; }
+.about-interests {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  padding:0;
+  list-style:none;
+  margin:4px 0 0;
+  padding-block:10px;
+}
+.about-interests li {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:5px 0;
+  color:var(--ink);
+  font-size:14px;
+  font-weight:550;
+  text-align:center;
+}
+.about-interests li + li { border-inline-start:1px solid var(--line); }
+.about-interests svg { color:var(--blue); flex:none; }
 
-
-/* =====================================================
-   Card Base
-===================================================== */
-
-
-.about-card {
-
-    flex:1;
-
-    max-width:260px;
-
-    min-height:210px;
-
-
+@media(max-width:1180px) {
+  .about-card > svg:last-child { display:none; }
+  .about-card strong { font-size:15px; }
+  .about-card > svg:first-child { width:38px; height:38px; padding:7px; }
+  #about-overview .about-card { gap:8px; }
+  #about-overview { --bar-height:84px; }
+  .about-interests li { flex-direction:column; }
+}
+@media(min-width:768px) and (max-width:960px) {
+  .about-layout-wrapper:has(#about-overview) { grid-template-columns:27% minmax(0,1fr); }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar { padding:24px 10px; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-avatar { width:126px; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-name { font-size:21px; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-card { padding:9px; gap:6px; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-card-icon { min-width:24px; width:24px; height:24px; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-icons { gap:6px; }
+  #about-overview { --gutter:5%; padding-bottom:24px; }
+  .about-interests li { font-size:13px; text-align:center; }
+}
+/* Keep the CV and contacts in view even when profile details exceed the available height. */
+@media(min-width:768px) {
+  .about-layout-wrapper:has(#about-overview) .new-sidebar {
+    max-height:calc(100dvh - var(--navbar-height));
     display:flex;
-
     flex-direction:column;
-
-
-    padding:15px;
-
-
-    background:#cfcfcf;
-
-
-    border-radius:22px;
-
-
-    text-decoration:none;
-
-
-    box-sizing:border-box;
-
-
-    box-shadow:
-
-        0 12px 30px rgba(15,23,42,0.08);
-
-
-    transition:
-
-        transform .3s ease,
-
-        box-shadow .3s ease,
-
-        background .3s ease;
-
+    padding-block:clamp(10px,calc(10vh - 60px),32px) 10px;
+  }
+  .about-profile-details { min-height:0; overflow-y:auto; padding:5px; margin:-5px; }
 }
-
-
-/* Hover */
-
-.about-card:hover {
-
-
-    transform:translateY(-10px);
-
-
-  
-
-
-    box-shadow:
-
-        0 25px 45px rgba(15,23,42,0.15);
-
+@media(min-width:768px) and (max-height:740px) {
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-avatar { width:clamp(80px,17vh,124px); }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-accent { margin:6px auto 10px; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-card { padding-block:6px; min-height:0; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-cv { margin:10px auto; }
 }
-
-
-
-/* =====================================================
-   Icon
-===================================================== */
-
-
-.card-icon-wrap {
-
-    margin-bottom:12px;
-
+@media(max-width:767.98px) {
+  .about-layout-wrapper:has(#about-overview) { grid-template-columns:1fr; }
+  .about-layout-wrapper:has(#about-overview) aside { border-right:0; border-bottom:1px solid var(--line); }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:10px 24px; max-width:750px; margin:auto; position:static; }
+  .about-layout-wrapper:has(#about-overview) .about-profile-details { display:contents; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-profile { grid-row:1/4; }
+  .about-layout-wrapper:has(#about-overview) :is(.new-sidebar-info,.new-sidebar-cv) { margin:0; }
 }
-
-
-
-.card-icon {
-
-    width:42px;
-
-    height:42px;
-
-    border-radius:50%;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:24px;
-
+@media(max-width:580px) {
+  .about-cards-wrapper { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #about-overview .about-card { flex-direction:column; gap:5px; padding:4px 2px; }
+  .about-card strong { font-size:clamp(12px,3.4vw,14px); }
+  .about-card > svg:first-child { width:32px; height:32px; padding:6px; border-radius:8px; }
 }
-
-
-/* Icon backgrounds */
-
-.about-card.academic .card-icon {
-
-    background:#eaf2ff;
-
+@media(max-width:640px) {
+  .about-layout-wrapper:has(#about-overview) .new-sidebar { display:block; padding:24px 18px 10px; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-avatar { width:120px; }
+  .about-layout-wrapper:has(#about-overview) :is(.new-sidebar-info,.new-sidebar-cv) { margin:14px auto; }
+  #about-overview { --gutter:18px; padding-bottom:18px; }
+  .about-story p { hyphens:auto; hyphenate-limit-chars:7 3 3; }
+  .about-story > a { grid-area:auto / 1 / auto / -1; justify-self:start; }
+  .about-story:has(> a) h2 { grid-column:1/-1; }
+  .about-interests { grid-template-columns:1fr 1fr; }
+  .about-interests li:nth-child(odd) { border:0; }
 }
-
-
-.about-card.professional .card-icon {
-
-    background:#fff0e4;
-
-}
-
-
-.about-card.credentials .card-icon {
-
-    background:#f3eaff;
-
-}
-
-
-
-/* =====================================================
-   Title
-===================================================== */
-
-
-.card-title {
-
-
-    margin:0 0 8px;
-
-
-    font-family:"Inter",sans-serif;
-
-
-    font-size:15px;
-
-
-    line-height:1.2;
-
-
-    font-weight:800;
-
-
-    color:#10234d;
-
-
-}
-
-
-
-/* =====================================================
-   Description
-===================================================== */
-
-
-.card-text {
-
-
-    margin:0;
-
-
-    font-family:"Inter",sans-serif;
-
-
-    font-size:11px;
-
-
-    line-height:1.3;
-
-
-    color:#667085;
-
-
-}
-
-
-
-/* =====================================================
-   Divider
-===================================================== */
-
-
-.card-divider {
-
-
-    width:100%;
-
-
-    height:2px;
-
-
-    background:#e5eaf2;
-
-
-    margin:10px 0;
-
-
-}
-
-
-
-/* =====================================================
-   Footer
-===================================================== */
-
-
-.card-footer {
-
-
-    margin-top:auto;
-
-
-    display:flex;
-
-
-    justify-content:space-between;
-
-
-    align-items:center;
-
-
-}
-
-
-
-.card-link {
-
-
-    font-size:14px;
-
-
-    font-weight:700;
-
-}
-
-
-
-.card-arrow {
-
-
-    width:36px;
-
-    height:36px;
-
-
-    border-radius:50%;
-
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-
-    font-size:20px;
-
-}
-
-
-
-/* =====================================================
-   Colors
-===================================================== */
-
-
-.about-card.academic .card-link,
-.about-card.academic .card-arrow {
-
-    color:#2f7cff;
-
-}
-
-
-.about-card.academic .card-arrow {
-
-    background:#edf4ff;
-
-}
-
-
-
-.about-card.professional .card-link,
-.about-card.professional .card-arrow {
-
-    color:#ff6b1a;
-
-}
-
-
-.about-card.professional .card-arrow {
-
-    background:#fff1e7;
-
-}
-
-
-
-.about-card.credentials .card-link,
-.about-card.credentials .card-arrow {
-
-    color:#8b49f7;
-
-}
-
-
-.about-card.credentials .card-arrow {
-
-    background:#f5ecff;
-
-}
-
-
-
-/* =====================================================
-   Tablet
-===================================================== */
-
-@media (max-width:1200px){
-
-    .about-cards-wrapper {
-
-        gap:15px;
-
-    }
-
-
-    .about-card {
-
-        padding:16px;
-
-        min-height:220px;
-
-    }
-
-
-    .card-title {
-
-        font-size:15px;
-
-    }
-
-
-    .card-text {
-
-        font-size:12px;
-
-    }
-
-}
-
-
-
-/* =====================================================
-   Mobile
-===================================================== */
-
-@media(max-width:700px){
-
-    .about-cards-wrapper {
-
-        flex-direction:column;
-
-        align-items:center;
-
-        gap:20px;
-
-    }
-
-
-    .about-card {
-
-        width:90%;
-
-        max-width:350px;
-
-    }
-
+@media(max-width:640px) and (max-height:680px) {
+  .about-layout-wrapper:has(#about-overview) .new-sidebar { padding:10px 12px; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-avatar { width:76px; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-accent { margin:6px auto; }
+  .about-layout-wrapper:has(#about-overview) .new-sidebar-card { padding:5px 8px; min-height:0; }
+  .about-layout-wrapper:has(#about-overview) :is(.new-sidebar-info,.new-sidebar-cv) { margin:7px auto; }
 }

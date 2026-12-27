@@ -1,0 +1,11 @@
+{{ range where site.Menus.main "URL" .Parent.RelPermalink }}
+  <nav aria-label="{{ .Name }}">
+    <h2>{{ .Name }}</h2>
+    {{ range .Children }}
+      <a href="{{ .URL }}"{{ if eq .URL $.RelPermalink }} aria-current="page"{{ end }}>
+        {{ with site.GetPage .URL }}{{ partial "academic/icon.html" (index (dict "blog" "book" "talks" "microphone") .Type | default "nodes") }}{{ end }}
+        {{ .Name }}
+      </a>
+    {{ end }}
+  </nav>
+{{ end }}

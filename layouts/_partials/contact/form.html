@@ -1,0 +1,80 @@
+<section aria-labelledby="message-title">
+  <h2 id="message-title">{{ partial "functions/get_icon" (dict "name" "envelope") }} Send Me a Message</h2>
+  {{ if .formID }}
+    <p class="message-intro">Fill out the form below to send a message directly to my inbox.</p>
+  {{ else }}
+    {{ with .email }}
+      <div class="contact-direct">
+        <a class="contact-email" href="mailto:{{ . }}">{{ . }}</a>
+        <div class="contact-actions">
+          <a href="mailto:{{ . }}">Write an email <span aria-hidden="true">↗</span></a>
+          <button type="button" data-copy-email hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg>
+            Copy address
+          </button>
+        </div>
+        <p role="status" data-copy-status></p>
+      </div>
+    {{ else }}
+      <p class="message-intro">Please use the contact information on this page.</p>
+    {{ end }}
+    <details class="contact-preview">
+      <summary>Contact form <span>Currently unavailable</span></summary>
+  {{ end }}
+  <form id="inquiry" method="post" data-id="{{ .formID }}" data-pagefind-ignore>
+    <fieldset disabled>
+      <legend class="sr-only">All fields are required unless marked optional.</legend>
+      <div hidden><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <div class="message-pair">
+        <label>Full name <span aria-hidden="true">*</span>
+          <input name="name" autocomplete="name" required maxlength="100" placeholder="Enter your name" dir="auto">
+        </label>
+        <label>Email address <span aria-hidden="true">*</span>
+          <input name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+\..+" placeholder="you@example.com">
+        </label>
+      </div>
+      <label>Phone number <small>(optional)</small>
+        <input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="Include your country code">
+      </label>
+      <label>Subject <span aria-hidden="true">*</span>
+        <input name="subject" required maxlength="140" placeholder="What is your message about?" dir="auto">
+      </label>
+      <label>Message <span aria-hidden="true">*</span>
+        <textarea name="message" rows="7" maxlength="5000" required placeholder="Write your message here…" aria-describedby="message-count" dir="auto"></textarea>
+        <small id="message-count">0 / 5,000</small>
+      </label>
+      <details id="contact-privacy">
+        <summary>Contact privacy notice</summary>
+        <p>{{ .author.name.display }} uses your name, email, optional phone number, subject and message to respond to your inquiry, never for marketing. Your submission includes the source page, time and acknowledgment. Please avoid sensitive information.</p>
+        <p><a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a> processes submissions in the United States and may collect your IP address and browser details for security. It stores messages until deleted and forwards them to my email provider. The website keeps no separate copy.</p>
+        <p>I aim to delete Formspree copies within 30 days and keep email correspondence only while needed to handle your inquiry. To request access or deletion, {{ with .email }}<a href="mailto:{{ . }}">email me</a>{{ else }}use the contact details on this page{{ end }}.</p>
+      </details>
+      <label class="message-consent"><input name="privacy" type="checkbox" required value="accepted"><span>I’ve read the contact privacy notice and agree to the processing of my information to respond to this inquiry.</span></label>
+      <button type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10l8 3 3 8 7-18ZM11 13 21 3"/></svg>
+        <span>Send Message</span>
+      </button>
+    </fieldset>
+    <p role="status" aria-live="polite" aria-atomic="true"></p>
+    <p data-fallback hidden>{{ with .email }}Email me at <a href="mailto:{{ . }}">{{ . }}</a>.{{ else }}Please use the contact information on this page.{{ end }}</p>
+    {{ if .formID }}<noscript>Enable JavaScript to send a message{{ with .email }} or <a href="mailto:{{ . }}">email me</a>{{ end }}.</noscript>{{ end }}
+  </form>
+  {{ if not .formID }}</details>{{ end }}
+  <nav class="contact-networks" aria-label="Connect Online">
+    <h2>{{ partial "academic/icon.html" "nodes" }} Connect Online</h2>
+    <div>
+      {{ range .config.profiles }}
+        {{ $id := . }}
+        {{ with index hugo.Data.social.profiles . }}
+          {{ $item := . }}
+          {{ with partial "social/url.html" . }}
+            <a href="{{ . }}" rel="noopener noreferrer" target="_blank">
+              {{ partial "functions/get_icon" (dict "name" ($item.icon | default (printf "brands/%s" $id))) }}
+              {{ $item.name }}<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+  </nav>
+</section>

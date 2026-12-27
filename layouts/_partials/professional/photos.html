@@ -1,0 +1,5 @@
+{{ range . }}
+  {{ if and .image .alt (fileExists (printf "static%s" .image)) }}
+    <img class="pro-photo" src="{{ .image }}" alt="{{ .alt }}" loading="lazy">
+  {{ end }}
+{{ end }}

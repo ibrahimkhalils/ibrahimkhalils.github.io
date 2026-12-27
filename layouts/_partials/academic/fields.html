@@ -1,0 +1,7 @@
+{{ $record := index . 0 }}
+{{ range after 1 . }}
+  {{ $label := index . 1 }}
+  {{ with index $record (index . 0) }}
+    <p><strong>{{ $label }}</strong> · {{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . | markdownify }}{{ end }}</p>
+  {{ end }}
+{{ end }}

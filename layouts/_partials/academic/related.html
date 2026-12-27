@@ -1,0 +1,7 @@
+<nav class="ac-related" aria-label="Other About pages" data-pagefind-ignore>
+  {{ range .Parent.Sections }}
+    {{ if ne .RelPermalink $.RelPermalink }}
+      <a href="{{ .RelPermalink }}">{{ .Title }}{{ partial "academic/icon.html" "arrow-right" }}</a>
+    {{ end }}
+  {{ end }}
+</nav>

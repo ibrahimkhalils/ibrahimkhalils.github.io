@@ -1,0 +1,82 @@
+{{ $talk := eq .Type "talks" }}
+{{ $m := partial "writing/meta.html" . }}
+{{ $avatar := resources.Get "media/authors/me.png" }}
+{{ $body := .Content }}
+{{ $toc := and (ne .Params.toc false) (ge .WordCount 250) (ge (len (findRE "<a " .TableOfContents)) 2) }}
+<main class="ink ink-reader" data-url="{{ .Permalink }}" data-title="{{ .Title }}">
+  <progress max="100" value="0" aria-label="Reading progress"></progress>
+  <article>
+    <header class="ink-head">
+      {{ if not $talk }}<div class="essay-opening"><div>{{ end }}
+      {{ partial "section-links.html" (dict "page" . "group" "STREAM") }}
+      {{ if .Draft }}<strong>Unpublished draft</strong>{{ end }}
+      <div class="ink-kicker">{{ range $m.categories }}<a href="{{ $.Parent.RelPermalink }}?category={{ . }}#{{ if $talk }}talks{{ else }}articles{{ end }}">{{ . }}</a>{{ end }}{{ with $m.kind }}<span>{{ . }}</span>{{ end }}</div>
+      <h1 lang="{{ $m.lang }}" data-pagefind-meta="title">{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="ink-deck" lang="{{ $m.lang }}">{{ . }}</p>{{ end }}
+      <div class="ink-byline">
+        {{ with $avatar }}<img src="{{ (.Fill "96x96 webp").RelPermalink }}" width="44" height="44" alt="">{{ end }}
+        <div><a href="/about/">{{ $m.author.name.display }}</a>
+          <div class="ink-meta"><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2 January 2006" }}</time>
+          {{ if gt (.Lastmod.Format "2006-01-02") (.PublishDate.Format "2006-01-02") }}<span>Updated {{ .Lastmod.Format "2 Jan 2006" }}</span>{{ end }}
+          {{ if $talk }}{{ with .Params.recorded }}<span>Recorded {{ time.Format "2 Jan 2006" . }}</span>{{ end }}{{ with $m.duration }}<span>{{ . }}</span>{{ end }}{{ else }}<span>{{ $m.minutes }} min read</span>{{ end }}<span lang="{{ $m.lang }}">{{ $m.language }}</span>
+          {{ with .Params.translation }}{{ with site.GetPage . }}{{ if and (eq .Parent $.Parent) (ne . $) (not .Draft) }}<a href="{{ .RelPermalink }}">{{ if eq $m.lang "bn" }}English{{ else }}বাংলা{{ end }}</a>{{ end }}{{ end }}{{ end }}
+          </div>
+        </div>
+      </div>
+      {{ if not $talk }}
+        </div>
+        {{ partial "writing/image.html" (dict "page" . "mode" "reader") }}
+      </div>
+      {{ end }}
+      <div class="ink-actions" data-pagefind-ignore>
+        <details><summary>Reading settings</summary>
+          <form class="ink-options">
+            <label>Text size<select name="size"><option value="medium">Medium</option><option value="small">Small</option><option value="large">Large</option></select></label>
+            <label>Theme<select name="theme"><option value="auto">Site default</option><option value="light">Light</option><option value="parchment">Sepia</option><option value="dark">Dark</option></select></label>
+            <label>Width<select name="width"><option value="standard">Standard</option><option value="narrow">Narrow</option><option value="wide">Wide</option></select></label>
+            <button type="reset">Reset</button>
+          </form>
+        </details>
+        <button data-copy>Copy link</button><button data-share hidden>Share</button>
+        <a href="mailto:?subject={{ .Title }}&amp;body={{ .Permalink }}">Email</a><button data-print>Print</button>
+        <output aria-live="polite"></output>
+      </div>
+    </header>
+    {{ if $talk }}{{ partial "talks/player.html" . }}{{ end }}
+    <div class="ink-layout">
+      {{ if $toc }}<aside data-pagefind-ignore><details open><summary>On this page</summary>{{ .TableOfContents }}</details></aside>{{ end }}
+      <div class="ink-body" data-pagefind-body data-pagefind-filter="collection:{{ if $talk }}Talks{{ else }}Writing{{ end }}" lang="{{ $m.lang }}">
+        {{ if $talk }}{{ if or $body .Params.summary }}<h2 lang="en">About This Talk</h2>{{ if not $body }}<p>{{ .Params.summary }}</p>{{ end }}{{ end }}{{ end }}
+        {{ $body }}
+        {{ if $talk }}{{ partial "talks/notes.html" . }}{{ end }}
+        {{ with .Params.gallery }}
+          <div class="ink-gallery">
+            {{ range . }}
+              {{ $entry := . }}
+              {{ with $.Resources.GetMatch .file }}
+                {{ $thumb := . }}
+                {{ if and (reflect.IsImageResourceProcessable .) (gt .Width 780) }}{{ $thumb = .Resize "780x webp q85" }}{{ end }}
+                <figure>
+                  <a href="{{ .RelPermalink }}"><img src="{{ $thumb.RelPermalink }}" loading="lazy" alt="{{ $entry.alt | default $entry.caption | default $.Title }}"></a>
+                  {{ with $entry.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+                </figure>
+              {{ end }}
+            {{ end }}
+          </div>
+        {{ end }}
+        {{ with .Params.references }}<section><h2>{{ if eq $m.lang "bn" }}তথ্যসূত্র ও আরও পড়ুন{{ else }}References &amp; Further Reading{{ end }}</h2><ol>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ol></section>{{ end }}
+      </div>
+    </div>
+    <footer class="ink-end" data-pagefind-ignore>
+      {{ with .Params.tags }}<nav class="ink-tags" aria-label="Tags">{{ range . }}<a href="{{ $.Parent.RelPermalink }}?q={{ . }}#{{ if $talk }}talks{{ else }}articles{{ end }}">#{{ . }}</a>{{ end }}</nav>{{ end }}
+      <section class="ink-byline">
+        {{ with $avatar }}<img src="{{ (.Fill "144x144 webp").RelPermalink }}" loading="lazy" width="68" height="68" alt="">{{ end }}
+        <div><h2>About the {{ if $talk }}Speaker{{ else }}Author{{ end }}</h2><a href="/about/">{{ $m.author.name.display }} →</a><p>{{ $m.author.role }}</p>{{ if $talk }}{{ range where site.Home.Params.sections "id" "home-intro" }}<p lang="en">{{ index (split (trim .content.text "\n ") "\n\n") 0 }}</p>{{ end }}{{ end }}</div>
+      </section>
+      {{ partial "writing/connections.html" . }}
+      {{ if and (ne .Params.comments false) (not .Draft) }}
+        {{ partial "writing/discussion.html" . }}
+      {{ end }}
+    </footer>
+  </article>
+</main>

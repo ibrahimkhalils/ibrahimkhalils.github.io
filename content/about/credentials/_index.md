@@ -1,20 +1,9 @@
 ---
-title: "Credentials"
+title: Credentials
 type: landing
+layout: credentials
+weight: 30
+heading: Credentials & Recognition
+summary: Certifications, Achievements and Professional Recognition
+intro: Browse my training, practical skills and recognition by subject, provider or date.
 ---
-
-## Credentials and Qualifications
-
-Certifications, technical skills, awards, language skills, and professional qualifications.
-
-### Skills
-
-- GIS
-- Remote Sensing
-- Spatial Analysis
-- Python
-- Data Visualization
-
-### Certifications
-
-Add your certificates and achievements here.

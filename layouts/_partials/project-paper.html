@@ -1,0 +1,89 @@
+{{ $paper := .paper }}
+{{ $item := .item }}
+<main class="academic ac-profile rp-paper" data-pagefind-body>
+  <header>
+    <div class="paper-tools">
+      <a class="rp-back" href="{{ .group.RelPermalink }}">{{ partial "academic/icon.html" "arrow-right" }}{{ .group.Title }}</a>
+      <a href="{{ $item.pdf | relURL }}" download>{{ partial "academic/icon.html" "download" }}Download PDF</a>
+    </div>
+    <h1>{{ .page.Title }}</h1>
+    <strong>{{ $paper.author }}</strong>
+    <p>{{ $paper.role }}<br>{{ $paper.email }}<br>{{ $paper.institution }}</p>
+  </header>
+  <div class="paper-layout">
+    <nav aria-label="Paper contents" data-pagefind-ignore>
+      <strong>Contents</strong>
+      <a href="#abstract">Abstract</a>
+      {{ range $i, $section := $paper.sections }}
+        <a href="#section-{{ add $i 1 }}">{{ strings.TrimSuffix ":" .title }}</a>
+      {{ end }}
+    </nav>
+    <article>
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p>{{ $item.abstract }}</p>
+        <p class="paper-keywords"><strong>Keywords</strong> {{ delimit $paper.keywords " · " }}</p>
+      </section>
+      {{ range $i, $section := $paper.sections }}
+        <section id="section-{{ add $i 1 }}"{{ if hasPrefix .title "References" }} class="paper-refs"{{ end }}>
+          <h2>{{ .title }}</h2>
+          {{ range .blocks }}
+            {{ if .heading }}
+              <h3>{{ .heading }}</h3>
+            {{ else if .p }}
+              <p>{{ .p | htmlEscape | replaceRE "&lt;(/?sub)&gt;" "<$1>" | safeHTML }}</p>
+            {{ else if .bullet }}
+              <p class="paper-bullet">{{ .bullet }}</p>
+            {{ else if .equation }}
+              <p class="paper-equation">{{ .equation | htmlEscape | replaceRE "&lt;(/?sub)&gt;" "<$1>" | safeHTML }}</p>
+            {{ else if .indices }}
+              <div class="paper-equation">
+                {{ range .indices }}
+                  <math><mi>{{ index . 0 }}</mi><mo>=</mo><mfrac><mtext>{{ index . 1 }}</mtext><mtext>{{ index . 2 }}</mtext></mfrac></math>
+                {{ end }}
+              </div>
+            {{ else if .figure }}
+              {{ $figure := index $item.figures (sub (int .figure) 1) }}
+              {{ $source := partial "project-figure.html" (dict "item" $item "figure" $figure "number" (int .figure)) }}
+              {{ $preview := $source.Fit "1600x1600 webp q95" }}
+              <figure id="figure-{{ .figure }}">
+                <a href="{{ $source.RelPermalink }}" aria-label="Open full-size figure {{ .figure }}">
+                  <img src="{{ $preview.RelPermalink }}" alt="{{ $figure.alt }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" loading="lazy">
+                </a>
+                <figcaption>{{ .caption }}</figcaption>
+              </figure>
+            {{ else if .table }}
+              <figure id="table-{{ .table }}">
+                <figcaption id="caption-{{ .table }}">{{ .caption }}</figcaption>
+                {{ $number := .table }}
+                {{ $parts := slice . }}
+                {{ with .continued }}{{ $parts = $parts | append . }}{{ end }}
+                {{ range $parts }}
+                  {{ $width := len .columns }}
+                  <div class="paper-scroll" tabindex="0" role="region" aria-labelledby="caption-{{ $number }}">
+                    <table aria-labelledby="caption-{{ $number }}">
+                      <thead><tr>{{ range .columns }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead>
+                      <tbody>
+                        {{ range .rows }}
+                          <tr>
+                            {{ if eq (len .) 1 }}
+                              <th colspan="{{ $width }}">{{ index . 0 }}</th>
+                            {{ else }}
+                              {{ range $j, $cell := . }}{{ if eq $j 0 }}<th scope="row">{{ . }}</th>{{ else }}<td>{{ . }}</td>{{ end }}{{ end }}
+                            {{ end }}
+                          </tr>
+                        {{ end }}
+                      </tbody>
+                    </table>
+                  </div>
+                {{ end }}
+                {{ with .note }}<small>{{ . }}</small>{{ end }}
+              </figure>
+            {{ end }}
+          {{ end }}
+        </section>
+      {{ end }}
+      <a class="rp-back" href="{{ .group.RelPermalink }}">{{ partial "academic/icon.html" "arrow-right" }}{{ .group.Title }}</a>
+    </article>
+  </div>
+</main>

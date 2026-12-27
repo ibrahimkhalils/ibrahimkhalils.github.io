@@ -1,0 +1,15 @@
+<svg class="talk-sound" viewBox="0 0 480 242" aria-hidden="true" fill="none" stroke="currentColor">
+  <circle cx="240" cy="121" r="118" fill="currentColor" fill-opacity=".045" stroke="none"/>
+  <circle cx="240" cy="121" r="93" stroke-opacity=".19" stroke-dasharray="2 6"/>
+  <g stroke-width="4" stroke-linecap="round">
+    {{ range slice -1 1 }}
+      <g transform="translate(240 121) scale({{ . }} 1)">
+        {{ range $i,$v := slice 9 23 14 31 50 38 20 10 18 32 22 13 7 11 5 3 2 }}
+          <path d="M{{ add 65 (mul $i 10) }} -{{ $v }}v{{ mul $v 2 }}" opacity="{{ sub 1.0 (mul $i 0.045) }}"/>
+        {{ end }}
+      </g>
+    {{ end }}
+    <rect x="215" y="46" width="50" height="96" rx="25" fill="currentColor" fill-opacity=".08"/>
+    <path d="M198 110a42 42 0 0 0 84 0M240 152v37m-26 0h52M216 76h15m-15 13h15m-15 13h15m18-26h15m-15 13h15m-15 13h15"/>
+  </g>
+</svg>

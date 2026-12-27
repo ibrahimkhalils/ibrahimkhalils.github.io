@@ -1,0 +1,17 @@
+{{ range . }}
+  <article class="ac-record">
+    {{ with .logo }}<img class="ac-logo" src="{{ . }}" alt="" loading="lazy">{{ else }}{{ partial "academic/icon.html" (cond (eq .category "Programming and Data Science") "code" "award") }}{{ end }}
+    <div>
+      <h3>{{ .title }}</h3>
+      <div class="ac-meta">
+        {{ with .issuer }}<span>{{ . }}</span>{{ end }}
+        {{ if .date }}<span>{{ with .start }}{{ . }} – {{ end }}{{ .date }}</span>{{ end }}
+        {{ with .duration }}<span>{{ . }}</span>{{ end }}
+      </div>
+      {{ with .category }}<p class="ac-muted">{{ . }}</p>{{ end }}
+      {{ partial "academic/fields.html" (slice . (slice "skills" "Skills") (slice "credential_id" "Credential ID")) }}
+      {{ partial "academic/file.html" (slice .certificate "View Certificate") }}
+      {{ with .verification }}<a href="{{ . }}">Verify credential ↗</a>{{ end }}
+    </div>
+  </article>
+{{ end }}

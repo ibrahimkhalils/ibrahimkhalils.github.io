@@ -1,0 +1,34 @@
+<header class="mentor">
+  <div class="mentor-identity">
+    {{ partial "references/portrait.html" . }}
+    <div>
+      <h2 id="mentor-{{ .id }}">{{ with .title }}{{ . }} {{ end }}{{ .name }}</h2>
+      {{ with .designation }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </div>
+  <div class="mentor-details">
+    {{ if or .department .institution .location .country .additional_designation .research_institution }}
+      <div class="mentor-row">
+        {{ partial "academic/icon.html" "book" }}
+        <div>
+          {{ with .department }}
+            <p>{{ if findRE "^https://[^[:space:]]+$" ($.department_url | default "") }}<a href="{{ $.department_url }}">{{ . }}<span aria-hidden="true"> ↗</span></a>{{ else }}{{ . }}{{ end }}</p>
+          {{ end }}
+          {{ with .institution }}
+            <p>{{ if findRE "^https://[^[:space:]]+$" ($.institution_url | default "") }}<a href="{{ $.institution_url }}">{{ . }}<span aria-hidden="true"> ↗</span></a>{{ else }}{{ . }}{{ end }}{{ with $.country }}, {{ . }}{{ end }}</p>
+          {{ else }}
+            {{ with .country }}<p>{{ . }}</p>{{ end }}
+          {{ end }}
+          {{ with .additional_designation }}<p class="mentor-secondary">{{ . }}</p>{{ end }}
+          {{ with .research_institution }}<p>{{ . }}</p>{{ end }}
+          {{ with .location }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </div>
+    {{ end }}
+    {{ with .qualification }}<div class="mentor-row">{{ partial "academic/icon.html" "cap" }}<p>{{ . }}</p></div>{{ end }}
+    {{ with .relationship }}<div class="mentor-row mentor-role">{{ partial "academic/icon.html" "nodes" }}<p>{{ . }}{{ with $.since }} · Since {{ . }}{{ else }}{{ with $.period }} · {{ . }}{{ end }}{{ end }}</p></div>{{ end }}
+    {{ if findRE "^https://[^[:space:]]+$" (.profile_url | default "") }}<a href="{{ .profile_url }}" aria-label="University profile of {{ .name }}">University profile ↗</a>{{ end }}
+    {{ if findRE "^https://[^[:space:]]+$" (.research_url | default "") }}<a href="{{ .research_url }}" aria-label="Research profile of {{ .name }}">Research profile ↗</a>{{ end }}
+    {{ if and (eq .email_approved true) (findRE "^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$" (.email | default "")) }}<a href="mailto:{{ .email }}">{{ .email }}</a>{{ end }}
+  </div>
+</header>

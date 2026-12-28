@@ -1,6 +1,6 @@
 .latest {
   --ink:#142944; --body:#43566c; --blue:#145ca5; --line:#dae4ee; --panel:white;
-  max-width:1024px; margin:auto; padding:48px 24px 64px;
+  padding-block:48px 64px;
   color:var(--body); font:400 15px/1.6 Inter,system-ui,sans-serif;
 }
 :is(.dark,[data-theme=dark]) .latest {
@@ -10,6 +10,7 @@
 .latest section {
   --accent:#398ee8;
   min-height:116px;
+  padding-inline:max(24px, 50% - 488px);
   background:linear-gradient(180deg,
     color-mix(in srgb,var(--accent) 21%,transparent),
     color-mix(in srgb,var(--accent) 7%,transparent) 56px,
@@ -18,8 +19,8 @@
 .latest #blog { --accent:#14a593; }
 .latest #talks { --accent:#9770d8; }
 .latest h2 {
-  margin-bottom:26px;
-  padding:15px clamp(14px,2vw,24px);
+  text-align:center;
+  padding:15px clamp(14px,2vw,24px) 25px;
   color:var(--ink);
   font:700 clamp(20px,2.4vw,27px)/1.3 Inter,system-ui,sans-serif;
   letter-spacing:-.025em;
@@ -46,7 +47,8 @@
   }
 }
 @media(max-width:767px) {
-  .latest { padding:34px 18px; }
+  .latest { padding-block:34px; }
+  .latest section { padding-inline:18px; }
   .latest-grid { grid-template-columns:1fr; gap:24px; }
   .latest-image + div { padding:18px; }
   .latest section + section { margin-top:36px; }

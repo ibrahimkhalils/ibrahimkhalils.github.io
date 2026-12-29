@@ -14,7 +14,8 @@ items:
     project_date: "2026-05-31"
     action: Read project
     preview: map
-    alt: Clay content by soil horizon in 2001 and 2026 for three archived profiles
+    image: bhutan-soils-cover.png
+    alt: Researcher pipetting samples for the 2001–2026 Bhutan soil storage study
     overview: "In 2026, our soil science group at Friedrich-Alexander-Universität Erlangen-Nürnberg reanalysed archived samples from Bumthang and Phobji-Gangtey. We compared the same soil layers, or horizons, to understand which properties remain stable in storage and which measurements depend on how samples are prepared."
     results: "Soil texture remained broadly stable where measurements were reliable. In several layers, the laboratory recovered too little material to interpret a lower clay reading as a real change. The team linked a slight decline in pH and a shift toward more crystalline mineral forms to storage, though differences in laboratory procedures complicate the comparison."
     figure_set: bhutan-soils
@@ -52,8 +53,8 @@ items:
   - title: "“Tracing the Thermal Footprint of Urban-Industrial Expansion: A Satellite-Based Analysis of Surface Urban Heat Island Dynamics in Savar, Bangladesh”"
     topics: [Remote sensing, Urban climate]
     text: Six maps show how surface urban heat island intensity changed across Savar between 2000 and 2025.
-    image: savar-suhi.png
-    alt: Detail of surface urban heat island maps in Savar, Bangladesh
+    image: savar-heat-cover.png
+    alt: Satellite map of Savar and its location in Bangladesh for the 2000–2025 urban heat study
     preview: map
     page: /research-projects/research/savar-urban-heat
     action: Read project

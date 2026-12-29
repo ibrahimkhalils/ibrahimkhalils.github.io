@@ -1,0 +1,11 @@
+{{- $index := site.GetPage "/research-projects" -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ $index.Title }}</title>
+  <link rel="canonical" href="{{ $index.Permalink }}">
+  <meta http-equiv="refresh" content="0; url={{ $index.RelPermalink }}">
+</head>
+<body data-pagefind-ignore><a href="{{ $index.RelPermalink }}">{{ $index.Title }}</a></body>
+</html>

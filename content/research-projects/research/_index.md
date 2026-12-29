@@ -3,6 +3,10 @@ title: "Research Projects"
 summary: "Scientific research projects."
 date: 2026-09-18
 type: landing
+layout: project-redirect
+outputs: [HTML]
+build:
+  list: local
 
 tab_order: 10
 subtitle: Environmental change, urban climate and isotope ecology

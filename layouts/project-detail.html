@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $group := .Parent }}
 {{ with .Params.collection }}{{ $group = site.GetPage . }}{{ end }}
+{{ $index := site.GetPage "/research-projects" }}
 {{ $item := false }}
 {{ range $group.Params.items }}
   {{ if and .page (eq (site.GetPage .page) $) }}{{ $item = . }}{{ end }}
@@ -8,12 +9,12 @@
 {{ if not $item }}{{ errorf "Missing project entry for %s" .RelPermalink }}{{ end }}
 {{ $paper := index hugo.Data.papers ($item.figure_set | default "") }}
 {{ if $paper }}
-  {{ partial "project-paper.html" (dict "page" . "group" $group "item" $item "paper" $paper) }}
+  {{ partial "project-paper.html" (dict "page" . "group" $index "item" $item "paper" $paper) }}
 {{ else }}
 <main class="academic ac-profile rp-study" data-pagefind-body>
   <header>
     <div>
-      <a class="rp-back" href="{{ $group.RelPermalink }}">{{ partial "academic/icon.html" "arrow-right" }}{{ $group.Title }}</a>
+      <a class="rp-back" href="{{ $index.RelPermalink }}">{{ partial "academic/icon.html" "arrow-right" }}{{ $index.Title }}</a>
       <h1>{{ .Title }}</h1>
       <p>{{ $item.text }}</p>
       <div class="rp-links">
@@ -65,7 +66,7 @@
       </dialog>
     </section>
   {{ end }}
-  <a class="rp-back" href="{{ $group.RelPermalink }}">{{ partial "academic/icon.html" "arrow-right" }}{{ $group.Title }}</a>
+  <a class="rp-back" href="{{ $index.RelPermalink }}">{{ partial "academic/icon.html" "arrow-right" }}{{ $index.Title }}</a>
 </main>
 {{ end }}
 {{ end }}

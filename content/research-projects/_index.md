@@ -9,6 +9,5 @@ banner_credit: Banner image by Lauren Dauphin, NASA Earth Observatory, using USG
 banner_source: https://science.nasa.gov/earth/earth-observatory/rising-flood-risks-in-bangladesh-150274/
 
 layout: project-index
-cascade:
-  layout: project-index
+subtitle: Soil science, isotope ecology, urban climate and geospatial mapping
 ---

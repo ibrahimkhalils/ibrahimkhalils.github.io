@@ -7,6 +7,32 @@ type: landing
 tab_order: 10
 subtitle: Environmental change, urban climate and isotope ecology
 items:
+  - title: "How stable are archived soils? A 25-year comparison of three Bhutanese soil profiles"
+    topics: [Soil science, Bhutan]
+    text: Can a soil sample still tell us about the ground it came from after 25 years in storage? We repeated laboratory tests on three soils from Bhutan first analysed in 2001.
+    page: /research-projects/research/bhutan-soils
+    project_date: "2026-05-31"
+    action: Read project
+    preview: map
+    alt: Clay content by soil horizon in 2001 and 2026 for three archived profiles
+    overview: "In 2026, our soil science group at Friedrich-Alexander-Universität Erlangen-Nürnberg reanalysed archived samples from Bumthang and Phobji-Gangtey. We compared the same soil layers, or horizons, to understand which properties remain stable in storage and which measurements depend on how samples are prepared."
+    results: "Soil texture remained broadly stable where measurements were reliable. In several layers, the laboratory recovered too little material to interpret a lower clay reading as a real change. The team linked a slight decline in pH and a shift toward more crystalline mineral forms to storage, though differences in laboratory procedures complicate the comparison."
+    figure_set: bhutan-soils
+    pdf: /files/research/bhutan-soils.pdf
+    gallery_start: 69
+    figures:
+      - {"caption": "Clay content by horizon, 2001 and 2026", "alt": "Clay measurements for three Bhutanese soils. Circles indicate low recovery and triangles indicate reliable results."}
+      - {"caption": "Changes in sand, silt and clay from 2001 to 2026", "alt": "Bars show gains and losses of each particle size fraction across three soil profiles."}
+      - {"caption": "Silt content by horizon, 2001 and 2026", "alt": "Silt percentages by horizon for PK 140, PK 148 and PT 039, with recovery flags."}
+      - {"caption": "Sand content by horizon, 2001 and 2026", "alt": "Red and blue lines compare the sand fraction in each layer of the three soils."}
+      - {"caption": "Sample recovery and data quality", "alt": "Points compare recovered mass with the 95–105% acceptance range."}
+      - {"caption": "Residual moisture after air-drying, 2026", "alt": "Peak moisture was 4.01% in PK 140A, 2.92% in PK 148 and 2.17% in PT 039."}
+      - {"caption": "Total carbon and nitrogen by horizon, 2026", "alt": "Carbon and nitrogen decline with depth in each profile."}
+      - {"caption": "Total carbon in 2001 and 2026", "alt": "Carbon measurements from both years largely overlap across the three profiles."}
+      - {"caption": "Total nitrogen in 2001 and 2026", "alt": "Nitrogen levels decline with depth in both measurement years."}
+      - {"caption": "Carbon-to-nitrogen ratios in 2001 and 2026", "alt": "The ratios differ between years, particularly in the upper layers of PK 148."}
+      - {"caption": "Plant-available nutrients by horizon", "alt": "Calcium, potassium, magnesium, sodium and phosphorus concentrations by soil layer."}
+      - {"caption": "Relative availability of plant nutrients", "alt": "Green heat map comparing relative nutrient levels across the horizons of all three profiles."}
   - title: "“Beyond the Label: δ¹⁵N Confirms Farming System While δ¹³C Reflects Environmental Backgrounds in Tomatoes”"
     topics: [Stable isotopes, Food authentication]
     text: Nitrogen isotope ratios (δ¹⁵N) help identify farming practices, while carbon isotope ratios (δ¹³C) reflect growing conditions.

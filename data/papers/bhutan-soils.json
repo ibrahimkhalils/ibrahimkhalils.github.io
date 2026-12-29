@@ -1,0 +1,1767 @@
+{
+  "author": "Ibrahim Khalil and the Advanced Methods in Soil Science group",
+  "role": "Winter semester 2025/26 · Submitted 31 May 2026",
+  "institution": "Institute of Geography, Friedrich-Alexander-Universität Erlangen-Nürnberg",
+  "keywords": [
+    "Soil storage",
+    "Bhutan",
+    "Particle size",
+    "Residual moisture",
+    "Soil chemistry"
+  ],
+  "sections": [
+    {
+      "title": "Title and contributors",
+      "blocks": [
+        {
+          "plate": "/files/research/bhutan-soils/001.webp",
+          "page": 1,
+          "width": 993,
+          "height": 1507,
+          "alt": "Report page 1 — Title and contributors"
+        }
+      ]
+    },
+    {
+      "title": "Contents and lists",
+      "blocks": [
+        {
+          "plate": "/files/research/bhutan-soils/002.webp",
+          "page": 2,
+          "width": 993,
+          "height": 1542,
+          "alt": "Report page 2 — Contents and lists"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/003.webp",
+          "page": 3,
+          "width": 991,
+          "height": 1552,
+          "alt": "Report page 3 — Contents and lists"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/004.webp",
+          "page": 4,
+          "width": 992,
+          "height": 1552,
+          "alt": "Report page 4 — Contents and lists"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/005.webp",
+          "page": 5,
+          "width": 985,
+          "height": 1528,
+          "alt": "Report page 5 — Figure 1 "
+        },
+        {
+          "plate": "/files/research/bhutan-soils/006.webp",
+          "page": 6,
+          "width": 971,
+          "height": 1553,
+          "alt": "Report page 6 — Figure 19 "
+        },
+        {
+          "plate": "/files/research/bhutan-soils/007.webp",
+          "page": 7,
+          "width": 971,
+          "height": 1553,
+          "alt": "Report page 7 — Figure 36 "
+        },
+        {
+          "plate": "/files/research/bhutan-soils/008.webp",
+          "page": 8,
+          "width": 973,
+          "height": 1553,
+          "alt": "Report page 8 — Figure 49 "
+        },
+        {
+          "plate": "/files/research/bhutan-soils/009.webp",
+          "page": 9,
+          "width": 970,
+          "height": 1553,
+          "alt": "Report page 9 — Figure 66 "
+        },
+        {
+          "plate": "/files/research/bhutan-soils/010.webp",
+          "page": 10,
+          "width": 982,
+          "height": 1554,
+          "alt": "Report page 10 — Figure 80 "
+        },
+        {
+          "plate": "/files/research/bhutan-soils/011.webp",
+          "page": 11,
+          "width": 971,
+          "height": 1553,
+          "alt": "Report page 11 — Table 16 "
+        },
+        {
+          "plate": "/files/research/bhutan-soils/012.webp",
+          "page": 12,
+          "width": 969,
+          "height": 1553,
+          "alt": "Report page 12 — Table 33 Historical 2001 concentrations of oxalate-extractable (_o) and dithionite-"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/013.webp",
+          "page": 13,
+          "width": 967,
+          "height": 1553,
+          "alt": "Report page 13 — Table 50 "
+        }
+      ]
+    },
+    {
+      "title": "1 Introduction",
+      "blocks": [
+        {
+          "p": "Lukas Grauf"
+        },
+        {
+          "p": "Although soils, depending on soil type and region, constitute only the upper few centimeters to tens of meters of the Earth’s crust, which is typically up to 40 kilometers thick, the pedosphere is of crucial importance to life on Earth. The functions of soils are highly diverse and are based on a broad spectrum of biological, chemical, and physical processes in the solid, liquid, and gaseous phases. A large proportion of these processes and their progression across soil horizons, as well as the interactions with the hydrosphere, lithosphere, and atmosphere, have already been extensively studied. Furthermore, soil properties can be determined over the progression of soil horizons, and therefore the advancement of pedogenic processes, using a selection of various pedological laboratory methods. This can be reliably applied to samples from a wide range of soil types, provided that the samples are appropriately prepared after field collection, according to the requirements of the respective soil analytical method (Amelung et al. 2018; Blume et al. 2011). However, as well established as the application of pedological laboratory methods is, there is considerable uncertainty regarding the storage stability of soil samples. Bedassa (2020) observed that storage over a period of two years affected nitrogen and phosphorus concentrations as well as the pH value in a Vertisol. Blake et al. (2000) and Falkengren-Grerup (1995) also detected changes in the pH value in various soil samples over different storage periods, as well as altered results regarding exchangeable cations, and Jersak et al. (1992) observed shifts in the extractability of iron, aluminum and silicon. Despite these findings, it remains yet unclear whether soil samples still deliver the same laboratory results after a certain number of years in storage as they did at the beginning. In addition, no research results are yet available for several important parameters regarding the changes through storage. This poses a risk of falsifying the results of any follow-up measurements in future research projects and should therefore be thoroughly investigated. Within the framework of this study, three different soils analysed in 2001 are therefore being re-examined along their horizon sequences. This includes a Cambisol (Ap/2Ah/2Bv/2Bv-Cv/2C) from Bumthang in Bhutan (ID: PT039) and a Cambisol (Ah/AB/B1/2Bs/3C3) (ID: PK 140A) as well as a Luvisol (Ah/Bv/Btv/2B/2C) (ID: PK 148) from Phobji-Gangtey in Bhutan. During the initial analysis in 2001, particle size analysis, pH value determination, cation exchange capacity measurement, carbon and nitrogen analysis, and the measurement of pedogenic oxides of iron, manganese, aluminum and silicon were conducted. These parameters were measured again after 25 years"
+        },
+        {
+          "p": "of soil sample storage. The results are presented and interpreted with a focus on storage-induced changes and are complemented by additional analyses of soil water content and plant available nutrients."
+        }
+      ]
+    },
+    {
+      "title": "2 Methods",
+      "blocks": [
+        {
+          "heading": "2.1 Particle Size Analysis"
+        },
+        {
+          "p": "Fenja Büchner"
+        },
+        {
+          "p": "For the analysis of the grain sizes, 10 g per fine soil sample was weighed into 500 ml PE bottles with a tolerant of ± 0.5 g. Afterwards it is mixed with 250 ml distilled water and 25 ml of 0.1 M sodium-pyrophosphate-solution. This solution serves as a dispersing agent to dissolve aggregates so that the individual soil particles are evenly distributed. The bottles were shaken overnight on a horizontal shaker at 200 rpm."
+        },
+        {
+          "p": "As part of the further analysis, the proportion of the individual fractions was determined depending on the grain size using various methods. The sand fraction (S) was determined by wet sieving. In contrast, the silt (U) and clay (T) fraction were recorded by sedimentation analysis. The soil type was defined based on the three main fractions, with the dominant fraction being decisive. For wet sieving, three sieves with mesh sizes corresponding to the individual sand subfractions were stacked for each soil sample. The various sieves had a coarse mesh size of 630 μm for coarse sand, a medium mesh size of 200 μm for medium sand and a fine mesh size of 63 μm for fine sand. First, the empty weight of each sieve was determined and recorded. Then the sieves were stacked on a vibrating table with the mesh size increasing towards the top. Following this the bottle containing the dispersed sediment solution was emptied over the sieves and thoroughly rinsed with distilled water so that the entire sediment suspension was completely transferred. The residues on each individual sieve, including the underside, were washed with distilled water until the percolation water is no longer turbid and only the sand fraction remained in the sieves. All percolation water containing all silt and clay fractions is collected in a 1 l sedimentation cylinder. Afterwards the stacked sieves, together with the sand fractions, were dried in a drying chamber at 105 °C for 4 hours. The dried sieve fractions were finally weighted to calculate the proportion of fine, medium and coarse sand in each soil sample."
+        },
+        {
+          "p": "The silt and clay fractions were determined based on the sample residues in the sedimentation cylinders using the pipette method with a Köhn-pipette. This method is based on George Gabriel Stokes’s law, according to which the sinking speed of particles in a liquid depends on their particle size (BLUME ET AL. 2016). The cylinders were filled with distilled water to the 1-liter calibration mark. Four numbered porcelain crucibles were used for each sample. These"
+        },
+        {
+          "p": "were first dried at 105 °C, and their empty weight was precisely determined and documented before they were placed in front of the sedimentation cylinders."
+        },
+        {
+          "p": "A constant temperature is essential for sedimentation analysis, as both sedimentation times and the viscosity of the water are temperature-dependent (SCHMIDT, BÄUMLER 2024). The mandatory temperatures were 23 °C for samples PK 140 A and PK 148, and 20 °C for PK 039. The sedimentation cylinders were closed and thoroughly shaken by hand one after another, with a two-minute interval between each cylinder. After shaking, the respective cylinder was set down again, the plug removed and the time measurement started immediately. From this point on, the cylinders were not to be moved until the end of determination."
+        },
+        {
+          "p": "At predetermined time points, calculated based on the desired particle size, the sampling depth and the temperature-dependent viscosity of the water, a suspension volume of 10 ml was sampled at a depth of 10 cm below the liquid surface using a Köhn-pipette. The selection of these time points is based on the fact that, according to Stokes’ law, larger particles have already sunk below the sampling depth by these times, while smaller particles remain in suspension, thereby yielding defined grain size fractions in each case."
+        },
+        {
+          "p": "At a temperature of 23 °C, the first sampling took place after 26 seconds; at 20 °C, after 28 seconds. At this point, particles larger than 63 µm had already sunk below the sampling depth, so the first suspension sampled thus represents all particles < 63 µm. The suspension was then transferred to the first crucible and 10 mL of distilled water was added."
+        },
+        {
+          "p": "The second sampling of the same sample was performed at 23 °C after 4 minutes and 20 seconds, and at 20 °C after 4 minutes and 39 seconds. The second suspension collected represents all particles < 20 µm. The suspension was then transferred to the second crucible and supplemented with 10 ml of distilled water."
+        },
+        {
+          "p": "The third sampling was performed at 23 °C after 43 minutes and 43 seconds and at 20 °C after 46 minutes and 56 seconds. The third suspension collected represents all particles < 6.3 µm. The suspension was then transferred to the third crucible and supplemented with 10 ml of distilled water."
+        },
+        {
+          "p": "The fourth and final pipetting was performed at a depth of 5 cm below the water surface. This took place at 23 °C after 3 hours, 36 minutes, and 51 seconds and at 20 °C after 3 hours, 52 minutes, and 50 seconds. The suspension was then transferred to the fourth crucible and supplemented again with 10 ml of distilled water."
+        },
+        {
+          "p": "This process was applied to all soil samples at staggered intervals for each sampling depth. The crucibles containing the suspension were then dried at 105 °C and weighed. The percentage of silt and clay relative to the soil mass was calculated based on the dry weight, the volume of the sample, and the total volume of the suspension. To exactly determine the individual grain size fractions, the differences between successive reductions were calculated by subtracting the net weight of the second sample from the first, that of the third from the second, and that of the fourth from the third (SCHMIDT, BÄUMLER 2024)."
+        },
+        {
+          "heading": "2.2 Water Content"
+        },
+        {
+          "p": "Fenja Büchner"
+        },
+        {
+          "p": "To determine the water content, crucibles, pre-dried at 105 °C, were first weighed in order to rule out any possible contamination. Subsequently, 5 g of soil sample was weighed into each crucible on a special accuracy balance. The determination was carried out in duplicate for each sample. The filled crucibles were then dried overnight at 105 °C in a drying oven. The following day, they were transferred to a desiccator to cool down and prevent moisture absorption from the surrounding air. Once they had cooled down completely, the crucibles were weighed again on the accuracy balance and the masses were recorded. The gravimetric water content of the soil samples was calculated from the difference in mass before and after drying."
+        },
+        {
+          "heading": "2.3 pH-value"
+        },
+        {
+          "p": "Fenja Büchner"
+        },
+        {
+          "p": "For the pH analysis, 10 g of fine soil from each soil sample was weighed twice into 50 ml PE-bottles with a tolerant of ± 0.2 g. Potassium chloride (KCl) was used as a suspending agent. In all PE bottles have been added 25 ml 1 M KCl solution. Then the PE bottles were shaken intensively by hand for several minutes and left to stand for exactly one hour so that the sediment could settle at the bottom of the bottle. In the meantime, the measuring device has been calibrated. The calibration was performed using three buffer solutions, taking the air temperature into account. Solutions with pH values of 4.01, 7.00 and 10.01 were used. Subsequently the pH value of the sample that was first shaken can be measured from the clear supernatant. After each measurement the electrode was carefully washed with distilled water"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/019.webp",
+          "page": 19,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 19 — Table 1: Classification of pH value (AG BODEN 2024, p. 110). Created by: Büchner, F. 2026."
+        },
+        {
+          "heading": "2.4 Cation Exchange Capacity"
+        },
+        {
+          "p": "Fenja Büchner"
+        },
+        {
+          "p": "To determine the cation exchange capacity, 5 g of fine soil per sample were weighed twice into 100 ml PE bottles with a tolerant of ± 0.2 g. Next, 50 ml of an un-buffered ammonium chloride solution (NH₄Cl) was added to each sample bottle. It was used the method described by Trüby and Aldinger (1989). The NH4Cl-solution replaces the exchangeable cations in the soil with ammonium ions (NH₄⁺) and converts them into solution. The closed bottles were then shaken thoroughly by hand for several seconds and left to stand overnight. The following day the samples were briefly shaken again by hand and centrifuged without caps in the Thermo Scientific Heraeus Labofuge 400. Centrifugation was performed at 3000 rpm for five minutes. Meanwhile the pH meter was calibrated with tree buffer solutions, as in the previous pH value determination and then thoroughly rinsed with deionised water. The pH value of the pure NH₄Cl solution was determined followed by the measurement of the pH values of the individual samples. The NH₄Cl solution used had a pH value approximately 4.72 and an electrical conductivity of approximately 111.3 mS cm - 1. The measured pH values of all soil samples ranged between 4.10 and 4.59. Since the pH values of the samples were lower than the pH value of the pure NH₄Cl solution, an additional calculation of the proton quantity at the exchange sites was necessary, as proton release from the soil exchange complex was to be expected. Furthermore, the extraction solutions of the samples were filtered. Subsequently, the concentrations of the cation’s calcium, potassium, magnesium and sodium were determined using Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) to calculate the S value, and aluminium, iron and manganese to determine the Hs value. The concentrations obtained were in mg/l and were converted with the equation below to cmol/kg for further evaluation (s. Formular 1)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/021.webp",
+          "page": 21,
+          "width": 995,
+          "height": 1557,
+          "alt": "Report page 21 — 2 Methods"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/022.webp",
+          "page": 22,
+          "width": 997,
+          "height": 1554,
+          "alt": "Report page 22 — 2 Methods"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/023.webp",
+          "page": 23,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 23 — 2 Methods"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/024.webp",
+          "page": 24,
+          "width": 994,
+          "height": 1553,
+          "alt": "Report page 24 — 2 Methods"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/025.webp",
+          "page": 25,
+          "width": 996,
+          "height": 1553,
+          "alt": "Report page 25 — 2 Methods"
+        },
+        {
+          "p": "The dithionite-citrate-bicarbonate (DCB) procedure was used to evaluate the total pedogenic oxide fraction in the soil, including Fe(III), Mn(III), and Mn(IV) oxides, by reductive dissolution with sodium dithionite under slightly alkaline conditions. To prevent re-adsorption of dissolved metals, sodium citrate was used as a complexing agent to keep the metal ions in solution, while sodium bicarbonate buffered the pH of the extraction medium. Because the solution remained slightly alkaline, Fe, Al, and Mn contained in silicate minerals did not dissolve significantly, which made the method selective for pedogenic oxides (Schmidt & Bäumler, 2025; Mehra & Jackson, 1960)."
+        },
+        {
+          "p": "For extraction with dithionite-citrate-bicarbonate (DCB), 2 g of fine soil material were weighed into centrifuge tubes, and 40 mL of 0.3 M sodium citrate and 10 mL of 1.0 M sodium bicarbonate were added, followed by 1 g of solid sodium dithionite. The samples were shaken horizontally at room temperature for 16 hours. After shaking, the suspensions were centrifuged to separate the supernatant from the solid residue. The supernatant was filtered and transferred into 100 mL volumetric flasks. The solid residue was washed twice with 20 mL of 0.05 M MgSO₄, and the combined washings were transferred to the same flasks as the supernatants obtained in the previous steps. Each flask was then brought to a final volume of 100 mL. The extracts were diluted 1:10 with deionised water and analysed by ICP-OES for dithionite-extractable Fe, Al, and Mn (Fe_d, Al_d, and Mn_d) (Mehra & Jackson, 1960)."
+        },
+        {
+          "p": "Element concentrations were calculated using the measured solution concentrations, extraction volume (0.1 L), and dilution factor (10), and were expressed as mg g⁻¹ dry soil mass (Schmidt & Bäumler, 2025)."
+        }
+      ]
+    },
+    {
+      "title": "3 PT039",
+      "blocks": [
+        {
+          "plate": "/files/research/bhutan-soils/027.webp",
+          "page": 27,
+          "width": 996,
+          "height": 1549,
+          "alt": "Report page 27 — Table 2. Sub-fraction particle size distribution (%) for PT039 horizons H1–H5 (2026). cS ="
+        },
+        {
+          "plate": "/files/research/bhutan-soils/028.webp",
+          "page": 28,
+          "width": 996,
+          "height": 1554,
+          "alt": "Report page 28 — Table 3. Total sand, silt and clay fractions (%) and mass recovery for PT039 horizons H1–H5"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/029.webp",
+          "page": 29,
+          "width": 993,
+          "height": 1554,
+          "alt": "Report page 29 — Fig. 1. Depth function of sand, silt and clay fractions for PT039 (H1–H5), comparing 2001"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/030.webp",
+          "page": 30,
+          "width": 1026,
+          "height": 1550,
+          "alt": "Report page 30 — Fig. 2. Cumulative grain size curves for PT039 horizons H1, H2 and H3 (2001 vs. 2026)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/031.webp",
+          "page": 31,
+          "width": 1024,
+          "height": 1550,
+          "alt": "Report page 31 — Fig. 4. FAO/WRB texture triangle for PT039 horizons H1–H5. Filled circles = 2001; open"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/032.webp",
+          "page": 32,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 32 — Table 4. H4 Reliable result (mass recovery 97%)"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/033.webp",
+          "page": 33,
+          "width": 994,
+          "height": 1560,
+          "alt": "Report page 33 — Table 5. H2 Problematic result (mass recovery 68%, negative cSi)"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/034.webp",
+          "page": 34,
+          "width": 994,
+          "height": 1559,
+          "alt": "Report page 34 — Table 6 presents all net sieve weights used to calculate the sand fractions, and Table 7 presents"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/035.webp",
+          "page": 35,
+          "width": 995,
+          "height": 1553,
+          "alt": "Report page 35 — Table 6. Raw sieve data, net sand weights (g) and calculated percentages for PT039 horizons"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/036.webp",
+          "page": 36,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 36 — Table 7. Raw sedimentation data, crucible numbers, net weights (g) per sampling, and"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/037.webp",
+          "page": 37,
+          "width": 995,
+          "height": 1559,
+          "alt": "Report page 37 — 3 PT039"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/038.webp",
+          "page": 38,
+          "width": 1208,
+          "height": 1554,
+          "alt": "Report page 38 — Table 8. Raw gravimetric measurements and derived soil water content (SWC) values for all samples."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/039.webp",
+          "page": 39,
+          "width": 994,
+          "height": 1551,
+          "alt": "Report page 39 — Figure 5. Vertical distribution of mean soil water content (SWC) along the soil profile. Values represent"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/040.webp",
+          "page": 40,
+          "width": 999,
+          "height": 1553,
+          "alt": "Report page 40 — Figure 6. Soil pH profiles (1 M KCl) of PT039 comparing current (2026) and archival (2001) data."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/041.webp",
+          "page": 41,
+          "width": 1093,
+          "height": 1555,
+          "alt": "Report page 41 — Table 9. Raw measurement data for soil pH determination (1 M KCl) in soil profile PT039. For each"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/042.webp",
+          "page": 42,
+          "width": 995,
+          "height": 1553,
+          "alt": "Report page 42 — Figure 7. Change in soil pH (ΔpH = Current − 2001) across soil profile PT039. All horizons show"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/043.webp",
+          "page": 43,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 43 — Table 10: CEC measurements in cmolc * kg-1 for all samples including the test soil. Two"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/044.webp",
+          "page": 44,
+          "width": 1272,
+          "height": 1800,
+          "alt": "Effective cation exchange capacity in PT039 in 2001"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/045.webp",
+          "page": 45,
+          "width": 994,
+          "height": 1555,
+          "alt": "Report page 45 — Fig. 8: Depth functions of CEC showing total CEC (bar length) and composition of CEC by"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/046.webp",
+          "page": 46,
+          "width": 994,
+          "height": 1522,
+          "alt": "Report page 46 — Fig 9: Left: Base Saturation of 2026 (red) and 2001 (blue) in percent. 2026 data include error"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/047.webp",
+          "page": 47,
+          "width": 994,
+          "height": 1536,
+          "alt": "Report page 47 — Fig 10: Individual Cation concentrations for 2026 (Rhombus) and 2001 (triangle) in cmolc *"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/048.webp",
+          "page": 48,
+          "width": 1027,
+          "height": 1560,
+          "alt": "Report page 48 — Table 13 weighed, measured and calculated data, PT 039"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/049.webp",
+          "page": 49,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 49 — Fig. 11 Total Carbon and Nitrogen for each sample, PT039"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/050.webp",
+          "page": 50,
+          "width": 993,
+          "height": 1554,
+          "alt": "Report page 50 — Fig. 12 Relationship between Loss on Ignition and Organic Matter for each sample, PT039"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/051.webp",
+          "page": 51,
+          "width": 997,
+          "height": 1554,
+          "alt": "Report page 51 — Fig. 14 Organic vs Inorganic Carbon Values for each sample, PT039"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/052.webp",
+          "page": 52,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 52 — Table 14. Raw ICP-OES and photometer readings (mg/l) for PT039 horizons H1–H5 (2026)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/053.webp",
+          "page": 53,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 53 — Table 16. Duplicate variability (% difference between replicates a and b) for available nutrients"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/054.webp",
+          "page": 54,
+          "width": 1028,
+          "height": 1552,
+          "alt": "Report page 54 — Fig. 15. Available nutrient depth functions for PT039 (H1–H5, 2026). Error bars represent the"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/055.webp",
+          "page": 55,
+          "width": 995,
+          "height": 1553,
+          "alt": "Report page 55 — 3 PT039"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/056.webp",
+          "page": 56,
+          "width": 996,
+          "height": 1560,
+          "alt": "Report page 56 — Table 18."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/057.webp",
+          "page": 57,
+          "width": 996,
+          "height": 1556,
+          "alt": "Report page 57 — Table 17: Dithionite Soluble elements (left) and oxalate soluble elements (right) in mg g-1 of"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/058.webp",
+          "page": 58,
+          "width": 994,
+          "height": 1560,
+          "alt": "Report page 58 — Figure 17: Dithionite Soluble Al, Fe and Mn for horizons H1-H5 in 2001 (red) and 2026 (blue),"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/059.webp",
+          "page": 59,
+          "width": 1002,
+          "height": 1554,
+          "alt": "Report page 59 — Figure 18: Oxalate Soluble Al, Fe, Mn and Si for horizons H1-H5 in 2001 (red) and 2026 (blue),"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/060.webp",
+          "page": 60,
+          "width": 1000,
+          "height": 1553,
+          "alt": "Report page 60 — Table 19: Oxalate soluble to dithionite soluble elements ratio calculated as [oxalate * dithionite-"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/061.webp",
+          "page": 61,
+          "width": 992,
+          "height": 1547,
+          "alt": "Report page 61 — Figure 19: Oxalate soluble to dithionite soluble elements ratio for 2026 (blue) and 2001 (red)"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/062.webp",
+          "page": 62,
+          "width": 998,
+          "height": 1552,
+          "alt": "Report page 62 — Table 20. Comparison of total sand, silt and clay fractions (%) between the 2001 archival data"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/063.webp",
+          "page": 63,
+          "width": 996,
+          "height": 1554,
+          "alt": "Report page 63 — 3 PT039"
+        },
+        {
+          "p": "is classified as a Cambisol, and this transition from a finer-textured topsoil to a sand-dominated subsoil is consistent with the moderate to low water-holding capacity typical of this soil type. The relationship between texture and SWC follows basic soil-physical principles. Fine particles such as silt and clay provide a larger specific surface area and stronger capillary forces and therefore retain more water, whereas the larger pores of sandy material promote rapid drainage and reduce storage capacity (Klute, 1986; Amelung et al., 2018). Accordingly, the deeper horizons (H3–H5), classified as loamy sand to sand, show the lowest SWC values (1.58– 0.28%); their coarse grain-size distribution, and in particular the high proportion of medium sand (e.g. 58.82% in H5), limits capillary retention. In the upper horizons, the higher SWC reflects not only the finer texture but also the greater organic matter content and more pronounced aggregate formation, which further enhance water retention near the surface (Amelung et al., 2018). These topsoil values should nonetheless be interpreted with caution: mass recovery in H1 and H2 was only 39% and 68%, respectively, indicating a substantial loss of fine particles during processing that may have led to an underestimation of the actual SWC. From a pedogenic perspective, the SWC gradient reflects the functional contrast between topsoil and subsoil. The upper horizons act as zones of comparatively high water retention, while the coarse-textured subsoil promotes drainage and limits storage. The lithological discontinuity indicated by the horizon designations (the transition to the II-horizons) points to a change in parent material that can further modify the pore system and water movement within the profile (Amelung et al., 2018)."
+        },
+        {
+          "p": "Soil water content is also central to fertility, since water availability governs nutrient mobility and plant uptake. Although nutrient concentrations are highest in the upper horizons, the low SWC of the subsoil (≤ 1.04%) indicates restricted water availability and, given the rapid drainage of the sand-dominated layers, an elevated risk of drought stress that can constrain root uptake and limit plant productivity during dry periods (Blume et al., 2011; Amelung et al., 2018). The favorable nutrient status of the topsoil is thus only partly translated into effective fertility, because plant-available water — rather than nutrient supply alone — becomes the decisive limiting factor at depth. Within the broader comparison of the three profiles, PT 039 shows the lowest overall water content, consistent with its predominantly sandy texture and in contrast to the more clay- and silt-rich profiles; from a fertility standpoint this implies lower plant-available water and a reduced yield potential, with the coarse-textured subsoil representing the main constraint on plant growth in this profile."
+        },
+        {
+          "heading": "3.2.3 pH-value"
+        },
+        {
+          "p": "Sarah Benavides"
+        },
+        {
+          "p": "In both datasets, soil pH is lowest in the upper horizons and increases with depth, a pattern typical of mineral soils. The surface horizons, A (Ap) and 2A (IIAh), are more strongly affected by organic-matter decomposition, root activity, and the associated release of protons, whereas the deeper horizons are less influenced by these processes and tend to retain a higher base saturation (Amelung et al., 2018; Blume et al., 2011). That both the current and the archival profiles share this depth-related trend indicates that the overall horizon differentiation and pedogenic structure of PT 039 have been preserved."
+        },
+        {
+          "p": "The comparison with the 2001 data, however, shows that the current pH values are consistently lower across all horizons, with a decrease of approximately 0.21 to 0.24 pH units (Table 21, Figure 7). Because this offset is almost uniform throughout the profile, it does not follow a clear depth-dependent trend."
+        },
+        {
+          "p": "This uniformity is itself informative. Pedogenic processes such as organic-matter accumulation, eluviation, mineral weathering, and the redistribution of base cations normally act differently at different depths and would be expected to produce a horizon-specific signal. The absence of such a pattern makes it unlikely that the observed pH decrease reflects in-situ soil formation."
+        },
+        {
+          "p": "A more plausible explanation is a small, systematic offset introduced after sampling — for example through redistribution of exchangeable cations, slow adsorption–desorption reactions, or changes in ionic strength during prolonged storage — or through methodological differences between the two measurement campaigns, effects that are particularly relevant when pH is determined in a concentrated electrolyte such as 1 M KCl (Blume et al., 2011; Amelung et al., 2018)."
+        },
+        {
+          "p": "From an ecological and fertility perspective, the current results indicate strongly acidic conditions throughout the profile, with all mean values below pH 5. Such acidity is typically associated with low base saturation, increased solubility of Al³⁺ and Mn²⁺, and reduced availability of essential nutrients, all of which can constrain plant growth (Amelung et al., 2018). In the sand-dominated subsoil, these chemical limitations coincide with a low water-holding capacity, so that acidity and restricted plant-available water together limit the fertility of the deeper horizons. Nonetheless, because both datasets display the same vertical pattern,"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/066.webp",
+          "page": 66,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 66 — Table 21. Soil pH (1 M KCl) values for profile PT039 comparing current (2026) and archival (2001)"
+        },
+        {
+          "p": "and H3 (43.04% and 87.61%). Interestingly H1, with only 8.70% sand, has a lower total CECeff than H2 despite similar clay fractions. This can probably be attributed to the local conditions of the anthropogenically modified soil, where nutrients introduced by fertilization leach into lower horizons due to gravitational, hydrological and chemical processes, while nutrients are taken up in H1 due to plant growth and harvesting."
+        },
+        {
+          "p": "Considering the sampling location of PT 039 at a terrace system in Bumthang, central Bhutan, allows for more insight into possible explanations of the observed soil properties (Caspari et al. 2006). PT 039s location at a comparatively flat and wide terrace at 40m above the current river level makes it a topologically ideal site for agriculture. Simultaneously, given its height, this terrace is no longer affected by periodic flooding, explaining low overall CECeff values exacerbated by anthropogenic use. This region is also effected by tectonic uplift and consists of granitoid gneisses, migmatites, tectonically resulting metamorphic metasediments and calcareous materials (Gansser 1983). The tectonically formed topography is then subject to fluvial and slope erosion, where signs of significant flooding events could be detected by Caspari (et al. 2006) at the terrace level of PT 039, interrupting soil formation during periglacial conditions. This also dates the soil profile in the early Pleistocene, which, together with the current height above the river level explain the low observed CECeff values."
+        },
+        {
+          "p": "The base saturation of H1 to H5 is classified as high with all samples above 50% and H3 to H5 even classified as very high with above 80%. The base saturation values are comparable to 2001 between H1 And H3, with a moderate decline in H2 and H3 of 9.29% and 9.92% respectively and a small increase in H1 of 3.86%. Inversely, H4 and H5 show significant base saturation increases of 15.52% and 34.52% respective to the 2001 data. Seeing as the deeper horizons display lower total CEC, uncertainty, especially through the Na anomaly shown in Figure 10, is exacerbated and must be considered before interpretation. Nevertheless, the increase in Ca and decrease in Al also affect base saturation, which can more likely be attributed to effects of long-term storage, as their reaction to the procedures used is less significant, as seen in Figure 10, where no translational bias in the depth profile is visible."
+        },
+        {
+          "p": "Overall, a small increase in CECeff is observable for all horizons except for H1. A comparison to Blake (et al. 2000), forthgoing referred to as Blake 2000, shows that these changes can cautiously be attributed to effects of long-term storage, mainly attributable to a decrease in pH, both observed by Blake 2000 and the 2026 samplings. Contrarily, the current analysis observed an increase in Mg concentrations, while Blake 2000 found no such change. Considering both"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/068.webp",
+          "page": 68,
+          "width": 1031,
+          "height": 1554,
+          "alt": "Report page 68 — Table 22 Comparison of the 2001 and 2026 results"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/069.webp",
+          "page": 69,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 69 — Fig. 20 Change in Total Carbon and Total Nitrogen between 2001 and 2026, PT039"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/070.webp",
+          "page": 70,
+          "width": 994,
+          "height": 1552,
+          "alt": "Report page 70 — Fig. 21 Decrease in Loss on Ignition Values between 2001 and 2026, PT039"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/071.webp",
+          "page": 71,
+          "width": 998,
+          "height": 1552,
+          "alt": "Report page 71 — Fig. 22 Change in C/N Ratio between 2001 and 2026, PT039"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/072.webp",
+          "page": 72,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 72 — 3 PT039"
+        },
+        {
+          "p": "and Fed, emphasizing their advanced temporal development, as better developed horizons hold more crystallized pedogenic oxides in their structure (Schmidt & Bäumler 2025). The differences to the 2001 values are consistent and negative, except for an outlier in H1 for Fed, indicating a slow decay of crystalline oxides during storage. However, this result must be interpreted with caution, as the difference is small in most horizons."
+        },
+        {
+          "p": "Oxalate soluble elements show no clear temporal trend in respect to the 2001 data, hinting at stable conditions during storage of poorly crystallized oxides such as Ferrihydrite (Schmidt & Bäumler 2025). However, only Feo exhibits a decrease with soil depth while Alo shows no clear spatial or temporal trend."
+        },
+        {
+          "p": "Manganese, while not comparable to 2001 data, shows a sudden increase in overall concentration at Horizon H5. One explanation could be the formation of Manganese concretions in the IIBv and IIBv-Cv horizons (H3 and H4), which are precipitated downwards during soil development."
+        },
+        {
+          "p": "With all values below one, the lower Feo to Fed ratios can be interpreted as a high soil development signal (Maejima et al. 2002). While this is not a reliable indicator on its own, together with assessments from the CEC, texture and pH analysis, this indicates long term agricultural use of the soil consistent with the Ap-Horizon definition."
+        },
+        {
+          "p": "Al on the other hand exhibits consistently high ratios, with H4 having the biggest overall value while also showing the greatest difference to 2001 data, categorizing it as an outlier. Together with the pH analysis, the high levels of poorly crystallized Al can be attributed to high soil acidity, which correlates with high values of exchangeable Al3+ cations."
+        },
+        {
+          "p": "In summary, the observed changes show that small but visible changes occur due to long term storage conditions, mainly affecting well crystallized iron and aluminium, where the most consistent decrease is visible. Including the outliers into the observations, the possibility of measurement inaccuracies also becomes apparent, making statements about actual changes caused by storage conditions less reliable."
+        }
+      ]
+    },
+    {
+      "title": "4 PK140 A",
+      "blocks": [
+        {
+          "plate": "/files/research/bhutan-soils/074.webp",
+          "page": 74,
+          "width": 995,
+          "height": 1550,
+          "alt": "Report page 74 — 4 PK140 A"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/075.webp",
+          "page": 75,
+          "width": 1019,
+          "height": 1554,
+          "alt": "Report page 75 — Table 23. Particle-size subfraction distribution (%) of the PK 140 soil samples by horizon,"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/076.webp",
+          "page": 76,
+          "width": 1000,
+          "height": 1554,
+          "alt": "Report page 76 — Table 24. Total sand, silt, and clay contents (%) of the PK 140 soil samples by horizon, with"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/077.webp",
+          "page": 77,
+          "width": 1020,
+          "height": 1554,
+          "alt": "Report page 77 — Figure 24. Cumulative grain-size curves for the PK 140 soil profile, comparing 2001 and 2026"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/078.webp",
+          "page": 78,
+          "width": 1006,
+          "height": 1554,
+          "alt": "Report page 78 — Table 25. Derived particle-size fraction ratios of the PK 140 horizons, including sand:silt,"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/079.webp",
+          "page": 79,
+          "width": 998,
+          "height": 1551,
+          "alt": "Report page 79 — Figure 25. Depth distribution of particle-size fraction ratios (clay/silt, fine/sand, and sand/silt)"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/080.webp",
+          "page": 80,
+          "width": 997,
+          "height": 1493,
+          "alt": "Report page 80 — Table 26. Comparison of particle-size distribution (sand, silt, and clay) between 2001 and 2026 datasets"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/081.webp",
+          "page": 81,
+          "width": 1071,
+          "height": 1540,
+          "alt": "Report page 81 — Figure 26. Soil texture triangles for the PK 140 profile showing particle-size distribution in"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/082.webp",
+          "page": 82,
+          "width": 1055,
+          "height": 1555,
+          "alt": "Report page 82 — 4 PK140 A"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/083.webp",
+          "page": 83,
+          "width": 1056,
+          "height": 1552,
+          "alt": "Report page 83 — Figure 27. Horizon-wise variation in mean"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/084.webp",
+          "page": 84,
+          "width": 995,
+          "height": 1553,
+          "alt": "Report page 84 — Figure 29: pH values in soil samples measured in 1M KCl. The strongly acid zone (pH 4.0 to"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/085.webp",
+          "page": 85,
+          "width": 997,
+          "height": 1553,
+          "alt": "Report page 85 — Table 28: Temporal changes in soil pH (1M KCl) of the PK140 series between 2001 and 2026."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/086.webp",
+          "page": 86,
+          "width": 994,
+          "height": 1552,
+          "alt": "Report page 86 — Fig. 30: Cation exchangeable composition and effective CEC as a depth function for 2026 data"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/087.webp",
+          "page": 87,
+          "width": 997,
+          "height": 1559,
+          "alt": "Report page 87 — Fig. 31: Cation exchangeable composition and effective CEC as a depth function for 2001 data"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/088.webp",
+          "page": 88,
+          "width": 994,
+          "height": 1556,
+          "alt": "Report page 88 — Fig 32.: Individual Cation concentrations as a depth function for 2026 and 2001 data (Source:"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/089.webp",
+          "page": 89,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 89 — Fig.33: Base saturation percentage as a depth function for 2026 soil data and 2001 for PK140_1"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/090.webp",
+          "page": 90,
+          "width": 1046,
+          "height": 1556,
+          "alt": "Report page 90 — Table 30: Measured and Calculated data of each sample of PK140 soil data, 2026"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/091.webp",
+          "page": 91,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 91 — Fig. 34: The distribution of total Carbon and Nitrogen percentage across soil samples PK140_1"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/092.webp",
+          "page": 92,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 92 — Fig. 35: The comparison of percentage of inorganic Carbon and organic Carbon across soil"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/093.webp",
+          "page": 93,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 93 — Fig. 36: The comparison of the weight amount of the soil samples PK140_1 to PK140_test,"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/094.webp",
+          "page": 94,
+          "width": 999,
+          "height": 1554,
+          "alt": "Report page 94 — Fig.37: A vertical representation of calculated soil organic matter content per each sample from"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/095.webp",
+          "page": 95,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 95 — Fig. 39: The linear representation of the C/N ratio across the sample from PK140_1 to"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/096.webp",
+          "page": 96,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 96 — Fig. 40 The relationship between C/N ratio and soil organic matter content across the sample"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/097.webp",
+          "page": 97,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 97 — Fig 41: The distribution of total Carbon and Nitrogen percentage across soil samples PK140_1"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/098.webp",
+          "page": 98,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 98 — Fig 42: Comparison of C/N ratios across soil samples PK140_1 to PK140_5 for the years 2001"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/099.webp",
+          "page": 99,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 99 — Fig 43 Comparison of loss of ignition (LOI) percentage for the years 2001 and 2026. (Source:"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/100.webp",
+          "page": 100,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 100 — Fig 44 variation of the organic matter percentage for PK140_1 to PK140_5 soil samples for"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/101.webp",
+          "page": 101,
+          "width": 995,
+          "height": 1553,
+          "alt": "Report page 101 — Figure 45: Comparison of all available nutrients (Ca, K, Mg, Na) in PK140 series soil samples"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/102.webp",
+          "page": 102,
+          "width": 996,
+          "height": 1554,
+          "alt": "Report page 102 — Figure 46: Calcium (Ca) content in PK140 series soil samples (g kg⁻¹). Red dashed line"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/103.webp",
+          "page": 103,
+          "width": 996,
+          "height": 1555,
+          "alt": "Report page 103 — Figure 47: Potassium (K) content in PK140 series soil samples (g kg⁻¹). Red dashed line"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/104.webp",
+          "page": 104,
+          "width": 996,
+          "height": 1493,
+          "alt": "Report page 104 — Figure 48: Magnesium (Mg) content in PK140 series soil samples (g kg⁻¹). Red: low threshold"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/105.webp",
+          "page": 105,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 105 — Figure 49: Sodium (Na) content in PK140 series soil samples (g kg⁻¹). Red: normal threshold"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/106.webp",
+          "page": 106,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 106 — Table 32. Concentrations of oxalate-extractable (_o) and dithionite-extractable (_d) pedogenic oxides"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/107.webp",
+          "page": 107,
+          "width": 1021,
+          "height": 1551,
+          "alt": "Report page 107 — Fig 50. Pedogenic oxide depth profiles for the PK140 horizons. (a) Amorphous (Fe_o) and total free"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/108.webp",
+          "page": 108,
+          "width": 996,
+          "height": 1552,
+          "alt": "Report page 108 — 4 PK140 A"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/109.webp",
+          "page": 109,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 109 — 4 PK140 A"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/110.webp",
+          "page": 110,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 110 — 4 PK140 A"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/111.webp",
+          "page": 111,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 111 — 4 PK140 A"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/112.webp",
+          "page": 112,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 112 — 4 PK140 A"
+        },
+        {
+          "p": "consistent with low sand and higher silt and clay content, moderate to high organic matter content, high water holding capacity, have an ability to resist changes in pH or other chemical properties and less nutrient losses to leaching than low CEC soils. Soils with low CEC values are always, consistent with high sand and low clay content, low in organic matter content, show low water-holding capacity, low soil pH and exhibit enhanced leaching potential of plant nutrients such as Ca2+, NH4 +, K+ and represent low productivity (MANMH, 2006)."
+        },
+        {
+          "p": "The elements of Ca, Mg, Na and K are the basic cations, and they do not make the soil acidify. Therefore, the base saturation refers to the percentage of the CEC occupied by these three elements (Hodges, 2010). Base saturation (BS) is a significant indicator for identifying soil fertility conditions (Dorji, 2016) and is closely related to soil pH (Hodges, 2010). For mineral soils, BS values are usually expected to be around 60% or higher, while for organic soils, BS should be 50% or higher while values exceeding 90% indicate excessive liming (Hodges, 2010)."
+        },
+        {
+          "p": "Relatively high base saturation above 80 indicates high nutrient availability, low Aluminium toxicity, highly fertile, well buffered soil and strongly influences soil pH as well (Hodges, 2010), while low and very low base saturation represents low soil fertility (Dorji, 2016), result in very acid soils and potentially toxic cations such as Al and Mn from the soil (Hodges, 2010). According to the FAO/UNESCO soil map, about 27% of Bhutan’s soils are classified as cambisols and fluvisols, with cambisols mainly occurring in mid-altitude regions and fluvisols in the southern areas and less fertile soil groups such as acrisols, ferralsols, and podzols accounting for approximately 45% of the country. (Dorji, 2016). The soils have limited ability to hold soil nutrients like calcium, magnesium and potassium and lead to leaching. Less CEC effective indicates less clay and organic matter content, with less water holding capacity."
+        },
+        {
+          "p": "According to Table 30, it can be identified that the soil in this area is slightly acidic with the range of 4.2 to 4.5. The amount of pH decrease also reveals the decrease in soil fertility. Soil pH, which is determined by the number of basic cations in the soil, decreases as basic cations are removed from the soil by protonation (Dorji, 2016). As a result of the felsic, carbonate-free substratum and the strong leaching conditions during summer monsoon, pH has become low (Caspari, 2005)."
+        },
+        {
+          "p": "When considering the land use and land cover in the soil site, vast amount belongs to forest cover 70.46%, while 43.99% is broadleaf, 15.99% is mixed conifer, 4.77% is fir (Abies spp), 2.80% is chir pine (Pinus roxburghii), 2.08% is blue pine (Pinus wallichiana) and 0.82% is"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/114.webp",
+          "page": 114,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 114 — 4 PK140 A"
+        },
+        {
+          "p": "inorganic forms (Babej et al, 2024). When illustrating the results of the percentage of inorganic and organic Carbon data 2026, indicates that the soils are dominated by the organic carbon and the continuous decrease in organic carbon can be implied the soil quality, reduce microbiological activities and lower nutrient content respectively."
+        },
+        {
+          "p": "Loss of ignition determines the organic matter content of soil by oxidizing organic matter to CO2 at an elevated temperature in a muffle furnace and measuring the weight loss (Zhang and Wang, 2014). Since loss of ignition mainly gives the information and reflects the organic matter (Babej et al, 2024), the 2026 dataset shows that higher amount of organic matter content in the first two samples and other are more depleted. The highest loss of ignition percentage observed in PK140_2 indicates relatively high organic content in this sample. The lower GV value can be represented the poor soil structure, lower water retention and less microbiological activities. Soil organic matter consists of carbon containing compounds that were once part of living plant, animal, and microbial cells (Sikora and Hardy, 2014 and MANMH, 2006) and it is one of the most influential parameters in agricultural soil, serving as a useful indicator of soil fertility and as well playing a significant role in the soil dynamics of various agrochemicals (Salehi et al, 2011). The components of soil organic matter provide important benefits to soil quality, like enhancing water holding capacity, increasing soil productivity and also the colloidal nature of humus provides a large surface area, which leading to a high cation exchange capacity, that influenced by soil pH (Sikora and Hardy, 2014)."
+        },
+        {
+          "p": "According to the results of calculated soil organic matter per sample in 2026, highest value shows the sample number PK140_1, indicating the better soil quality, water percolation and favourable conditions for root growth. In contrast, PK140_5 shows a lower value of soil organic matter percentage and this loss of organic matter can be due to oxidation process (Sikora and Hardy, 2014), reduced microbiological activity and limited nutrients. When observing the relationship between organic matter and loss of ignition, the samples with higher organic matter content also represent the higher GV values, indicating that loss of ignition highly influenced by the amount of organic matter in the soil."
+        },
+        {
+          "p": "The C/N ratio provides a better insight into the quality and the decomposition condition of the soil (Wan et al, 2015), and it determines whether nitrogen will be mineralized or temporarily bound or immobilized during decomposition by soil microorganisms (MANMH, 2006). The C/N ratio is treated mainly as an indicator of qualitative conditions of soil organic matter as fresh or decomposed, rather than as a quantitative measure of organic matter mineralization"
+        },
+        {
+          "p": "(Ostrowska and Porebska, 2015) and it can be substrate quality for soil microorganism growth (Wan et al, 2015). The soil C/N ratio can be reflected the quality of organic matter as a substrate for microorganisms (Sloot et al, 2022), as microbial growth on availability of balanced supply of carbon and nitrogen (Wan et al, 2015)."
+        },
+        {
+          "p": "The results of the C/N ratio values of the soil samples in 2026, range between approximately 7 to 14, with most samples showing the moderate values. This indicates that the organic matter is moderately decomposed and also there can be a balanced relationship between carbon and nitrogen, which supports stable microbial activity and nutrient cycle (Li et al, 2022)."
+        },
+        {
+          "p": "Organic substrates with a C/N ratio 1-15 promote rapid mineralization, resulting in the release of nitrogen in forms for plant uptake (Sloot et, 2022) and lower C/N ratios are associated with faster nitrogen release, as excess nitrogen is not required by microorganisms for their growth (Brust, 2019). In contrast, substrate the higher C/N ratio (>35) lead to microbial immobilization (Brust, 2019), where microorganisms consume available nitrogen from the soil to decompose carbon-rich material, thereby reducing nitrogen availability for plants (Brust, 2019). A ratio of 20–30 results in transition of mineralization and immobilization (Brust, 2019). According to that, C/N results for PK140 soil dataset in 2026, indicate the low range of C/N ratio across all soil samples. The low C/N ratio results in rapid mineralization in Nitrogen."
+        },
+        {
+          "p": "When comparing with the PK140 dataset 2026 with 2001, the total carbon and nitrogen in both years have decreased continuously from upper layer to bottom, indicating a progressive decline of soil nutrient towards the soil depth. Since both graphs shows the similar trends across the soil depth, there can be identified no major alterations of total carbon and nitrogen for the past 25years. The C/N ratio of both 2001 and 2026, remain within a relatively low to moderate range, indicating organic matter that is moderately decomposed and conditions that favour nitrogen mineralization rather than nitrogen immobilization. When consider the loss of ignition for both 2001 and 2026 shows the continuous decrease as mentioned former in the Figure 43, revealing a distribution pattern of organic pattern remained stable for the past 25 years. Nevertheless, the result shows the organic matter of 2001 is slightly higher than 2026, indicating minor reduction of organic matter in 2026 and this can be a result of a long-term decline of a soil."
+        },
+        {
+          "p": "In conclusion, the carbon and nitrogen analysis reveals a clear decreasing pattern of soil quality from PK140_1 to PK140_5, in total carbon, total nitrogen, organic carbon, loss of ignition, and soil organic matter in both 2001 and 2026 datasets. These are indicating the vivid reduction of"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/117.webp",
+          "page": 117,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 117 — 4 PK140 A"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/118.webp",
+          "page": 118,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 118 — 4 PK140 A"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/119.webp",
+          "page": 119,
+          "width": 995,
+          "height": 1554,
+          "alt": "Report page 119 — 4 PK140 A"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/120.webp",
+          "page": 120,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 120 — Table 33. Historical 2001 concentrations of oxalate-extractable (_o) and dithionite-extractable (_d) pedogenic"
+        },
+        {
+          "p": "Table 33 shows the concentrations of oxalate-extractable (_o) and dithionite-extractable (_d) pedogenic oxides in the year 2001. Because the soil samples were stored in a box for 25 years rather than remaining in a natural field environment, the data tracks chemical aging artifacts rather than natural soil pedogenesis. Comparison with the 2001 data (Fig. 51) showed that Fe_d and Al_d, as well as the Fe_o/Fe_d and Al_o/Al_d ratios, are very similar after more than 20 years of storage. This suggests that the pools of pedogenic Fe and Al oxides have remained generally stable. However, relative to 2001, Fe_o, Al_o and Si_o are systematically lower and Fe_o/Fe_d and Al_o/Al_d ratios decreased. For example, PK140_2 saw an increase in Feo from 13.68 mg/g to 15.34 mg/g, pushing its ratio from 0.38 to 0.45. This pattern is consistent with gradual ageing and crystallisation of initially short‑range‑ordered Fe/Al phases during storage, which caused the oxalate-extractable iron levels to climb by 2026 (Bartlett & James 1980)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/122.webp",
+          "page": 122,
+          "width": 1014,
+          "height": 1546,
+          "alt": "Report page 122 — Fig.51. Comparison of historical (2001) and current (2026) concentrations of dithionite-extractable and oxalate-"
+        }
+      ]
+    },
+    {
+      "title": "5 PK148",
+      "blocks": [
+        {
+          "plate": "/files/research/bhutan-soils/123.webp",
+          "page": 123,
+          "width": 996,
+          "height": 1550,
+          "alt": "Report page 123 — Table 34. Sub-fraction particle size distribution (%) for PK 148 horizons (2026). cS = coarse sand; mS"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/124.webp",
+          "page": 124,
+          "width": 994,
+          "height": 1554,
+          "alt": "Report page 124 — Table 35. Total sand, silt and clay fractions (%), their sum (%) and quality control (QC) status for PK"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/125.webp",
+          "page": 125,
+          "width": 1059,
+          "height": 1554,
+          "alt": "Report page 125 — Table 36. Total sand, silt and clay fractions (%), their texture class according to FAO/WRB and USDA."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/126.webp",
+          "page": 126,
+          "width": 1059,
+          "height": 1560,
+          "alt": "Report page 126 — 5 PK148"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/127.webp",
+          "page": 127,
+          "width": 993,
+          "height": 1544,
+          "alt": "Report page 127 — Fig. 52. Depth function of sand, silt and clay fractions for PK 148, comparing 2001 data (dashed lines)"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/128.webp",
+          "page": 128,
+          "width": 994,
+          "height": 1536,
+          "alt": "Report page 128 — Fig. 53. Cumulative grain size curves for PK 148 horizons: 2001 (dashed lines) vs 2026 (solid lines)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/129.webp",
+          "page": 129,
+          "width": 996,
+          "height": 1544,
+          "alt": "Report page 129 — Fig. 54. FAO/WRB texture triangle for PK148 horizons. Colored polygons represent texture classes."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/130.webp",
+          "page": 130,
+          "width": 1078,
+          "height": 1640,
+          "alt": "Report page 130 — Table 38. Step by step calculation of particle size fractions for sample PK 148_1 of horizon Ah (2026)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/131.webp",
+          "page": 131,
+          "width": 1078,
+          "height": 1560,
+          "alt": "Report page 131 — Table 39. Raw sedimentation data with crucible numbers, net weights (g) and sample numbers for PK"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/132.webp",
+          "page": 132,
+          "width": 1052,
+          "height": 1560,
+          "alt": "Report page 132 — Table 40. Raw sieve data with net weights (g), sample numbers and sieve numbers for PK 148 horizons"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/133.webp",
+          "page": 133,
+          "width": 1000,
+          "height": 1565,
+          "alt": "Report page 133 — 5 PK148"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/134.webp",
+          "page": 134,
+          "width": 1030,
+          "height": 1558,
+          "alt": "Report page 134 — Table 41. Raw data and gravimetric measurements, soil water content values (2026) for all samples"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/135.webp",
+          "page": 135,
+          "width": 1020,
+          "height": 1559,
+          "alt": "Report page 135 — Figure 55. Vertical distribution of mean soil water content (%) along the soil profile."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/136.webp",
+          "page": 136,
+          "width": 999,
+          "height": 1560,
+          "alt": "Report page 136 — Table 42: Mean pH1M KCl values of soil samples with replicate measurements, standard deviations, and classification according"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/137.webp",
+          "page": 137,
+          "width": 1061,
+          "height": 1557,
+          "alt": "Report page 137 — Table 43: Temporal pH change in PK 148 samples (2001–2026). Table prepared by Akib Hasan."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/138.webp",
+          "page": 138,
+          "width": 1053,
+          "height": 1562,
+          "alt": "Report page 138 — Table 45: CEC Analysis results; Concentrations have the unit cmolc kg-1"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/139.webp",
+          "page": 139,
+          "width": 1036,
+          "height": 1559,
+          "alt": "Report page 139 — Fig 57: CEC of individual cations in cmolc kg-1, compared between 2001 (square) and 2026 (rhombus) data."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/140.webp",
+          "page": 140,
+          "width": 1000,
+          "height": 1510,
+          "alt": "Report page 140 — Fig 58: Base saturation and CEC comparison between 2001 (square) and 2026 (rhombus) data. Total CEC is"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/141.webp",
+          "page": 141,
+          "width": 1003,
+          "height": 1559,
+          "alt": "Report page 141 — Table 46: Results of the 2026 C/N Analysis. Marius Sorgenfrei"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/142.webp",
+          "page": 142,
+          "width": 1023,
+          "height": 1512,
+          "alt": "Report page 142 — Fig. 60: PK 148 organic matter percentage from 2026. Marius Sorgenfrei"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/143.webp",
+          "page": 143,
+          "width": 1011,
+          "height": 1559,
+          "alt": "Report page 143 — Fig. 62: Comparison of PK 148 C/N ratio between 2001 and 2026. Marius Sorgenfrei"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/144.webp",
+          "page": 144,
+          "width": 1001,
+          "height": 1558,
+          "alt": "Report page 144 — Table 47: Soil pH1M KCl and plant-available nutrient concentrations (Ca, K, Mg, Na, P) for PK 148 samples and test soil. Table"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/145.webp",
+          "page": 145,
+          "width": 998,
+          "height": 1492,
+          "alt": "Report page 145 — Figure 63: Oxalate-extractable and dithionite-extractable Fe in profile 148 for 2001 and 2026."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/146.webp",
+          "page": 146,
+          "width": 998,
+          "height": 1554,
+          "alt": "Report page 146 — Figure 64: Oxalate-extractable and dithionite-extractable Al in profile 148 for 2001 and 2026."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/147.webp",
+          "page": 147,
+          "width": 999,
+          "height": 1554,
+          "alt": "Report page 147 — Figure 65: Oxalate-extractable and dithionite-extractable Mn in profile 148 for 2026. No Mn"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/148.webp",
+          "page": 148,
+          "width": 999,
+          "height": 1558,
+          "alt": "Report page 148 — Table 48: Results pedogenic oxides."
+        },
+        {
+          "heading": "5.2 Interpretation"
+        },
+        {
+          "heading": "5.2.1 Particle Size Analysis"
+        },
+        {
+          "p": "Tayeba Tahsin Nawar"
+        },
+        {
+          "p": "The pronounced differences in particle size distribution between the 2001 and 2026 datasets, particularly the large decline in clay fraction and corresponding increase in silt fractions across all horizons are unlikely to reflect genuine pedogenic change over the approximately 25-year interval. Instead, the most probable explanation lies in the analytical process and history of the samples themselves. The 2026 analysis was performed on archived material from the original 2001 field campaign, stored over more than two decades. Long-term storage of air-dried soil in sealed containers can promote aggregate cementation through re-precipitation of pedogenic oxides, carbonates, or organic compounds at particle surfaces, effectively binding clay-sized particles into larger aggregates that behave as silt- or sand-sized units during dispersion and sedimentation analysis (Churchman & Tate 1987; Legros 1993; Blume et al. 2011). If these secondary aggregates were not fully broken down prior to analysis despite the standard 16-hour sodium-pyrophosphate dispersion applied here (Schmidt & Bäumler 2025), a fraction of the fine clay would have been measured as coarser silt, producing exactly the pattern observed - an apparent silt enrichment and clay depletion, most severe in the organically rich and oxide-rich upper horizons (Ah, Bv) where cementation potential is greatest (Schwertmann & Taylor 1989; Kaiser & Guggenberger 2003). A secondary contributing factor may be differences in pretreatment between the two analytical campaigns. The 2001 analysis was likely conducted shortly after sampling on fresh or recently air-dried material, whereas the 2026 material required re-dispersion after prolonged storage. Oxidation of organic matter during storage can alter the surface chemistry of clay minerals, reducing their ability to separate and making complete dispersion more difficult to achieve even with chemical dispersants (Tisdall & Oades 1982; Oades 1984). The Ah horizon, which had the highest organic carbon content (Corg 5.07% in 2001), shows the largest discrepancy, consistent with this mechanism."
+        },
+        {
+          "p": "The 3C parent material horizon, by contrast, shows the no change in texture class. This is consistent with its lower clay content, minimal organic matter, and coarser texture, all of which reduce the potential for cementation and aggregate re-formation during storage (Brady & Weil 2017; Blume et al. 2011)."
+        },
+        {
+          "p": "These findings highlight a well-recognized methodological challenge in archive-based soil studies: stored samples may require more intensive dispersion pre-treatment such as extended ultrasonic treatment, H₂O₂ oxidation, or repeated dispersion cycles than freshly collected material to achieve equivalent disaggregation (Buurman et al. 1997; Lucke & Schmidt 2016). For comparative purposes, the textural data from both campaigns should therefore be interpreted with caution, and the 2001 results, obtained from fresh samples under standard conditions, are likely to be the more reliable representation of the actual in-situ particle size distribution of the PK 148 profile (Scheffer & Schachtschabel 2018)."
+        },
+        {
+          "heading": "5.2.2 Water Content interpretation"
+        },
+        {
+          "p": "Tayeba Tahsin Nawar"
+        },
+        {
+          "p": "The consistent decrease in gravimetric water content from the topsoil to the parent material horizon reflects the expected depth gradient in hygroscopic moisture retention, which is primarily controlled by organic matter content and, to a lesser extent, clay content and specific surface area of the fine earth fraction (Hillel 1998; Jury & Horton 2004)."
+        },
+        {
+          "p": "The Ah horizon shows the highest water content (2.915%), consistent with its elevated organic carbon content of 5.07% recorded in 2001. Soil organic matter carries many hydrophilic functional groups, particularly carboxyl, hydroxyl, and phenolic groups that strongly adsorb water molecules even under air-dry conditions (Sollins et al. 1996; Rawls et al. 2003). These groups retain a film of hygroscopic water that is only released upon heating to 105°C, explaining the relatively high mass loss observed (Gardner 1986; Schmidt & Bäumler 2025)."
+        },
+        {
+          "p": "The Bv horizon (2.51%) retains moderately elevated water content relative to the deeper horizons. Although organic matter decreases substantially compared to the Ah, the Bv is characterized by active pedogenic oxide formation with dithionite-soluble iron (Fed) of 27.3 mg g⁻¹ in 2001 which contributes to micro aggregation and provides additional surface area for hygroscopic water retention (Schwertmann & Taylor 1989; Kaiser & Guggenberger 2003). The transition through the Btv and 2B horizons (1.455% and 0.985%) reflects the progressive decline in both organic matter and pedogenic oxide activity, with correspondingly lower specific surface areas available for water adsorption (Hillel 1998; Scheffer & Schachtschabel 2018)."
+        },
+        {
+          "p": "The 3C parent material horizon shows the lowest water content (0.420%, single replicate). This is consistent with its loam texture, very low organic carbon (0.20% in 2001), and its origin as minimally weathered parent material with limited reactive surface area (Brady & Weil 2017; Blume et al. 2011). The data entry error in PK 148_5 replicate B, where the oven-dried weight was recorded as greater than the air-dry weight, is most likely a transcription error in the lab notebook or data entry sheet. Heating to 105°C cannot increase sample mass; the only physically plausible outcomes are mass loss through water evaporation or, in extreme cases, no change (Klute, 1986; Gardner, 1986). Given this uncertainty, the 3C water content should be treated with caution, and the analysis is recommended for repetition with fresh subsampling."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/151.webp",
+          "page": 151,
+          "width": 1001,
+          "height": 1558,
+          "alt": "Report page 151 — Figure 67: Temporal change in soil pH (2001–2026) by horizon. Figure prepared by Akib Hasan. Blue bars represent 2001"
+        },
+        {
+          "p": "Acidifying processes at the surface, such as atmospheric deposition, organic matter decomposition, or ammonium-based fertilization, release H⁺ and displace Ca²⁺, Mg²⁺, and K⁺ from exchange sites (Blake & Goulding 2002). If these processes occurred in the field prior to sampling, the displaced base cations may have been leached downward, potentially accumulating in deeper horizons where they could cause alkalinization (Amelung et al. 2022). The observed pH values place the PK 148 soils within the acidophilic microbial community cluster (below pH 5.2) identified by Lebron et al. (2025) in their analysis of European topsoils. According to these authors, optimum microbial diversity occurs between pH 6 and 7, while the pH range below 5.2 is associated with specialized acidophilic microbial communities. This suggests that microbial activity and associated nutrient cycling processes may be constrained in the PK 148 soils."
+        },
+        {
+          "p": "The subsurface horizons demonstrated higher pH values compared to surface horizons in both 2001 and 2026. This disparity could be explained by greater incorporation of organic matter in surface horizons. Organic matter possesses buffering capacity, which can contribute to lower pH values in surface soils (Singh et al. 2025). Alternatively, the subsurface alkalinization could reflect the dissolution of carbonates in deeper layers, which would release Ca²⁺ and Mg²⁺ and consume H⁺. In the PK 148 profile, the highest pH (4.45) and highest Ca concentration (205 mg/kg) (Table 47) both occur in the deepest horizon (3C), which may indicate either carbonate influence or long-term accumulation of bases leached from above. At pH values below 5.0, the solubility of aluminium increases substantially, leading to potential Al³⁺ toxicity (Chen & Huang 2024). This is particularly relevant for the PK 148 soils, where mean pH values as low as 4.28 create conditions favourable for aluminium mobilization."
+        },
+        {
+          "p": "What the Changes Suggest About Soil Processes"
+        },
+        {
+          "p": "The relatively small magnitude of pH change observed in stored samples over 25 years suggests that the PK 148 soils may be approaching a steady state with respect to acidification. If the measured changes reflect field processes that occurred prior to sampling (rather than storage artifacts), and if surface acidification were to continue at the observed rate of -0.0032 pH units per year, the Ah horizon pH would decrease from 4.28 to approximately 4.20 by 2051, a change of only 0.08 units over another 25 years. While this change is small, cumulative acidification over decades can significantly impact nutrient availability and aluminium solubility (Blake & Goulding 2002)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/153.webp",
+          "page": 153,
+          "width": 1000,
+          "height": 1558,
+          "alt": "Report page 153 — Table 50: Summary of temporal pH changes in PK 148 samples (2001–2026). Table prepared by Akib Hasan."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/154.webp",
+          "page": 154,
+          "width": 1002,
+          "height": 1558,
+          "alt": "Report page 154 — 5 PK148"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/155.webp",
+          "page": 155,
+          "width": 1001,
+          "height": 1558,
+          "alt": "Report page 155 — 5 PK148"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/156.webp",
+          "page": 156,
+          "width": 999,
+          "height": 1563,
+          "alt": "Report page 156 — Figure 68: Depth distribution of plant-available nutrients (Ca, K, Mg, Na, P) in the PK 148 soil profile. Figure prepared by"
+        },
+        {
+          "p": "The increasing concentrations of P observed at the surface, followed by rapid decrease with depth, is primarily a result of surface accumulation and limited illuviation (Singh et al. 2025)."
+        },
+        {
+          "p": "Calcium and Magnesium Deficiencies"
+        },
+        {
+          "p": "Calcium (150–205 mg/kg) and magnesium (36–55 mg/kg) concentrations are deficient throughout the PK 148 samples (Table 47; Figure 68). The recommended exchangeable Ca level is approximately 7.5 cmolc/kg (approximately 300 mg/kg) for optimal growth of most crops (Yost & Uchida, 2000). Similarly, magnesium sufficiency thresholds are typically >60 mg/kg (Amelung et al. 2022)."
+        },
+        {
+          "p": "At low pH, exchangeable Al³⁺ and H⁺ dominate the cation exchange complex, displacing Ca²⁺ and Mg²⁺ and rendering them susceptible to leaching (Amelung et al. 2022). This may help explain the low concentrations observed across all samples. Although Al toxicity is often considered the central problem of soil acidity, Ca deficiency also occurs very often, especially in acid-weathered soils in tropical and subtropical regions (Sanchez, 2019)."
+        },
+        {
+          "p": "Calcium deficiency impairs cell membrane permeability, causing leakage; leaf senescence and abscission are also affected by low Ca (Mengel & Kirkby 1979). The low Ca concentrations observed in the PK 148 samples (150–205 mg/kg) are well below the recommended levels, indicating that Ca deficiency is likely a significant constraint for plant growth."
+        },
+        {
+          "p": "The accumulation of CaCO₃ with increasing depth may be attributable to illuvial processes involving both CaCO₃ and clay minerals (Reddy & Naidu 2016). In the PK 148 samples, the slightly higher Ca in PK 148/5 (205 mg/kg) compared to PK 148/3 (150 mg/kg) could reflect such illuvial accumulation or differences in parent material."
+        },
+        {
+          "p": "Potassium Deficiency"
+        },
+        {
+          "p": "Potassium shows surface enrichment (148 mg/kg) with a sharp decrease to deficient levels in other samples (55–79 mg/kg) (Table 47; Figure 68). The sufficiency threshold for K is typically 120–400 mg/kg (Amelung et al. 2022). The decrease in available K with depth could result from release of readily available potassium from organic residues (mainly in surface horizons) and upward migration of potassium due to capillary rise of groundwater (Sharma & Kumar 2003). The surface enrichment observed in PK 148/1 (148 mg/kg) may reflect:"
+        },
+        {
+          "p": "• Organic matter decomposition releasing K⁺ at the surface"
+        },
+        {
+          "p": "• Plant uptake and recycling (roots take up K from depth, return it to surface via litter)"
+        },
+        {
+          "p": "• Limited leaching of K compared to Ca and Mg"
+        },
+        {
+          "p": "However, even the surface sample (148 mg/kg) is only marginally sufficient, and the remaining samples are clearly deficient. Reza et al. (2014) conducted a comprehensive study that elucidated a positive correlation between the prevalence of potassium-bearing minerals (mica, illite, and feldspar) within the silt and clay fractions of soil and bioavailability of potassium. The low K concentrations in the PK 148 samples may suggest that these soils are either derived from K-poor parent materials or have been extensively weathered, depleting their K-bearing mineral reserves."
+        },
+        {
+          "p": "In previous studies, potassium has exhibited a significant negative correlation with sand (r = -0.39; p ≤ 0.05) , likely due to the predominance of quartz, a mineral with negligible potassium retention capacity, in the sand fraction (Supriya et al. 2019). If the PK 148 soils have a sandy texture, this may therefore contribute to their low K status."
+        },
+        {
+          "p": "Sodium Status"
+        },
+        {
+          "p": "Sodium concentrations in the PK 148 samples range from 83 to 108 mg/kg (Table 47; Figure 68), which are moderate and not indicative of salinity or sodicity concerns (thresholds for sodicity typically >500 mg/kg exchangeable Na) (Havlin et al. 2017). Sodium is not an essential nutrient for most plants but can become problematic at high concentrations (Amelung et al. 2022). The moderate Na levels observed suggest that salinity is not a constraint in these soils."
+        },
+        {
+          "p": "Relationship Between pH and Nutrient Availability"
+        },
+        {
+          "p": "The strong correlation between low pH and nutrient deficiencies in the PK 148 samples is consistent with the role of pH as the \"master variable\" controlling soil fertility (Barrow & Hartemink 2023). Table 51 illustrates the relationship between pH and nutrient availability in the PK 148 soils. Soil texture, mineralogy, and initial organic matter content, characteristic of a specific soil type, fundamentally influence water infiltration, aeration, and microbial activity, which in turn govern nutrient mineralization and translocation (Adekiya et al. 2024). Superimposed upon these edaphic factors, management practices directly alter the distribution of organic matter and, consequently, nutrient pools across soil horizons (De Araujo et al. 2025)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/159.webp",
+          "page": 159,
+          "width": 1002,
+          "height": 1560,
+          "alt": "Report page 159 — Table 51: Relationship between pH and nutrient availability in PK 148 samples. Table prepared by Akib Hasan. Optimal ranges"
+        },
+        {
+          "heading": "5.2.7 Pedogenic oxides of Fe, Mn, Al and Si"
+        },
+        {
+          "p": "Jonas Scholz"
+        },
+        {
+          "p": "Mn was not included in the temporal comparison because no data were available for 2001. The comparison therefore focuses on Fe and Al. In both years, Fe_o and Fe_d show their highest values in the Bv horizon and decrease towards Btv, 2B and 3C. Al_o and Al_d show the same general tendency. This indicates that the vertical structure of the profile remained largely stable between 2001 and 2026. The ratios support this pattern. Fe_o/Fe_d is highest in the Bv horizon and decreases towards the deeper horizons in both years. This suggests that the upper subsoil contains a relatively larger proportion of poorly crystalline Fe forms than the deeper substrate (Blume and Schwertmann 1969). The Al_o/Al_d ratio shows the same general tendency, with higher values in the upper and middle part of the profile and the lowest values in 3C. This is consistent with a stronger pedogenic alteration in the upper subsoil than in the deeper material. The oxide pattern is also relevant for soil fertility. Pedogenic Fe and Al oxides provide reactive surfaces for phosphate sorption, so higher Fe_o, Fe_d, Al_o and Al_d contents indicate a higher potential for P retention (Wiriyakitnateekul et al. 2005). In PK 148, these fractions are higher in Ah, Bv and Btv than in 2B and 3C. This suggests that phosphate sorption is likely stronger in the upper and middle part of the profile than in the deeper substrate. Since this relationship was shown for Thai soils, it should be treated here as a general functional indication rather than a direct site-specific proof (Wiriyakitnateekul et al. 2005)."
+        },
+        {
+          "p": "The differences between 2001 and 2026 mainly affect the absolute values. Al_o and Al_d are lower in 2026 in all horizons, whereas Fe shows a less uniform pattern. Fe_o is lower in most horizons in 2026, but Fe_d does not show one consistent trend across the whole profile. The Fe_o/Fe_d ratios are mostly lower in 2026, while the Al_o/Al_d ratios remain broadly similar. These differences are more consistent with storage-related changes in extractability than with renewed soil formation. Oxalate-extractable Al and Fe can decrease during storage of air-dried forest soils (Jersak et al. 1992). Dried and stored samples also differ chemically from continuously moist soils, so archived samples should not be treated as unchanged field material (Bartlett and James 1980). Long-term comparisons therefore require caution (Blake et al. 2000). At the same time, drying effects are not necessarily uniform, because air-drying can also increase oxalate- and dithionite-extractable Fe while leaving extractable Al nearly unchanged (Qiu and McComb 2002)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/161.webp",
+          "page": 161,
+          "width": 997,
+          "height": 1558,
+          "alt": "Report page 161 — 5 PK148"
+        }
+      ]
+    },
+    {
+      "title": "6 General interpretation",
+      "blocks": [
+        {
+          "plate": "/files/research/bhutan-soils/162.webp",
+          "page": 162,
+          "width": 1228,
+          "height": 1555,
+          "alt": "Report page 162 — 6 General interpretation"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/163.webp",
+          "page": 163,
+          "width": 1228,
+          "height": 1565,
+          "alt": "Report page 163 — 6 General interpretation"
+        },
+        {
+          "figure": 1,
+          "caption": "Fig. 69 Clay Distribution of all three analyzed profiles in 2001 (red) and 2026 (blue) in PK 140, PK148 and PT039"
+        },
+        {
+          "p": "In contrast, PK140 shows a more heterogeneous development (Figs. 69 - 72). Sand and silt fractions do not change uniformly but instead vary considerably between horizons. Clay contents, however, decrease continuously throughout the profile (Figs. 71 and 72). The strongest deviation occurs in horizon 2B2, where silt contents decrease drastically compared to the 2001 dataset (Fig. 72). At the same time, this horizon also exhibits very low mass recovery values (Fig. 73), indicating considerable analytical uncertainty. Despite these irregularities, the profile still shows the typical transition from silt-rich topsoil horizons to more clay-rich subsoil material (Figs. 70 and 71). Such vertical texture gradients are common in differentiated mineral soils and may reflect clay translocation processes or lithological discontinuities within the parent material (Arbeitskreis für Bodensystematik der Deutschen Bodenkundlichen Gesellschaft)."
+        },
+        {
+          "p": "PT039 again shows a different pattern. In the upper two horizons, sand contents decrease strongly compared to 2001, whereas deeper horizons show increasing sand contents (Figs. 70 and 72). At the same time, both silt and clay fractions decrease in nearly all horizons (Figs. 70 - 72). The deeper horizons therefore become strongly sand-dominated in the 2026 dataset. Nevertheless, the general depth trend remains preserved, with finer-textured upper horizons and coarse-textured subsoil material still clearly distinguishable (Figs. 69 - 72). Strong textural contrasts of this type are commonly associated with lithological discontinuities or changes in"
+        },
+        {
+          "p": "parent material (Arbeitskreis für Bodensystematik der Deutschen Bodenkundlichen Gesellschaft 2024)."
+        },
+        {
+          "figure": 2,
+          "caption": "Fig. 70 Changes in particle size contents between 2001 and 2026 in the three profiles PK140, PK148, and PT039"
+        },
+        {
+          "p": "The delta plots clearly show that finer fractions frequently decrease, whereas coarser fractions increase relatively (Fig. 69). This pattern is pedologically important because actual soil-forming processes capable of changing particle-size distributions, such as clay translocation, weathering, or neoformation of clay minerals, require active water movement and ongoing pedogenesis (Hillel 2004; Blume et al. 2018). Under dry laboratory storage conditions, such major textural changes within only 25 years appear unlikely."
+        },
+        {
+          "p": "Therefore, the observed differences are more likely related to analytical and methodological effects than to actual transformations of the soil material itself. One possible explanation is incomplete dispersion during particle-size analysis. During long-term dry storage, stable microaggregates and organo-mineral associations may develop within soil samples (Tisdall & Oades 1982). If these aggregates are not fully dispersed during pretreatment, clay-sized particles may behave like larger silt-sized particles during sedimentation analysis (Gee & Or 2002). This mechanism could explain the systematic decrease in clay fractions together with simultaneous increases in coarser fractions observed in several horizons."
+        },
+        {
+          "figure": 3,
+          "caption": "Fig. 71 Silt Distribution of all three analyzed profiles in 2001 (red) and 2026 (blue) in PK 140, PK148 and PT039"
+        },
+        {
+          "figure": 4,
+          "caption": "Fig 72. Sand Distribution of all three analyzed profiles in 2001 (red) and 2026 (blue) in PK 140, PK148 and PT039"
+        },
+        {
+          "p": "This interpretation is additionally supported by the quality-control data (Fig. 73). The largest deviations between 2001 and 2026 predominantly occur in horizons with poor mass recovery values. Several samples fall clearly outside the acceptable tolerance range of 95–105 %,"
+        },
+        {
+          "p": "indicating substantial material losses during wet sieving or sedimentation. Such losses commonly affect fine fractions like clay and silt more strongly than coarse particles (Gee & Or 2002)."
+        },
+        {
+          "figure": 5,
+          "caption": "Fig. 73 Mass Recovery in the three analyzed soil profiles PK140, PK148, and PT039, according to the 5 % quality rule, shown as dotted line at 95 %"
+        },
+        {
+          "p": "Overall, the results suggest that long-term dry storage did not fundamentally alter the original textural architecture of the soils. Instead, the observed differences between 2001 and 2026 are more likely caused by changes in aggregate stability, dispersion behaviour, and analytical uncertainty during particle-size analysis. Nevertheless, the preserved vertical texture patterns in all profiles (Figs. 69, 71, and 72) indicate that archived soil samples can still provide valuable information for long-term comparative studies when quality-control parameters are critically considered."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/168.webp",
+          "page": 168,
+          "width": 1000,
+          "height": 1556,
+          "alt": "Report page 168 — Table 53: Mean water content in % of the samples PK 140A, PK 148 and PT 039. Created by: Büchner, F. 2026."
+        },
+        {
+          "figure": 6,
+          "caption": "Figure 74: Horizontal variation in residual gravimetric water content of PK 140A, PK 148 and PT 039. Created by: Khalil, I. 2026."
+        },
+        {
+          "p": "There are significant differences in water content among the profiles (s. Fig. 74). Profile PK 140A has the highest overall values up to 4.01 %, followed by PK 148 up to 2.92 %, while PT 039 up to 2.17 % has the lowest water content. These differences are closely related to soil texture and the respective soil types."
+        },
+        {
+          "p": "PK 140A is classified as Cambisol and exhibits relatively high water content. This can be explained by the high proportions of fine soil fractions, such as silt up to 64.94 % and clay up to 47.98 %, which can efficiently store water due to their large specific surface area. In addition, stable soil aggregates promote water retention."
+        },
+        {
+          "p": "The PK 148 profile is a Luvisol soil. The water content can be attributed to the clay displacement typical of Luvisol soils. Leaching processes cause fine clay particles to migrate from the upper to the lower horizons, resulting in differences in water-holding capacity between the horizons. At the same time, the profile exhibits layer changes, which can lead to additional variations in hydraulic properties within the profile. Furthermore, some soil aggregates can also be found here."
+        },
+        {
+          "p": "PT 039 is a Cambisol and has the lowest water content, particularly in the deeper 2C (IICv) horizons, at 0.28 %. This is due to the higher sand content, which is characteristic of lower water-holding capacity. Sand-rich soils predominantly have coarse pores, causing water to drain quickly and limiting the amount that can be stored for plant use."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/170.webp",
+          "page": 170,
+          "width": 1000,
+          "height": 1558,
+          "alt": "Report page 170 — Table 54: pH value of the samplings of PT 039, PK 148 and PK 140A of 2001 and 2026 and"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/171.webp",
+          "page": 171,
+          "width": 1001,
+          "height": 1565,
+          "alt": "Report page 171 — 6 General interpretation"
+        },
+        {
+          "p": "chemical weathering processes contribute to further soil acidification (Amelung et al. 2018). The results show a typical vertical distribution of pH values, with an increase in pH in deeper horizons. The topsoils exhibit the lowest pH values due to higher organic matter content. During the decomposition of organic matter, protons are released. At the same time, basic cations are leached out, thereby intensifying acidification processes, particularly in the topsoil. With increasing depth, the organic matter content decreases (s. chapter 6.5), while the proportion of weathering-resistant minerals likely increases. Particularly in the parent materials, primary minerals and carbonate-containing components can contribute to buffering and thus cause higher pH values (Amelung et al. 2018; Zhang et al. 2019)."
+        },
+        {
+          "p": "In particular, the PK 140A profile deviates from this general trend in some parts. There, the deepest horizon (3C3) continues to show comparatively low pH values of 4.21 despite its proximity to the parent material (s. Table 54). This could be due to a parent material that has already been heavily decalcified or to differing lithological properties resulting from the change in layers."
+        },
+        {
+          "p": "Soil acidification caused by pedogenic processes has a direct impact on soil fertility. In highly acidic soils, the availability of essential plant nutrients is limited, as phosphorus, in particular, becomes increasingly bound to iron and aluminum oxides (s. chapter 6.6). At the same time, the mobility of aluminum ions increases, which can cause potentially toxic effects on plant roots. If the soil pH value is below 4.5, phytotoxic Al³⁺ can form, which depletes the soil of exchangeable nutrient cations (Amelung et al. 2018). This pH value below 4.5 was reached in any of the 2026 samples except for PT 039 2B (IIBv), PT 039 2CB (IIBv-Cv) and PT 039 2C (IICv). Therefore, aluminum toxicity must be considered. Furthermore, the low pH values, which were already low in 2001 and have fallen even further in most cases, would continue to have negatively affect the activity of soil microorganisms, thereby reducing the mineralization of organic matter and the release of nutrients (Amelung et al. 2018). Overall, the soils studied exhibit low natural fertility in terms of pH value and would require measures such as liming if used for agricultural purposes."
+        },
+        {
+          "p": "A comparison of the measured values from 2001 and 2026 shows, for the most part, a slight decrease in pH values (s. Figure 6, 29 and table 42). The differences range from ± 0.04 to 0.25 pH units. No consistent pattern of pH value change across all soils could be identified from the data. However, profile PT 039 shows a uniform decrease of approximately - 0.21 to - 0.24 pH units across all horizons (s. Table 54). There are the highest pH values changes between the data from 2001 to 2026. In contrast to PT 039, the observed variation patterns for PK 140A"
+        },
+        {
+          "p": "(± 0.08 - 0.25) and PK 148 (± 0.04 - 0.16) are significantly more irregular, and the changes between the data from 2001 to 2026 are smaller than those for soil profile PT 039 (s. Table 54). In general, they can still be considered minor, as they largely remain within the same pH ranges as AG Boden 2024, which are classified these pH values as strongly to moderately acidic. The lowest pH value changes between 2001 and 2026 were by PK 148. There, the deviation from the 2001 pH value was no more than 0.16 pH units. The absence of a clear depth dependent variation suggests that natural pedogenic processes are not the cause of these changes. Under natural conditions, horizon-specific changes would be expected as a result of varying intensities of weathering, humus accumulation, or material migration. In archived soils, possible causes include the redistribution of exchangeable cations, slow equilibration of adsorption-desorption reactions, changes in ionic solution, especially in pH measurements in electrolyte solutions such as 1 M KCl (Blume et al. 2010; Amelung et al. 2018). These processes can result to systematic shifts without altering the relative differences between horizons."
+        },
+        {
+          "p": "Despite relatively slight shifts between 2001 and 2026 in the absolute soil pH values, both datasets continue to show consistently strongly to moderately acidic conditions. As a result, low pH values can remain relatively stable over very long periods, even in the absence of further active natural acidification. Without targeted measures such as liming, strongly acidic soils can remain in this state for decades, as the analysis showed. The relatively consistently low pH values across all horizons in both datasets thus reflect the long-term stable chemical characteristics of highly acidified soils."
+        },
+        {
+          "p": "Even though there has been an overall decline in pH values, there are some deviations from the general trend. Of particular note are horizons with positive ∆ pH values, such as PK 148 Btv (+ 0.04), PK 148 2B (+ 0.09), PK 148 3C (+ 0.16), and PK 140 3C3 (+ 0.10) (s. Table 54). These horizons are predominantly located in deeper, less weathered sections of the profile. There, the slow release of basic cations from primary minerals can contribute to a slight increase in the pH value (Zhang et al. 2019). Since external influences can be excluded, these deviations are likely additionally attributable to analytical uncertainties, sample heterogeneity or storage-related chemical redistributions."
+        },
+        {
+          "p": "Overall, the differences observed between 2001 and 2026 are relatively small, as the pH values remain within the same pH classification ranges as those reported by AG Boden 2024. The fundamental pedogenic and functional gradients within the profiles remain intact despite the shift in absolute pH values. This suggests that the data continue to be meaningful in terms of soil formation and soil fertility."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/174.webp",
+          "page": 174,
+          "width": 1000,
+          "height": 1558,
+          "alt": "Report page 174 — 6 General interpretation"
+        },
+        {
+          "p": "for all samples (s. chapter 6.1 and 6.3), with only organic matter being higher than expected for this CECeff. Only PK 140 consists of comparably low sand fraction values, correlating to its different behavior regarding CECeff to depth proportionality, possibly attributable to clay translocation."
+        },
+        {
+          "p": "Consistent in every soil is a high concentration of aluminum and calcium, with aluminum being the biggest proportion in PK 148, accounting for over 50% of total CECeff in all horizons and even 75% or 2.45 cmolc * kg-1 in H2. PK 140 shows a more balanced occurrence of aluminum and calcium while also showing disproportionally high values of magnesium in comparison to both PT 039 and PK 148. PT 039 is most abundant in calcium, with aluminum values falling even beneath sodium values in the lower horizons, which is proportionally low in all three soil profiles."
+        },
+        {
+          "p": "Generally, cation prevalence in the soil samples follows typical retention strength patterns (MAWP 2006) with aluminum and calcium being the most abundant. This is followed by magnesium, especially in PK 140, where it amounts to almost 50% of total CECeff. The remaining soil profiles PT 039 and PK 148 are in the range of 0.00 - 0.2 cmolc * kg-1 in magnesium content, making PK 140 an outlier in this regard. Potassium is distributed comparably in relative quantity between soil profiles, with a bias towards higher values in the upper horizons. PT 039 shows the overall highest potassium values with the highest value in H1 at 0.31 cmolc * kg-1 but also shows the steepest drop off in concentration with a sharp decline from H2 to H3. PK 140 shows the most consistent potassium values and is also the only profile with consistently lower potassium than magnesium concentrations, which, despite magnesium’s higher retention strength, is more abundant in the upper horizons of PT 039 and PK 148."
+        },
+        {
+          "p": "Sodium is the least abundant base cation in the original 2001 analysis but shows consistently higher values across all soil profiles in the current observations. All samplings show values of approximately 0.15 to 0.20 cmolc * kg-1 regardless of horizon depth or soil profile. This uniform distribution across all samplings suggests that these results are of procedural and methodical nature rather than inherent soil qualities."
+        },
+        {
+          "p": "Manganese showed consistent values in all soil profiles, with the highest value found in H1 of PT 039 at 0.10 cmolc * kg-1, with the intermediate horizons H2 to H4 generally being free of or comparatively low in manganese in all soil profiles."
+        },
+        {
+          "p": "Lastly, iron content was found to be negligibly low in all soil profiles, with the A-horizons being the only instances in PT 039 and PK 148 where iron is detectable above the measurement"
+        },
+        {
+          "p": "tolerance of two significant figures. In PK 140, only one of two replicates for H1 showed significant iron content while all other samplings for this profile fell below the tolerance cutoff. Base saturation (BS) in the soil profiles ranges from medium to high (Schmidt & Bäumler 2025) with the lowest BS in H2 of PK 148 at 22.63%. The highest BS is found in H4 of PT 039 at 89.51%, This soil profile simultaneously exhibits the highest overall BS with all values above 65%. The soil profile lowest in BS is PK 148 with only H5 being of high BS at 57.28%. There is no clear depth related similarity between soil profiles, with PT 039 showing an increase in BS with horizon depth and PK 148 and PK 140 showing smaller saturations in the intermediate B-horizons."
+        },
+        {
+          "p": "The calculation of exchangeable protons resulted in no significant changes to overall CECeff in any of the soil profiles."
+        },
+        {
+          "p": "Compared to 2001 data total CECeff has not changed significantly in any soil profile. Generally, only a small increase in CECeff is observed in PT 039 and PK 140, while the most noticeable decrease is found in H1 of PK 148 with over 0.50 cmolc * kg-1 in reduction."
+        },
+        {
+          "p": "Individual cation concentrations show vastly different developments in their relative concentration compared to 2001. Aluminum content shows no clear trend, with both decrease and increase in horizons of PT 039, a general but insignificant decrease in PK 148 and no clear change in PK 140. Calcium concentration stayed mostly stable in PT 039 and PT 140, but showed significant changes for H1, H4 and H5 of PK 148, where absolute calcium concentration rose significantly up to a factor of 1.6 in H5."
+        },
+        {
+          "p": "Magnesium cation concentration is consistently lower for 2001 values, resulting in a mostly uniform increase of +0.6 cmolc * kg-1 in all soil profiles and horizons. Due to the higher general concentration of magnesium in PK 140, this effect is less noticeable, while in PT 039 and PK 148 this bias results in increases of up to a factor of three."
+        },
+        {
+          "p": "Potassium values contrarily displayed a small decrease in concentration, but shows no clear trend in magnitude as is evident for magnesium or sodium. The most visible changes are in PT 039 and PK 140, which also exhibit higher absolute concentration, making the decline more proportional to total concentration."
+        },
+        {
+          "p": "Sodium, similar and in exacerbated manner to magnesium, shows flat increases in concentration in all profiles and horizons regardless of total concentration in 2001. Overall increase fluctuated between 0.13 and 0.16 cmolc * kg-1 in all samplings."
+        },
+        {
+          "p": "Manganese exhibited vastly different behaviors for all three profiles, but can generally be found to increase in concentration after the storage period. PT 039 demonstrated the least significant change, with only H1 showing an increase by a factor of 2.5. PK 148 and PK 140 exhibited increases in all horizons respectively, except for H2 in PK 148, where values are identical to 2001."
+        },
+        {
+          "p": "As there is no iron data for 2001, no comparison is possible, but due to the low values in the analysis across all soil profiles, no significant changes are to be expected."
+        },
+        {
+          "p": "Base saturation illustrates a very ununiform development, showing a clear and flat increase for PK 148, an overall decline for PK 140 with emphasis on the upper A-horizons and an unclear trend for PT 039, where both increases and decreases are observable."
+        },
+        {
+          "p": "With these results, effects of long-term storage are visible in all three soil profiles. Nevertheless, byproducts due to procedure, methods and possible contaminations must be identified and considered in the final results."
+        },
+        {
+          "p": "The most apparent inconsistency are the high values of sodium and to a lesser extend magnesium. Normally, regarding multiple datasets, natural changes are expected to behave relative to the total concentration. A flat increase across all samples, regardless of initial concentration in 2001 suggests that this change is more likely attributable to contamination of equipment, different electric conductivity of deionized water used in the procedure or material differences in the lab equipment used, as was also analyzed by Blake (et al. 2000). This analytical bias must be considered for all cations where a translational bias is visible, thus for sodium, magnesium and potassium. As potassium exhibits a decrease in concentration more proportional to initial concentration, its development can more likely be attributed to actual long-term storage effects."
+        },
+        {
+          "p": "Using these biases, a large portion of change in BS can also be explained by disproportionate representation of contamination induced base cations. This is especially visible in low CECeff horizons such as H4 and H5 of PT039, where the increase in sodium and magnesium significantly skew BS from 70.99% and 51.99% to 89.51% and 86.51% respectively. Excluding these anomalies of sodium and magnesium, H4 and H5 still present BS`s of around 86% and 80% respectively. The main contributor to the increase however shifts to calcium, only showing increases in H4 and H5 of PT 039, excluding the possibility of an overall translational bias. The same can be observed for PK 140, PK 148 and Blake (et al. 2000) where a small increase in calcium due to long-term storage is observable."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/178.webp",
+          "page": 178,
+          "width": 1000,
+          "height": 1558,
+          "alt": "Report page 178 — 6 General interpretation"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/179.webp",
+          "page": 179,
+          "width": 998,
+          "height": 1560,
+          "alt": "Report page 179 — Table 55 Overview of total carbon, total nitrogen and calculated C/N ratios of the investigated soil profiles PK140, PK148"
+        },
+        {
+          "figure": 7,
+          "caption": "Fig. 75 Total carbon and total nitrogen contents of the 2026 samples along the soil profiles PK140, PK148 and PT039. Values decrease strongly with increasing horizon number in all profiles. Source: own illustration based on Table 1, created in R."
+        },
+        {
+          "p": "In all three profiles, the data from 2026 show a significant decline in Ctot and Ntot as the horizon number increases. This vertical pattern can be seen in Figure 75 and Table 55. In PK140, Ctot decreases from 3.13% in horizon 1 to 0.54% in horizon 5, while Ntot declines from 0.307% to 0.072%. PK148 exhibits the highest carbon and nitrogen values in the topsoil of all profiles, with 5.10% Ctot and 0.459% Ntot in horizon 1, but also a sharp decline to 0.24% Ctot and 0.031% Ntot in horizon 5. PT039 follows the same general trend, with Ctot decreasing from 2.88% to 0.17% and Ntot from 0.297% to 0.011%."
+        },
+        {
+          "p": "This vertical decline suggests that the upper horizons contain the greatest amount of organic matter and nitrogen, while the lower horizons are significantly poorer in organic material (Brady & Weil 2016, Jobbágy & Jackson 2000). This is consistent with the role of soil organic matter as a nutrient source and aggregate stabilizing component (Schmidt & Bäumler 2025, Sikora & Moore 2014). Since organic inputs from litter, roots, and microbial activity are concentrated near the soil surface, higher C and N contents are expected in the upper horizons (Jobbágy & Jackson 2000)."
+        },
+        {
+          "figure": 8,
+          "caption": "Fig. 76 Comparison of total carbon contents between 2001 and 2026 for the profiles PK140, PK148 and PT039. The nearly overlapping lines indicate stable carbon contents between both measurement years. Source: own illustration based on Table 1, created in R."
+        },
+        {
+          "p": "A comparison of total carbon content between 2001 and 2026 shows that Ctot remained very stable in all three profiles. In Fig. 76, the lines for 2001 and 2026 almost overlap. The most distinct pattern is therefore not a change over time, but rather the depth dependent decline within each profile (Jobbágy & Jackson 2000). The values in Table 55 confirm this: PK140 changes only slightly from 3.11% to 3.13% in Horizon 1 and from 0.52% to 0.54% in Horizon 5. PK148 shows similarly small differences, for example from 5.07% to 5.10% in Horizon 1 and from 0.20% to 0.24% in Horizon 5. PT039 also remains virtually unchanged, particularly in the upper horizons."
+        },
+        {
+          "p": "These small differences indicate that the carbon content of the stored samples remained largely stable between the original data from 2001 and the measurements in 2026. Therefore, the Ctot data do not indicate a significant change in the carbon pool during storage or reanalysis. This is consistent with the interpretation of PT039, where only minor changes in carbon content were observed between the two measurement years, as well as with the interpretation of PK148, where the organic carbon was described as virtually unchanged (Blake et al. 2000, Kühnel et al. 2019)."
+        },
+        {
+          "figure": 9,
+          "caption": "Fig. 77 Comparison of total nitrogen contents between 2001 and 2026 for the profiles PK140, PK148 and PT039. Nitrogen decreases with depth in all profiles, with slightly lower 2026 values in several horizons of PK140 and PK148. Source: own illustration based on Table 1, created in R."
+        },
+        {
+          "p": "In PK140, Horizon 5, from 0.102% in 2001 to 0.072% in 2026. In PK148, Ntot decreases in Horizon 4 from 0.071% to 0.051% and in Horizon 5 from 0.046% to 0.031%. In PT039, the differences are smaller, and the curves for 2001 and 2026 are very close to each other (Fig, 77). The lower Ntot values in 2026 with nearly constant Ctot are significant for the interpretation of the C/N ratio. Since nitrogen containing minerals are rare in soils, total nitrogen generally represents organically bound nitrogen (Schmidt & Bäumler 2025). Therefore, changes in Ntot can influence the calculated C/N ratio and indicate changes in the relative nitrogen content of the organic matter (Schmidt & Bäumler 2025). However, interpretation should be done with caution, as differences between 2001 and 2026 may also be due to sample heterogeneity, analytical variations, or storage-related effects (Heiri et al. 2001, Kühnel et al. 2019, Sollen-Norlin & Rintoul-Hynes 2023)"
+        },
+        {
+          "figure": 10,
+          "caption": "Fig. 78 Comparison of C/N ratios between 2001 and 2026 for the profiles PK140, PK148 and PT039. C/N ratios are generally higher in 2026 in PK140 and PK148, mainly due to lower measured nitrogen values, while PT039 shows an increase of C/N with depth. Source: own illustration based on Table 1, created in R."
+        },
+        {
+          "p": "The C/N ratio shows the most significant difference among the three profiles (Fig. 78). For PK140 and PK148, the C/N ratio increases from Horizon 1 to Horizon 2 and then decreases again toward Horizon 5. In 2026, the C/N ratio for PK140 ranges from 10.19 in Horizon 1 to a peak of 14.01 in Horizon 2, then drops to 7.50 in Horizon 5. PK148 shows a very similar pattern, with 11.11 in Horizon 1, 14.08 in Horizon 2, and 7.68 in Horizon 5. PT039 differs from the other two profiles in that its C/N ratio increases with depth and reaches its highest values in the lower horizons. In 2026, PT039 rises from 9.68 in horizon 1 to 16.09 in horizon 4 and remains at a high level of 15.91 in horizon 5."
+        },
+        {
+          "p": "The C/N ratios are mostly low to moderate (Hazelton & Murphy 2007). According to the methodology manual, the C/N ratio is an indicator of the degree of decomposition or humification of the organic soil matter and is related to nitrogen availability (Schmidt & Bäumler 2025). The values in PK140 and PK148 indicate relatively well-decomposed organic matter, particularly in the deeper horizons, where the C/N ratios are low (Hazelton & Murphy 2007). In PT039, the C/N ratio, which increases with depth, indicates a relative decrease in nitrogen compared to carbon in the subsoil, which may suggest organic matter that is lower in nitrogen or decomposes more slowly. This interpretation is consistent with the PT039 group analysis, which also describes C/N ratios that increase with depth and links this to lower nitrogen availability in the subsoil. (Scheffer & Schachtschabel 2018)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/184.webp",
+          "page": 184,
+          "width": 999,
+          "height": 1557,
+          "alt": "Report page 184 — 6 General interpretation"
+        },
+        {
+          "p": "fertility potential among the three profiles, but that this potential is largely confined to the upper horizons."
+        },
+        {
+          "figure": 11,
+          "caption": "Fig. 79: Depth distribution of plant-available calcium (Ca), potassium (K), magnesium (Mg), sodium (Na) and phosphorus (P) in the three soil profiles PK140, PK148 and PT039. Concentrations are given in mg kg⁻¹ and plotted by horizon number from the uppermost horizon H1 to the lowermost horizon H5. The figure shows pronounced topsoil enrichment of K and P in PT039, very low P availability in PK140 and PK148, and an irregular Ca and Mg distribution in PK140, especially in H5. Source: own illustration based on 2026 laboratory data."
+        },
+        {
+          "p": "PK140 shows a more irregular nutrient distribution. Ca and Mg are not simply enriched in the topsoil instead, the deepest horizon exhibits particularly high Ca and Mg values, with Ca reaching 735.0 mg kg⁻¹ and Mg 659.4 mg kg⁻¹. This pattern is visible in both plots and likely reflects profile specific parent material or heterogeneity of the horizons rather than a uniformly fertile root zone. K is highest in H1 but remains variable with depth. Mg should be interpreted with caution, as Mg availability in soils is strongly influenced by mobility, leaching, parent material and root uptake processes (Gransee & Führs 2013). Despite some locally high base cation values, PK140 is severely limited by P availability, with P values of only 0–1 mg kg⁻¹ throughout the profile. Consequently, the profile does not exhibit balanced nutrient availability. PK148 exhibits the weakest overall nutrient status. Ca, K and Mg remain comparatively low in most horizons, and P is almost absent. Figure 79 shows that P is detectable only in the Ah horizon at 0.5 mg kg⁻¹, whilst all deeper horizons show 0 mg kg⁻¹. K is highest in the upper horizon and decreases sharply below H1, indicating a limited nutrient reservoir in the topsoil."
+        },
+        {
+          "p": "In contrast to PT039, PK148 lacks a significant P supply below the surface horizon. This makes the P deficiency the dominant fertility limiting factor of the profile."
+        },
+        {
+          "figure": 12,
+          "caption": "Fig. 80: Relative distribution of plant-available calcium (Ca), potassium (K), magnesium (Mg), sodium (Na) and phosphorus (P) across the three soil profiles PK140, PK148 and PT039. Cell labels show absolute concentrations in mg kg⁻¹, while the green color scale indicates relative availability normalized separately for each nutrient. Darker green colors represent higher relative availability within the respective nutrient. The figure highlights the dominance of PT039 for plant-available P, the strong Mg enrichment in PK140_H5, and the consistently very low P availability in PK140 and PK148. Source: own illustration based on 2026 laboratory data."
+        },
+        {
+          "p": "The most significant general pattern across all three profiles is the extremely low phosphorus availability in PK140 and PK148. Phosphorus availability in soils is governed by adsorption, desorption, precipitation and dissolution processes, as well as by rhizosphere induced chemical changes (Hinsinger 2001; Shen et al. 2011). In acidic soils, phosphate can be strongly bound by Fe and Al oxides as well as by clay minerals, which reduces its concentration in the soil solution and thus limits uptake by plants (Gérard 2016; Shen et al. 2011). This explains why PK140 and PK148 may contain measurable amounts of other nutrients whilst still exhibiting very low fertility in terms of P. The values for ammonium lactate-extractable P should nevertheless be interpreted as indicators of potential availability rather than as direct measurements of plant uptake (Braun et al. 2019)."
+        },
+        {
+          "plate": "/files/research/bhutan-soils/187.webp",
+          "page": 187,
+          "width": 1000,
+          "height": 1557,
+          "alt": "Report page 187 — 6 General interpretation"
+        },
+        {
+          "p": "indicating that considerable amounts of iron oxides were retained in the soil over long periods of time and subsequently crystallized (Cornell & Schwertmann, 2003; Schmidt & Bäumler, 2025). PK 148 also has similarly high levels of iron oxides, with Fe_d values between 16.53 and 29.21 g kg−1 and Fe_o values between 2.38 and 15.00 g kg−1. There is a somewhat higher proportion of less ordered phases than in the PK 140 sample, although both samples represent a well-developed oxide system (Schwertmann, 1964). However, Fe_d values in PT 039 are substantially lower, decreasing from 6.92 g kg−1 in the topsoil to 0.60 g kg−1 in deeper horizons, suggesting that soil development in this area has been limited and that iron accumulation here may be due mainly to lower weathering intensity and/or a shorter period of soil formation (Blume, 1969; Cornell & Schwertmann, 2003)."
+        },
+        {
+          "p": "The Fe_o/Fe_d ratio supports this explanation and provides a reliable measure of oxide crystallinity and pedogenic maturity, as described by Schwertmann (1964) and McKeague and Day (1966). In the PK 148 sample, the ratio decreases from about 0.51 in the upper horizons to 0.14 in the lower layers, while in PK 140 it decreases from approximately 0.45 to as low as 0.04 in the deepest layer, demonstrating a clear transition from short-range ordered to crystalline oxides (Cornell & Schwertmann, 2003). These low ratios are representative of stable minerals, which result from significant weathering and relocation of minerals over an extended period (Schwertmann, 1964; Schmidt & Bäumler, 2025). On the other hand, the higher ratios in the surface horizons of all samples show the presence of low-crystallinity phases, such as ferrihydrite, which remain due to ongoing weathering and upward movement of minerals in weathering zones (Blume & Schwertmann, 1969; Schwertmann, 1964)."
+        },
+        {
+          "p": "The occurrence of aluminum fractionation shows a clear and well-correlated pattern due to Al's strong affinity for the mineral and organic components in soils. The highest levels of Al_d in sample PK 140 reach 13.39 g kg⁻¹, and Al_o values are between 1.39 and 12.97 g kg⁻¹; both values indicate that Al occurs in significant amounts as stable Al oxides and also includes some poorly crystallized forms of Al minerals (Schmidt & Bäumler, 2025). In the PK 148 sample, Al_d decreases from a high of 11.78 to a low of 2.78 g kg⁻¹ with depth, and Al_o goes from a high of 9.67 to a low of 1.12 g kg⁻¹, showing that Al continues to be transformed and redistributed during soil development (Blume, 1969). In the PT 039 sample, Al_d decreases with depth from 4.63 to 0.31 g kg⁻¹; however, Al_o has a high concentration in the upper soil horizon, providing evidence that the less developed soils are dominated by Al materials with short-range order (Schwertmann & Taylor, 1989) and that Al is widely associated with organic materials. The high levels of Al_o in the upper soil horizon can be attributed to the formation"
+        },
+        {
+          "p": "of Al-organic matter complexes, which stabilize Al in amorphous and non-crystalline forms; thus, Al remains active in biogeochemical cycling (Blume, 1969; Schmidt & Bäumler, 2025). The presence of manganese (Mn) is low in all samples. Mn_d is low, usually ≤ 0.72 g kg⁻¹, and Mn_o is also low, usually ≤ 0.58 g kg⁻¹, in comparison with iron (Fe) and aluminum (Al) (McKenzie, 1989). The irregular distribution of Mn with depth shows how sensitive it is to redox potential and how strongly it responds to changes in oxidation-reduction conditions (Schwertmann & Taylor, 1989; McKenzie, 1989). In this way, Mn does not show an obvious accumulation trend in soils like Fe, but instead responds dynamically to changes in environmental conditions such as periodic reduction of minerals, leaching, and remobilization of minerals (McKenzie, 1989)."
+        },
+        {
+          "p": "The measurement of oxalate-extractable silicon (Si_o) in soil PT 039 and PK 140 shows a range of values from approximately 0.10 g kg⁻¹ to 3.71 g kg⁻¹. Si_o provides additional information about silicate weathering patterns and secondary mineral formation. The measurement of Si_o indicates that poorly ordered aluminosilicates are still present in dissolved form and that ongoing weathering processes of primary silicate minerals are still taking place (Schmidt & Bäumler, 2025). The presence of significant amounts of Si_o together with well-crystalline Fe fractions means that pedogenesis involves the simultaneous dissolution of minerals, secondary mineral formation, and crystallization processes (Blume et al., 2016; Cornell & Schwertmann, 2003). This indicates that weathering and mineral stabilization processes in soils remain in dynamic equilibrium (Schmidt & Bäumler, 2025)."
+        },
+        {
+          "p": "Soil development intensity and the stages of mineral transformation vary across the three samples, which probably represent different soil types. The most developed soil type is found in sample PK 140, where the majority of iron occurs in crystallized form (Fe_d), showing extensive crystallization and a long pedogenic evolution (Cornell & Schwertmann, 2003). The soils of PK 148 contain a very high amount of iron oxides but also a considerable amount of amorphous material, which suggests that they are at an intermediate stage of development between the youngest and the oldest soil type (Schwertmann, 1964). Finally, PT 039 contains a very low amount of iron oxides and a higher percentage of amorphous material than either PK 140 or PK 148. This indicates that the PT 039 soils have experienced limited weathering and have developed to a lesser degree than the other two samples (Blume, 1969; Schmidt & Bäumler, 2025)."
+        },
+        {
+          "p": "It is important to keep in mind that dithionite and oxalate extractions are operational definitions and are therefore subject to some limitations. According to Rennert and Lenhardt (2025), total dissolution of non-target phases may occur, and these techniques may not extract only the specific oxide fractions; therefore, it may not be possible to draw absolute conclusions from the absolute values alone. Because of this, it is probably best to focus on relative differences, depth trends, and extraction ratios across the three soil types (Rennert & Lenhardt, 2025; McKeague & Day, 1966). However, despite these limitations, the patterns in the data are still consistent across the three soil samples; thus, the integrity and reliability of the data set appear to be good (Schmidt & Bäumler, 2025)."
+        },
+        {
+          "p": "The present results reveal soils dominated by crystalline iron oxides, with a smaller but still notable inventory of non-crystalline and short-range ordered phases. Fe_o/Fe_d ratios decrease systematically with depth, while additional Fe_d concentrations are observed down the soil profile. These observations indicate a progressive mineralogical change from metastable to stable oxide forms (Schwertmann, 1964; Cornell & Schwertmann, 2003). It can be concluded that these soils are highly developed and have undergone pedogenesis as a result of continued weathering, redox-controlled transport mechanisms, and strong organo-mineral associations, which have ultimately determined the physical and chemical character of the studied soils (Schmidt & Bäumler, 2025; Rennert & Lenhardt, 2025)."
+        },
+        {
+          "p": "Comparison of 2001 and 2026"
+        },
+        {
+          "p": "After 25 years, the same soil samples from the previous 2001 study were re-analysed. This re-analysis indicates that long-term storage has led to systematic shifts in pedogenic oxide pools, consistent with slow mineral transformation (Cornell & Schwertmann, 2003; Schwertmann, 1964). In the PT 039 profile, Fe_d values remain consistently low and generally stable, while the Fe_o/Fe_d ratio in the uppermost horizon decreased from 0.61 in 2001 to 0.43 in 2026. This trend appears to represent the continued transformation of short-range-order phases into more crystalline forms of iron, even under ambient conditions (Schwertmann, 1964; Cornell & Schwertmann, 2003)."
+        },
+        {
+          "p": "For PK 148, the increase in the surface Fe_o/Fe_d ratio from approximately 0.43 to about 0.51 in the upper horizon is inconsistent with standard crystallization trends (McKeague & Day, 1966; Rennert & Lenhardt, 2025). This difference is likely due to analytical variability or some degree of selective dissolution during repeated extractions. The trend is unlikely to be due to"
+        },
+        {
+          "p": "the new formation of amorphous phases. In PK 140, Fe_d values in the deep 3C3 horizon were higher in 2001 than in 2026, accompanied by decreases in Fe_o. This suggests redistribution or partial transformation of iron phases during storage, although the dominance of crystalline oxides remains evident (Schwertmann, 1964; Cornell & Schwertmann, 2003)."
+        },
+        {
+          "p": "Aluminum fraction changes further support this interpretation. In PT 039, Al_o values in the topsoil were extremely high in 2001 (9.46 g kg⁻¹), probably due to the presence of Al–organic matter complexes (Blume & Schwertmann, 1969; Schwertmann & Taylor, 1989). By 2026, these values were significantly lower than in 2001, indicating that poorly ordered Al may have partly lost its amorphous structure as it transformed into more stable crystalline phases, such as gibbsite, or that organo-Al complexes may have partly decomposed during storage and released Al into more stable mineral fractions (Blume, 1969; Schmidt & Bäumler, 2025). In contrast, Al_d values show only minimal changes, which can be explained by the higher thermodynamic stability of crystalline Al oxides (Schwertmann & Taylor, 1989; Cornell & Schwertmann, 2003). In PK 148 and PK 140, moderate reductions in Al_o in subsurface horizons, combined with largely stable Al_d values, support the interpretation that the amorphous Al fraction is the more reactive and storage-sensitive Al pool (McKeague & Day, 1966; Schwertmann & Taylor, 1989)."
+        },
+        {
+          "p": "These changes over decades may result from several factors. The first is that poorly crystalline minerals, such as ferrihydrite, can transform into more stable crystalline minerals, such as goethite and hematite, through Ostwald ripening, and this effect may also be observed in Al phases over a long period of time (Schwertmann, 1964; Cornell & Schwertmann, 2003). The second reason is that, during storage, slow oxidation of the organic matter component may have changed organo-metal complexes, including the release of Fe and Al from these complexes into inorganic oxide pools (Blume & Schwertmann, 1969; Blume et al., 2016). The third aspect may be limited exposure of the stored materials to moisture, which cannot be fully ruled out as a reason for localized mineral transformations (Cornell & Schwertmann, 2003; McKenzie, 1989). Lastly, part of the variability in the samples is likely related to methodological differences between the analytical campaigns conducted 25 years apart, because dithionite and oxalate extraction procedures are operationally defined and sensitive to process conditions (McKeague & Day, 1966; Rennert & Lenhardt, 2025)."
+        },
+        {
+          "p": "When analyzed together, the decreasing Fe_o/Fe_d ratios in the key profiles and the decreasing Al_o values indicate a general trend from amorphous and short-range ordered phases toward more crystalline oxide forms (Schwertmann, 1964; Cornell & Schwertmann, 2003). Although"
+        },
+        {
+          "p": "these trends do not affect the relative pedogenic ranking of the soils, they do indicate that mineralogical changes can continue during long-term storage. Therefore, it is important to take sample age into account when interpreting pedogenic oxide data, particularly when comparing datasets from different periods of time (McKeague & Day, 1966; Rennert & Lenhardt, 2025)."
+        }
+      ]
+    },
+    {
+      "title": "7 Conclusion",
+      "blocks": [
+        {
+          "p": "Tayeba Tahsin Nawar and Marius Sorgenfrei"
+        },
+        {
+          "p": "Overall, the analysis revealed that all the soils have properties beneficial to their fertility, such as richness in organic material and a balanced texture, while also exhibiting negative properties, including low pH, low CEC, and poor availability of base cation nutrients and phosphorus. Despite many commonalities among the three soils, they were found to be at highly different stages of soil development. The comparison between the 2001 and 2026 results revealed substantial differences in some of the analysis, some of which were caused by long-term chemical processes during storage, while others resulted from procedural differences or contaminations."
+        },
+        {
+          "p": "For texture analysis, particle size distribution appeared to be a pedogenically stable feature across all three profiles. Where analytical quality was sufficient, actual textural change over the storage period was minimal, confirming textural stability. Rather than reflecting real soil development, storage-induced aggregate cementation, material loss during wet sieving, and insufficient dispersion during reanalysis were likely the primary factors responsible for the observed differences between the 2001 and 2026 datasets. These analytical anomalies were particularly common in horizons with greater oxide and organic matter content. The consistent textural gradients identified across profiles, ranging from finer-textured upper horizons to coarser or contrasting parent material, reflect meaningful pedogenic differentiation with clear implications for water retention and nutrient cycling."
+        },
+        {
+          "p": "The water content differed among the layers of the three samples with PK 140A, a Cambisol, showing the highest water retention due to its elevated silt and clay fractions, while PT 039, also a Cambisol, exhibited the lowest values because of its high sand content and rapid drainage. PK 148, a Luvisol, reflects clay illuviation, which is typical of this soil type."
+        },
+        {
+          "p": "The pH values in all three soil profiles indicate strongly to moderately acidic soil conditions in both 2001 and 2026, reflecting advanced pedogenic development shaped by leaching, organic matter decomposition, and base cation depletion under a humid-temperate mountain climate. The low pH values that persisted across the two measurement periods highlight the intrinsic buffering stability of aluminum-dominated soils, where recovery through natural processes alone is minimal. The interpretative value of the data remains unaffected by the slight changes between 2001 and 2026."
+        },
+        {
+          "p": "The CEC analysis revealed the effects of high soil acidity on nutrient availability. All soils had a very low effective CEC and showed a high abundance of exchangeable aluminum. PK 148 in particular is at great risk of aluminum toxicity. Exchangeable base cation levels were generally low, and the CEC results in all three samples indicate low fertility and limited availability of base cation nutrients such as K, Mg and Ca. Base saturation levels were high in PT 039 and moderate to high in PK 140 and PK 148. The long-term storage tended to increase in base CEC, while decreasing acid CEC, resulting in higher base saturation levels. Overall, effective CEC levels remained largely stable, although individual cations, such as sodium or magnesium, showed significantly altered values. These changes were caused by a combination of chemical processes, as well as procedural differences and contamination."
+        },
+        {
+          "p": "The C/N analysis revealed that all samples, PK 148 in particular, had organic-rich topsoils with C/N ratios indicative of a healthy rate of decomposition and mineralization of organic residues. The results suggest a good soil structure and the topsoil likely acts as a nitrogen reservoir. A comparison of the measurements from 2001 and 2026 revealed a reduction in total nitrogen, while the organic carbon content remained nearly identical. As a result, the soil organic matter content stayed constant, while the C/N ratio increased."
+        },
+        {
+          "p": "The three soil profiles show that nutrient availability and vertical distribution are influenced by strongly acidic conditions, nutrient depletion, and soil texture. As highly weathered acidic soils in which leaching and fixation processes predominate, PK 148 and PK 140A both showed substantial deficiencies in essential nutrients, especially phosphorus, calcium, and magnesium. The low pH in PK 148 and PK 140A limited the nutrient availability to plants by promoting the displacement of base cations by H⁺ and Al³⁺ ions and enhancing phosphorus fixation by aluminum and iron oxides. PT 039 showed that nutrient availability was closely related to texture, with finer-textured upper horizons retaining significantly more nutrients than the sandy subsoil horizons, while the surface enrichment of potassium and phosphorus in PK 148 suggests the importance of organic matter recycling and limited downward mobility. Sodium contents stayed low and showed no signs of salinity issues across all the soil samples."
+        },
+        {
+          "p": "In the analysis of pedogenic oxides, all three soils showed higher Fe_d than Fe_o, indicating a dominance of crystalline iron oxides and an advanced transformation of amorphous phases into stable minerals. All soils exhibit decreasing Fe_o/Fe_d ratios with depth, reflecting the increased soil maturity in deeper layers. PK 140A exhibits the highest concentrations of Fe_d and Al_d, PK 148 slightly lower concentrations, and PT 039 much lower values. This indicates that PK 140A is at an advanced stage of soil development and oxide accumulation. PK 148 is"
+        },
+        {
+          "p": "likely at an intermediate stage of development, whereas PT 039 shows weak pedogenesis and limited weathering. Additionally, the soils exhibited high Al_o concentrations in the topsoil, pointing to the formation of Al-organic matter complexes. Long-term storage promoted mineral crystallization, as evidenced by decreased Fe_o/Fe_d ratios and Al_o values. Overall, the amorphous fractions were more affected by storage than the crystalline fractions."
+        },
+        {
+          "p": "Since the oveall fertility of a soil is limited by its scarcest essential factor, the three soils likely have low fertility. The most lacking factors of the soils, primarily their low availabilities of exchangable base cation nutrients and phosphorus, severely limit their productivity, despite high organic matter, high nitrogen, and balanced textures. The soils demonstrate the negative effects of high acidity on soil quality very well. Out of all the result differences between 2001 and 2026, only some can be linked to long-term storage effects with high confidence. Among those are the slight drecrease in pH, likely induced by aluminum hydrolysis, and the reduction of amorphous phases due to ongoing crystallization in the samples."
+        }
+      ]
+    },
+    {
+      "title": "References",
+      "blocks": [
+        {
+          "plate": "/files/research/bhutan-soils/196.webp",
+          "page": 196,
+          "width": 1001,
+          "height": 1555,
+          "alt": "Report page 196 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/197.webp",
+          "page": 197,
+          "width": 1001,
+          "height": 1558,
+          "alt": "Report page 197 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/198.webp",
+          "page": 198,
+          "width": 1001,
+          "height": 1558,
+          "alt": "Report page 198 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/199.webp",
+          "page": 199,
+          "width": 1001,
+          "height": 1558,
+          "alt": "Report page 199 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/200.webp",
+          "page": 200,
+          "width": 997,
+          "height": 1558,
+          "alt": "Report page 200 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/201.webp",
+          "page": 201,
+          "width": 1000,
+          "height": 1558,
+          "alt": "Report page 201 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/202.webp",
+          "page": 202,
+          "width": 1000,
+          "height": 1558,
+          "alt": "Report page 202 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/203.webp",
+          "page": 203,
+          "width": 1000,
+          "height": 1558,
+          "alt": "Report page 203 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/204.webp",
+          "page": 204,
+          "width": 996,
+          "height": 1558,
+          "alt": "Report page 204 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/205.webp",
+          "page": 205,
+          "width": 998,
+          "height": 1558,
+          "alt": "Report page 205 — References"
+        },
+        {
+          "plate": "/files/research/bhutan-soils/206.webp",
+          "page": 206,
+          "width": 995,
+          "height": 1558,
+          "alt": "Report page 206 — References"
+        }
+      ]
+    }
+  ]
+}

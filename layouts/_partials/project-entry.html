@@ -27,10 +27,9 @@
           {{ end }}
         </div>
       </div>
-      {{ $paper := index hugo.Data.papers ($item.figure_set | default "") }}
       {{ $tabs := slice }}
-      {{ range slice (slice "abstract" "Abstract" "document") (slice "results" "Findings" "layers") (slice "figures" "Figures" "photo") }}
-        {{ if and (index $item (index . 0)) (not (and $paper (eq (index . 0) "figures"))) }}{{ $tabs = $tabs | append (dict "key" (index . 0) "label" (index . 1) "icon" (index . 2)) }}{{ end }}
+      {{ range slice (slice "overview" "Project overview" "document") (slice "abstract" "Abstract" "document") (slice "results" "Findings" "layers") (slice "figures" "Figures" "photo") }}
+        {{ if index $item (index . 0) }}{{ $tabs = $tabs | append (dict "key" (index . 0) "label" (index . 1) "icon" (index . 2)) }}{{ end }}
       {{ end }}
       {{ with $tabs }}
         <div class="rp-details">
@@ -44,7 +43,7 @@
             <div id="{{ $id }}-{{ $key }}" class="rp-panel">
               <h3>{{ .label }}</h3>
               {{ if eq $key "figures" }}
-                <div class="rp-gallery" role="group" aria-label="Figures for {{ $item.title }}">
+                <div class="rp-gallery"{{ with $item.gallery_start }} data-first-figure="{{ . }}"{{ end }} role="group" aria-label="Figures for {{ $item.title }}">
                   <button type="button" hidden aria-label="Previous figures">{{ partial "academic/icon.html" "chevron" }}</button>
                   <div class="rp-pair">
                     {{ range $i, $figure := $item.figures }}
@@ -53,7 +52,7 @@
                         {{ $img := .Fit "600x360 webp q90" }}
                         <a href="{{ .RelPermalink }}" class="rp-figure">
                           <span class="rp-window"><img loading="lazy" src="{{ $img.RelPermalink }}" alt="{{ $figure.alt | default "" }}"></span>
-                          <span>{{ if $item.figure_set }}Fig. {{ $number }} · {{ end }}{{ $figure.caption }}</span>
+                          <span>{{ if $item.figure_set }}Fig. {{ add $i ($item.gallery_start | default 1) }} · {{ end }}{{ $figure.caption }}</span>
                         </a>
                       {{ else }}
                         {{ errorf "Missing figure for %s (%d)" $item.title $number }}

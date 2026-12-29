@@ -4,4 +4,7 @@
 {{ else }}
   {{ with site.GetPage .page }}{{ $source = .Resources.GetMatch "featured.*" }}{{ end }}
 {{ end }}
+{{ if and (not $source) .figure_set .figures }}
+  {{ $source = partial "project-figure.html" (dict "figure" (index .figures 0) "item" . "number" 1) }}
+{{ end }}
 {{ return $source }}

@@ -30,8 +30,8 @@
   </header>
   <div class="rp-report">
     <section>
-      <h2>Abstract</h2>
-      <p>{{ $item.abstract }}</p>
+      <h2>{{ if $item.overview }}Project overview{{ else }}Abstract{{ end }}</h2>
+      <p>{{ or $item.overview $item.abstract }}</p>
       {{ with .Content }}<details><summary>Project background</summary>{{ . }}</details>{{ end }}
     </section>
     <section>

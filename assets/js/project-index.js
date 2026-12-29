@@ -83,7 +83,10 @@ for (const gallery of document.querySelectorAll('.rp-gallery')) {
     });
     previous.setAttribute('aria-disabled', String(page === 0));
     next.setAttribute('aria-disabled', String(page === last));
-    status.textContent = `Figures ${start + 1} and ${start + 2} of ${figures.length}`;
+    const first = Number(gallery.dataset.firstFigure);
+    status.textContent = first
+      ? `Figures ${first + start} and ${first + start + 1} · ${page + 1} of ${last + 1}`
+      : `Figures ${start + 1} and ${start + 2} of ${figures.length}`;
   }
   previous.hidden = next.hidden = false;
   previous.addEventListener('click', () => showPair(page - 1));

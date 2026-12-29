@@ -1,5 +1,7 @@
 {{ $paper := .paper }}
 {{ $item := .item }}
+{{ $intro := cond (isset $item "overview") "overview" "abstract" }}
+{{ $label := cond (eq $intro "overview") "Project overview" "Abstract" }}
 <main class="academic ac-profile rp-paper" data-pagefind-body>
   <header>
     <div class="paper-tools">
@@ -8,21 +10,22 @@
     </div>
     <h1>{{ .page.Title }}</h1>
     <strong>{{ $paper.author }}</strong>
-    <p>{{ $paper.role }}<br>{{ $paper.email }}<br>{{ $paper.institution }}</p>
+    <p>{{ $paper.role }}{{ with $paper.email }}<br>{{ . }}{{ end }}<br>{{ $paper.institution }}</p>
   </header>
   <div class="paper-layout">
     <nav aria-label="Paper contents" data-pagefind-ignore>
       <strong>Contents</strong>
-      <a href="#abstract">Abstract</a>
+      <a href="#{{ $intro }}">{{ $label }}</a>
       {{ range $i, $section := $paper.sections }}
         <a href="#section-{{ add $i 1 }}">{{ strings.TrimSuffix ":" .title }}</a>
       {{ end }}
     </nav>
     <article>
-      <section id="abstract">
-        <h2>Abstract</h2>
-        <p>{{ $item.abstract }}</p>
+      <section id="{{ $intro }}">
+        <h2>{{ $label }}</h2>
+        <p>{{ index $item $intro }}</p>
         <p class="paper-keywords"><strong>Keywords</strong> {{ delimit $paper.keywords " · " }}</p>
+        {{ if $item.overview }}{{ $.page.Content }}{{ end }}
       </section>
       {{ range $i, $section := $paper.sections }}
         <section id="section-{{ add $i 1 }}"{{ if hasPrefix .title "References" }} class="paper-refs"{{ end }}>
@@ -42,12 +45,20 @@
                   <math><mi>{{ index . 0 }}</mi><mo>=</mo><mfrac><mtext>{{ index . 1 }}</mtext><mtext>{{ index . 2 }}</mtext></mfrac></math>
                 {{ end }}
               </div>
+            {{ else if .plate }}
+              <figure id="page-{{ .page }}">
+                <a href="{{ $item.pdf | relURL }}#page={{ .page }}" aria-label="Read page {{ .page }} in the PDF">
+                  <img src="{{ .plate | relURL }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" alt="{{ .alt }}">
+                </a>
+                <figcaption>PDF page {{ .page }}</figcaption>
+              </figure>
             {{ else if .figure }}
               {{ $figure := index $item.figures (sub (int .figure) 1) }}
               {{ $source := partial "project-figure.html" (dict "item" $item "figure" $figure "number" (int .figure)) }}
               {{ $preview := $source.Fit "1600x1600 webp q95" }}
-              <figure id="figure-{{ .figure }}">
-                <a href="{{ $source.RelPermalink }}" aria-label="Open full-size figure {{ .figure }}">
+              {{ $number := add (sub (int .figure) 1) ($item.gallery_start | default 1) }}
+              <figure id="figure-{{ $number }}">
+                <a href="{{ $source.RelPermalink }}" aria-label="Open full-size figure {{ $number }}">
                   <img src="{{ $preview.RelPermalink }}" alt="{{ $figure.alt }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" loading="lazy">
                 </a>
                 <figcaption>{{ .caption }}</figcaption>

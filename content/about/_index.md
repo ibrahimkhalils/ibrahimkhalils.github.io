@@ -21,15 +21,13 @@ sections:
     content:
       title: Who I Am
       text: |
-        I am Ibrahim Khalil, a Physical Geography researcher with an academic and professional background in Geographic Information Systems (GIS), Remote Sensing, and Geospatial Analysis. My interests lie at the intersection of environmental science, technological innovation, and human–environment interactions, with a particular focus on understanding the processes that shape our changing planet.
+        I am Ibrahim Khalil, a physical geography researcher interested in how people shape the landscapes they inhabit. One question that guides my work is why some parts of a growing city become much warmer than others and how those patterns change over time. I have explored urban heat patterns in both Rangpur and Nuremberg.
 
-        My academic journey began at Jahangirnagar University in Bangladesh, where I completed my undergraduate and postgraduate studies in Geography and Environment. Currently, I am pursuing further postgraduate studies in Physical Geography, specializing in Climate and Environmental Sciences, at Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU), Germany.
+        I studied Geography and Environment at Jahangirnagar University in Bangladesh, where I completed my undergraduate and postgraduate degrees. I am now pursuing further postgraduate studies in Physical Geography at Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU) in Germany, specializing in Climate and Environmental Sciences.
 
-        My professional experience as a GIS Specialist and Research Assistant has allowed me to bridge theoretical knowledge with practical applications. Through these roles, I have worked with diverse geospatial datasets, satellite imagery, GNSS-based field observations, spatial databases, and environmental assessments. These experiences have strengthened my ability to approach complex environmental problems from both scientific and technical perspectives.
+        As a GIS Specialist and Research Assistant, I have worked with satellite imagery, spatial databases and field observations collected using global navigation satellite systems (GNSS). I use geographic information systems (GIS) and remote sensing to bring these sources together and assess environmental change.
 
-        I am particularly interested in integrating Earth observation, spatial modelling, scientific programming, and computational methods to investigate environmental transformations. I believe that geography is not merely the study of places and landscapes; it is a discipline that connects natural processes, human activities, and technological possibilities to explain the world around us.
-
-        Beyond my academic qualifications and technical expertise, I consider myself a curious and lifelong learner, driven by the desire to understand not only how things happen but also why they happen and what their broader implications are.
+        What I enjoy most about geography is moving between scales. A satellite image can reveal a pattern across an entire city, while observations on the ground can help explain what makes one neighbourhood different from another. I am especially interested in using spatial modelling and scientific programming to explore these connections and understand what environmental changes mean for the people who live there.
 
   - id: my-research
     content:
